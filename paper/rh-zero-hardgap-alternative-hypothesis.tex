@@ -1,0 +1,690 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Refutation of Rigid Alternative-Hypothesis Zero Lattices and Smooth-Drift Shell Closures Under the Riemann Hypothesis},
+  pdfauthor={Yizhe Sun},
+  pdfsubject={Analytic Number Theory, Riemann Zeta Function, Alternative Hypothesis, Cauchy-Pompeiu Formula, Lean 4 Formal Verification}
+]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\RePart}{\mathrm{Re}\,}
+\newcommand{\ImPart}{\mathrm{Im}\,}
+\newcommand{\dbar}{\bar{\partial}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ACUE}{\widetilde{\mathrm{ACUE}}}
+
+\makeatletter
+\g@addto@macro\@setauthors{\vspace{-0.55em}\begin{center}\normalfont\footnotesize\href{mailto:syzroy@gmail.com}{\texttt{syzroy@gmail.com}}\end{center}\vspace{-0.55em}}
+\makeatother
+
+\title[Rigid AH Refutation and Smooth-Drift Shell Closures Under RH]{Refutation of Rigid Alternative-Hypothesis Zero Lattices and Smooth-Drift Shell Closures Under the Riemann Hypothesis}
+
+\author{Yizhe Sun}
+\email{syzroy@gmail.com}
+\date{December 11, 2026}
+
+\subjclass[2020]{Primary 11M26; Secondary 11M06, 11N37, 30E20, 68V20}
+\keywords{Riemann zeta function, Riemann Hypothesis, Alternative Hypothesis, pair correlation, Cauchy--Pompeiu formula, Calder\'on--Zygmund covering, Mirsky squarefree parity, Gevrey regularity, Lean 4}
+
+\begin{document}
+
+\begin{abstract}
+Under the Riemann Hypothesis (RH), Montgomery's pair correlation theorem constrains normalized spacings of zeros of $\zeta(s)$ only on Fourier support $[-1, 1]$, leaving open both the rigid Alternative Hypothesis (spacings in $\frac{1}{2}\Z$) and Baluyot's slowly drifting half-integer zero lattices. Under RH alone---removing all global spacing, simplicity, and bounded local zero-density hypotheses---we establish three main theorems.
+
+Writing $L_T = \log(T_0/(2\pi))$ and $L_k = \log_k T_0$, we first combine Vitali bulk excision with a perforated tiny-box Cauchy--Pompeiu $\dbar$-annihilation identity canceling $O(\eta^{-1})$ and $O(\eta)$ close-pair residue blowups to $O(\eta^2)$ through exact double zeros; paired with Calder\'on--Zygmund merged-clump bounds, this closes perforated-box M\"obius shell energies below the M\"obius diagonal across separated, omniscient clustered, and non-adaptive regimes. Second, we prove a completely Chowla-free refutation of rigid zero-hard-gap Alternative-Hypothesis lattices by contrasting Mirsky's squarefree odd-parity floor $M_{\mathrm{sqf}} \approx 0.285293$ against a narrow-band Toeplitz UV ceiling $\frac{2}{\pi^2} \le C_{\mathrm{toep}}(2) \approx 0.272615$, and combine unconditional Tao--Ter\"av\"ainen shell covariance with a shifted-Harper two-point moment engine to close perforated-box and Gevrey-$G^{\sigma}$ strip shell energies across non-adaptive, omniscient, decohered density-$1$, and smooth-drift ($\psi = o(L_2 / L_3^{\sigma})$) regimes. Third, we prove unconditionally a universal $W^{1,1}$ Fourier--Cauchy--Pompeiu lower bound with explicit constant $2\sqrt{2}$ and sharp $\dbar$-weight $\sqrt{2/\ee}$, sealing non-Gevrey Lipschitz phase drifts at $\gamma^{\ast} = \frac{1}{2}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+\subsection{The Alternative Hypothesis and Smoothly Drifting Zero Lattices}
+\label{subsec:ah-background}
+
+Assume the Riemann Hypothesis (RH), so that every nontrivial zero of the Riemann zeta function $\zeta(s)$ lies on the critical line $\rho = \frac{1}{2} + \ii\gamma$ ($\gamma \in \R$). On a dyadic height interval $[T_0, 2T_0]$ ($T_0 \ge 16$), the mean vertical zero spacing is
+\[
+  \alpha_0(T_0) := \frac{2\pi}{L_T}, \qquad L_T := \log\frac{T_0}{2\pi},
+\]
+and we write $L_2 := \log\log T_0$ and $L_3 := \log L_2$ throughout. In his foundational paper~\cite{Montgomery1973}, Montgomery proved under RH that the pair correlation of normalized zero differences $(\gamma - \gamma')/\alpha_0(T_0)$ agrees with the Gaussian Unitary Ensemble (GUE) sine-kernel prediction for every test function whose Fourier transform is supported in $[-1, 1]$. Because this Fourier support is band-limited, Montgomery's theorem does not by itself rule out the \emph{Alternative Hypothesis} (AH), in which normalized differences between nontrivial zeros lie asymptotically in the half-integer lattice $\frac{1}{2}\Z$ (see Farmer--Gonek--Lee~\cite{FarmerGonekLee2014} and the recent systematic studies by Baluyot--Goldston--Suriajaya--Turnage-Butterbaugh~\cite{BGSTB2024,BGSTB2025}).
+
+To examine how flexible half-integer spacing models remain within Montgomery's band-limited window, Baluyot~\cite{Baluyot2016} studied half-integer zero lattices whose local phase offset varies slowly with height. Writing $\vartheta(t)$ for the Riemann--Siegel smooth phase and $\bar{N}(t) := \vartheta(t)/\pi + 1$ for the smooth zero-counting function, a rigid half-integer lattice satisfies $\bar{N}(\gamma_n) \equiv \theta_0 \pmod{\frac{1}{2}}$ for a constant phase $\theta_0 \in \R$; we formulate Baluyot's slowly drifting relaxation analytically via the smooth-phase lattice equation
+\begin{equation}
+  \label{eq:smooth-drift-lattice}
+  \bar{N}(\gamma_n) \equiv \theta(\gamma_n) \pmod{\tfrac{1}{2}}
+\end{equation}
+for a phase function $\theta(t)$ whose derivative is bounded by a slowly growing drift rate $|\theta'(t)| \le \psi(T_0)$ (for instance, Lipschitz drift $\psi(T_0) = o(\sqrt{L_2})$ or Gevrey-$G^{\sigma}$ drift $\psi(T_0) = o(L_2 / L_3^{\sigma})$).
+
+A central obstacle to attacking~\eqref{eq:smooth-drift-lattice} directly from the analytic properties of $1/\zeta(s)$ is that classical residue sums over critical-line zeros involve Gonek--Hejhal discrete negative moments $J_{-k}(T_0) = \sum_{T_0 < \gamma \le 2T_0} |\zeta'(\rho)|^{-2k}$~\cite{Gonek1989,Hejhal1989}, which blow up as $\eta^{-2k}$ whenever two zeros coalesce to separation $\eta\,\alpha_0(T_0)$ ($\eta \to 0^+$) and become infinite at a double zero. Previous conditional obstructions therefore relied either on a global ``hard-gap'' separation hypothesis (all zeros simple and pairwise separated by at least $\delta\,\alpha_0(T_0)$) or on bounded local zero density across all scales.
+
+The purpose of this paper is to remove \emph{every} global spacing, simplicity, and bounded local zero-density assumption under RH alone, to separate completely what can be proved without multiplicative Chowla inputs (an unbridged refutation of rigid zero-hard-gap AH) from what uses two-point M\"obius shell covariance (strict perforated-box and Gevrey perforated-strip shell-energy closures), and to pinpoint the exact analytic regularity boundary between Gevrey-$G^{\sigma}$ drifts and general Lipschitz phase drifts. All numbered theorems below are formally verified end-to-end from Mathlib in Lean~4 at \url{https://github.com/syz51/rh-zero-hardgap-alternative-hypothesis}; the strict separation between new main theorems (Table~A) and formalized classical prerequisites (Table~B) is recorded in Section~\ref{sec:verification}.
+
+\subsection{Why Naive Methods Fail and What Forces Our Five Mechanisms}
+\label{subsec:design-rationale}
+
+Before stating the main theorems, we explain the five analytic design choices driving the proofs so that none of the auxiliary objects appears unmotivated.
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.45em]
+  \item \emph{Non-holomorphic phase cancellation via Cauchy--Pompeiu.} Shifting a standard Perron contour for the dyadic M\"obius Dirichlet polynomial $D_{\mathrm{sh}}(t) = \sum_{X_1 < n \le 2X_1} \mu(n) n^{-1/2 - \ii t}$ across the critical line encounters simple poles of $1/\zeta(s)$ at every zero $\rho = \frac{1}{2} + \ii\gamma$, whose residues are uncontrolled without a lower bound on $|\zeta'(\rho)|$. Introducing the non-holomorphic factor $1 - F_0(\theta; \ImPart s)\chi(s)^2$, where $F_0(\theta; u) := \ee^{4\pi \ii \theta(u)}$ and $\chi(s) := \Gamma_{\R}(1-s)/\Gamma_{\R}(s)$ ($\Gamma_{\R}(s) := \pi^{-s/2}\Gamma(s/2)$) is the functional-equation factor ($\chi(\frac{1}{2}+\ii\gamma) = \ee^{-2\ii\vartheta(\gamma)}$), forces $1 - F_0(\theta; \gamma)\chi(\frac{1}{2}+\ii\gamma)^2 = 1 - \ee^{4\pi\ii(\theta(\gamma) - \bar{N}(\gamma))} = 0$ at every lattice zero simultaneously. Because $F_0(\theta; \ImPart s)$ depends only on $u = \ImPart s$, Green's (Cauchy--Pompeiu) theorem annihilates every lattice pole on the critical line while transferring the phase drift $\theta'(u)$ into an area $\dbar$-integral weighted by $\alpha^{-1/2}$ away from the critical line.
+
+  \item \emph{Perforated tiny-box excision through double zeros.} At any non-lattice or close-pair zero $\gamma \in E$, the factor $1 - F_0(\theta; \gamma)\chi(\frac{1}{2}+\ii\gamma)^2$ need not vanish, and naive residue evaluation diverges as $\pm O(\eta^{-1})$ on a coalescing pair $\gamma_{\ast} \pm \pi\eta / L_T$. Instead of shrinking the contour onto the poles, we excise disjoint rectangular boxes $B_j = [\frac{1}{2}-\alpha_j, \frac{1}{2}+\alpha_j] \times [u_j^-, u_j^+]$ surrounding $E$ whose boundary walls stay inside the Vitali--Hardy--Littlewood good bulk $\mathcal{G}(\lambda)$. Inside each tiny box, the contour integral $(2\pi\ii)^{-1}\oint_{\partial B_j} g(s)\,((s-\rho_0)^2 + d^2)^{-1}\,\dd s$ depends analytically on $d^2$: both the $O(d^{-1})$ pole blowup and the $O(d)$ linear error cancel identically, leaving an $O(d^2)$ perturbation continuously right through exact double zeros ($d = 0$).
+
+  \item \emph{Bypassing Chowla completely via Mirsky squarefree parity and narrow-band Toeplitz UV compression.} For smoothly drifting lattices, detecting energy in a dyadic M\"obius shell at log-scale $\omega \in [2, \beta L_2]$ uses unconditional two-point logarithmic Chowla bounds~\cite{TaoTeravainen2025} (or Tao~\cite{Tao2016} for fixed $\omega$). For the \emph{rigid} Alternative Hypothesis ($\theta \equiv \theta_0$), however, the $\dbar$-term vanishes identically, so we can avoid Chowla altogether. Since $\mu(n) \equiv \mu(n)^2 \pmod{2}$, any short-interval sum $\sum_{k=1}^H \mu(x+k)$ with odd squarefree count contributes at least $1$ to the squared sum, yielding the elementary Mirsky~\cite{Mirsky1948} lower bound $H \mathcal{V}_{\mu}(X, H) \ge M_{\mathrm{sqf}} - o(1)$ with $M_{\mathrm{sqf}} = \frac{6}{\pi^2} - \prod_p(1 - \frac{2}{p^2}) \approx 0.285293$. On the upper-bound side, covering a macro-band by a quadratic partition of shrinking micro-bands and applying Plancherel per micro-band drives the low-frequency band to $o(1)$ via a deep left-edge parity contour $\RePart s = \frac{1}{2} - c_L$ ($c_L \ge 2$), while a periodized narrow-band Toeplitz UV inequality bounds the high-frequency band by $\frac{2}{\pi^2} \approx 0.202642 \le C_{\mathrm{toep}}(2) = \frac{2}{\pi^2} + \frac{2\zeta(5)}{3\pi^2\zeta(10)} \approx 0.272615 < M_{\mathrm{sqf}}$ (even at fixed depth $c_L = 2$, $M_{\mathrm{sqf}}$ exceeds $C_{\mathrm{toep}}(2)$ by $4.65\%$---equivalently $C_{\mathrm{toep}}(2)$ lies $4.44\%$ below $M_{\mathrm{sqf}}$---and beats the integration-by-parts Montgomery--Vaughan ceiling $C_{\mathrm{MV}}(4) := \frac{24}{\pi^4} + \frac{2\zeta(9)}{7\pi^2\zeta(18)} \approx 0.275391$).
+
+  \item \emph{Shifted-Harper two-point correlation over Cauchy--Schwarz.} Bounding the cross-terms between distinct excised boxes $B_j, B_k$ by Cauchy--Schwarz against the single-point negative moment $I_{-1}(\alpha)$ loses a factor of $\alpha^{-1/2} \asymp L_T^{1/2}$ on short separations, capping non-adaptive box densities at $\eta_e = o(L_T^{-1/2})$. Writing $\omega_m := \beta L_2(T_0)$, because the log-correlated field $-\log|\zeta(\frac{1}{2}+\alpha+\ii u)|$ decorrelates across vertical shifts $\Delta$, a shifted-Harper two-point bound $I_{-p/2,-p/2}(\alpha, \Delta; \mathcal{G}) \ll \alpha^{-p^2/2}\min(\alpha^{-1}, |\Delta|^{-1})^{p^2/2}$ replaces $L_T$ by $\sqrt{\omega_m^{-1} L_T}$ after integrating over $|\Delta| \le \omega_m^{-1}$, lifting the non-adaptive box-closure threshold from $L_T^{-1/2}$ to $o((\omega_m/L_T)^{1/4})$ and unlocking full density-$1$ box closure ($\eta_e = o(1)$) whenever cross-box correlations decay at rate $r_e \ll \sqrt{\omega_m/L_T}$.
+
+  \item \emph{Why the universal $W^{1,1}$ Lipschitz ceiling freezes at $\gamma^{\ast} = \frac{1}{2}$ with explicit constant $2\sqrt{2}$.} For a Gevrey-$G^{\sigma}$ phase $\theta$, order-$k$ Taylor jets suppress $\dbar F_k$ super-polynomially in $\alpha$, lifting admissible drift rates up to $\psi = o(L_2 / L_3^{\sigma})$. For a general Lipschitz (non-Gevrey) phase $\theta$, no higher derivatives exist, so every $W^{1,1}$ strip extension $F(\alpha, u)$ must balance its boundary error $e_{\mathrm{b}}$ and left-edge energy against the weighted $\dbar$-energy $\int_0^{c_L} \alpha^{-1/2} \ee^{-\omega\alpha} \|\dbar F(\alpha,\cdot)\|_{L^2}\,\dd\alpha$. Testing the exact $W^{1,1}$ Fourier--Cauchy--Pompeiu identity at negative frequency $-\Omega = -2\omega$ on a periodic micro-sawtooth boundary datum pairs the exact mode $|c_{-1}(a)| = \frac{2a\cos(\pi a/2)}{\pi(1-a^2)}$ against the sharp supremum $\sup_{\alpha \ge 0} \alpha^{1/2}\ee^{-\omega\alpha} = (2\ee\omega)^{-1/2}$, forcing the universal lower bound $2\sqrt{2}\,\psi/\sqrt{\omega}$ across \emph{all} $W^{1,1}$ extensions and sealing general Lipschitz drifts sharply at $\psi = o(\sqrt{\omega})$ ($\gamma^{\ast} = \frac{1}{2}$).
+\end{enumerate}
+
+\subsection{Notation and Main Theorems}
+\label{subsec:main-theorems}
+
+Fix $T_0 \ge 16$ and $\delta \in (0, \frac{1}{2}]$. Write $Z(a, b] := \{\rho = \frac{1}{2}+\ii\gamma : \zeta(\rho) = 0,\ a < \gamma \le b\}$ for the nontrivial zeros in $(a, b]$ and $N(a, b] := \sum_{\rho \in Z(a, b]} m(\rho)$ for their multiplicity-weighted count, where $m(\rho) := \mathrm{ord}_{\rho}(\zeta)$. A finite set $E \subset [\frac{T_0}{2}, 3T_0]$ of critical-line zero ordinates defines a \emph{zero-hard-gap split} if every critical-line zero $\gamma \in [\frac{T_0}{2}, 3T_0] \setminus E$ is simple and any two distinct complementary zeros $\gamma_1 < \gamma_2$ in $[\frac{T_0}{2}, 3T_0] \setminus E$ satisfy $\gamma_2 - \gamma_1 \ge 2\pi\delta / \log(\gamma_2 / (2\pi))$, while \emph{zero} spacing, simplicity, or bounded local zero-density hypotheses are imposed on $E$. Write $E_{\mathrm{good}}(\delta, T_0, E)$ for the set of heights $t \in [T_0, 2T_0]$ at distance at least $\frac{\delta}{4}\alpha_0(t)$ from every critical-line zero $\gamma \notin E$. Given multiplicity weights $m(\gamma) \ge 1$ on $E$ with total mass $M(E) = \sum_{\gamma \in E} m(\gamma)$, the Hardy--Littlewood maximal exceedance set at threshold $\lambda > 0$ is
+\[
+  \mathcal{U}(E; T_0, \lambda) := \left\{u \in \R : \exists r > 0,\ \sum_{\gamma \in E \cap [u-r, u+r]} m(\gamma) > 2 r \cdot \frac{\lambda L_T(T_0)}{2\pi}\right\},
+\]
+and the associated \emph{Vitali good bulk} is $\mathcal{G}(E; T_0, \lambda) := [T_0, 2T_0] \setminus \mathcal{U}(E; T_0, \lambda)$ (taking $m(\gamma) = \mathrm{ord}_{\frac{1}{2}+\ii\gamma}(\zeta)$). For any measurable $S \subseteq \R$, write
+\[
+  I_{-k}(\alpha; T_0, S) := \frac{1}{T_0} \int_{[T_0, 2T_0] \cap S} \left|\zeta\left(\tfrac{1}{2} + \alpha + \ii t\right)\right|^{-2k} \dd t,
+\]
+and for a shift $\Delta \neq 0$ write the continuous two-point negative moment
+\[
+  I_{-p/2,-p/2}(\alpha, \Delta; T_0, G) := \frac{1}{T_0} \int_{[T_0, 2T_0] \cap G \cap (G - \Delta)} \left|\zeta\left(\tfrac{1}{2} + \alpha + \ii u\right)\right|^{-p} \left|\zeta\left(\tfrac{1}{2} + \alpha + \ii(u + \Delta)\right)\right|^{-p} \dd u.
+\]
+For a dyadic scale parameter $c_0 > 0$ with $X_1 := c_0 T_0 / (2\pi)$, let
+\[
+  D_{\mathrm{sh}}(X_1, 2X_1; t) := \sum_{X_1 < n \le 2X_1} \mu(n)\,n^{-1/2 - \ii t},
+\]
+with unweighted and Fej\'er-windowed shell energies ($W_{\mathrm{Fej}}(y) := \max(0, 2 - 4|y - \frac{1}{2}|)$)
+\begin{align*}
+  \mathcal{E}_{\mathrm{sh}}(c_0, T_0) &:= \frac{1}{T_0} \int_{T_0}^{2T_0} |D_{\mathrm{sh}}(X_1, 2X_1; t)|^2\,\dd t, \\
+  \mathcal{E}_{\mathrm{sh}}^{\mathrm{sm}}(c_0, T_0) &:= \frac{1}{T_0} \int_{T_0}^{2T_0} W_{\mathrm{Fej}}\!\left(\frac{t - T_0}{T_0}\right) |D_{\mathrm{sh}}(X_1, 2X_1; t)|^2\,\dd t.
+\end{align*}
+Given a phase function $\theta : \R \to \R$ and a list of disjoint rectangular excised boxes $B_j = [\frac{1}{2}-\alpha_j, \frac{1}{2}+\alpha_j] \times [u_j^-, u_j^+]$ with $0 < \alpha_j < \frac{1}{8}$ and zero-free horizontal walls $\zeta(\frac{1}{2}+\ii u_j^{\pm}) \neq 0$, we call $B_j$ a \emph{valid shell box} at height $T_0$ if in addition $u_j^+ - u_j^- \le 1$, $[u_j^-, u_j^+] \subseteq [T_0, 2T_0]$, and $\theta$ is continuous on $[u_j^-, u_j^+]$. On a strip $[T_1, T_2]$ ($T_1 \ge 12$) with slope bound $M_{\mathrm{sl}} \ge 0$, we call $(\theta, \{B_j\})$ an \emph{admissible perforated box configuration} if the boxes $B_j$ satisfy $T_1 \le u_1^- < u_1^+ \le u_2^- < \dots \le T_2$ with zero-free horizontal walls and $0 < \alpha_j < \frac{1}{8}$, $\theta$ is continuous on $[u_j^-, u_j^+]$ and $C^1$ on $(u_j^-, u_j^+)$ with $|\theta'(u)| \le M_{\mathrm{sl}}$, and on every inter-box slab $[v, w]$ all critical-line zeros are simple and satisfy $\bar{N}(\gamma) \equiv \theta(\gamma) \pmod{\frac{1}{2}}$ while $\theta$ is piecewise $C^1$ with $|\theta'(u)| \le M_{\mathrm{sl}}$ away from zeros. Write $\Psi_{X_1, X_2, t}(s) := \int_{\log X_1}^{\log X_2} \ee^{(s - \frac{1}{2} - \ii t)x}\,\dd x$, define the Cauchy--Pompeiu integrand
+\[
+  g_{\theta, X_1, X_2, t}(s) := \frac{1 - \ee^{4\pi\ii \theta(\ImPart s)} \chi(s)^2}{\zeta(s)}\,\Psi_{X_1, X_2, t}(s),
+\]
+the total excised-box contour sum $\Sigma_{\mathrm{box}}(\theta, X_1, 2X_1, t; \{B_j\}) := \sum_j \frac{1}{2\pi\ii}\oint_{\partial B_j} g_{\theta, X_1, 2X_1, t}(s)\,\dd s$, and its unweighted and Fej\'er-smoothed $L^2$ energies $\mathcal{E}_{\mathrm{box}}(\theta, c_0, T_0; \{B_j\})$ and $\mathcal{E}_{\mathrm{box}}^{\mathrm{sm}}(\theta, c_0, T_0; \{B_j\})$. Writing $\widehat{b}_{\theta, B}(x) := \frac{1}{2\pi\ii}\oint_{\partial B} \frac{1 - \ee^{4\pi\ii\theta(\ImPart s)}\chi(s)^2}{\zeta(s)}\,\ee^{(s-\frac{1}{2})x}\,\dd s$ for the Fourier coefficient of box $B$ (so $\frac{1}{2\pi\ii}\oint_{\partial B} g_{\theta, X_1, 2X_1, t}(s)\,\dd s = \int_{\log X_1}^{\log(2X_1)} \widehat{b}_{\theta, B}(x)\ee^{-\ii t x}\,\dd x$), define the $x$-space Fej\'er cross-term between two boxes $B_j, B_k$ at scale $c_0 > 0$ (with $x_0 := \log(c_0 T_0/(2\pi)) - \frac{1}{2}\log 2$) by
+\[
+  \mathcal{C}_{\mathrm{Fej}}(\theta, c_0, T_0; B_j, B_k) := \int_0^1 W_{\mathrm{Fej}}(y)\,\widehat{b}_{\theta, B_j}\!\bigl(x_0 + 2(\log 2)y\bigr)\,\overline{\widehat{b}_{\theta, B_k}\!\bigl(x_0 + 2(\log 2)y\bigr)}\,\dd y.
+\] For each box $B = [\frac{1}{2}-\alpha, \frac{1}{2}+\alpha] \times [u^-, u^+]$, define the horizontal-wall, vertical-wall, and total boundary amplitudes
+\begin{align*}
+  A_{\mathrm{hor}}(B) &:= \int_0^{\alpha} \left(\left|\zeta\bigl(\tfrac{1}{2}+\beta+\ii u^+\bigr)\right|^{-1} + \left|\zeta\bigl(\tfrac{1}{2}+\beta+\ii u^-\bigr)\right|^{-1}\right)\dd\beta, \\
+  A_{\mathrm{vert}}(B) &:= \int_{u^-}^{u^+} \left|\zeta\bigl(\tfrac{1}{2}+\alpha+\ii u\bigr)\right|^{-1}\dd u, \qquad
+  A(B) := A_{\mathrm{hor}}(B) + A_{\mathrm{vert}}(B),
+\end{align*}
+and the inter-box vertical gap $\mathrm{gap}(B_j, B_k) := \max(0, u_k^- - u_j^+, u_j^- - u_k^+)$. We say that $B$ has \emph{$M_0$-safe horizontal walls} at height $T$ if each wall $u \in \{u^-, u^+\}$ stays at distance at least $\pi/((M_0+1)L_T(T))$ from every critical-line zero in $(u - \alpha_0(T), u + \alpha_0(T)]$ and satisfies the radial zero-density bound $N(u-r, u+r] \le 2 M_0 r/\alpha_0(T)$ for all $r \in [\alpha_0(T), 2T+1]$.
+
+For any abscissa parameters $a_J \ge 1$ and $b > 0$, define the roof-shifted Hadamard zero-sum
+\[
+  H_{\mathrm{roof}}(T, a_J, b, u) := \frac{1}{2}\sum_{\rho} m(\rho)\log\frac{\bigl((a_J + b)\alpha_0(T)\bigr)^2 + (u - \gamma)^2}{\bigl(a_J\alpha_0(T)\bigr)^2 + (u - \gamma)^2} - \pi b,
+\]
+summed over all nontrivial zeros $\rho = \frac{1}{2}+\ii\gamma$, and write $H_u(b) := H_{\mathrm{roof}}(T_0, 1, b, u)$ for the base shift from $\alpha_0(T_0)$ to $(1+b)\alpha_0(T_0)$. Let $B_{\mathrm{L}}^{\mathrm{cont}}(T_0; C_1)$ be the set of heights $u \in [T_0, 2T_0]$ satisfying $H_u(b)/b \le C_1$ for all $1 \le b \le \frac{3}{4\pi} L_T(T_0)$, and let $B_{\mathrm{L}}(T_0; C_0, C_1)$ be the multiscale linear-shift bulk of simple critical-line zeros $\rho = \frac{1}{2}+\ii\gamma \in Z(T_0, 2T_0]$ satisfying both the Hadamard local repulsion bound $C_{\rho}(1) := \exp\bigl(\sum_{\rho' \neq \rho} m(\rho')\log(1 + \alpha_0(T_0)^2/(\gamma - \gamma')^2)\bigr) \le C_0$ and $H_{\gamma}(b)/b \le C_1$ for all $1 \le b \le L_T(T_0)/(2\pi L_2(T_0))$. Write $M_{\mathrm{hor}, p}(T_0; S) := \sum_{\rho \in Z(T_0, 2T_0] \cap S} m(\rho)|\zeta(\frac{1}{2}+\alpha_0(T_0)+\ii\gamma)|^{-2p}$ for the multiplicity-weighted discrete horizontal shifted moment, and define the optimal growing Calder\'on--Zygmund density threshold
+\[
+  M_0^{\ast}(p, T_0) := L_2^{1/(2p+1)} L_3^{-9/(2p+1)}, \qquad C_{\mathrm{roof}} := 2 + \frac{\pi}{2}.
+\]
+
+Our three main results are as follows.
+
+\begin{theorem}[Zero-Hard-Gap Vitali Bulk Excision, Perforated Tiny-Box Cauchy--Pompeiu, and Calder\'on--Zygmund Merged Clumps]
+\label{thm:part1}
+Assume RH. Fix $\delta \in (0, \frac{1}{2}]$, $\lambda > 0$, $C_0 \ge 1$, $C_1 \ge 0$, $C_{\mathrm{row}} \ge 1$, and positive wall/comparison constants $C_{\mathrm{hw}}, C_{\mathrm{hv}}, C_{\mathrm{disk}}, C_{\mathrm{na},s}, C_{\mathrm{na},b} > 0$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em,itemsep=0.35em]
+  \item \emph{Vitali bulk excision and sub-microscopic negative moment.} For any finite $E \subset \R$ with weights $m(\gamma) \ge 1$ and total mass $M(E) \le \eta_e T L_T(T)/(2\pi)$ ($T > 2\pi$), the exceedance set $\mathcal{U}(E; T, \lambda)$ is covered by at most $|E|$ pairwise-disjoint closed intervals of total length at most $(3\eta_e/\lambda) T$. At every $u \notin \mathcal{U}(E; T, \lambda)$ and $\alpha \ge 0$, $\Delta > 0$, the bad-zero Hadamard shift kernel satisfies
+  \[
+    \frac{1}{2}\sum_{\gamma \in E} m(\gamma)\log\frac{(\alpha+\Delta)^2 + (u-\gamma)^2}{\alpha^2 + (u-\gamma)^2} \le \frac{\lambda}{2}\Delta L_T(T).
+  \]
+  Consequently, there exists $C_{\mathrm{sub}} = C_{\mathrm{sub}}(\delta, \lambda) > 0$ such that for every $T_0 \ge \ee^{10}$, every zero-hard-gap split $(E, \delta, T_0)$, and every $\alpha \in (0, \frac{1}{2}]$,
+  \[
+    I_{-1}\bigl(\alpha; T_0, \mathcal{G}(E; T_0, \lambda)\bigr) \le \frac{C_{\mathrm{sub}}}{\alpha}.
+  \]
+
+  \item \emph{Perforated Cauchy--Pompeiu Green identity and $O(d^2)$ close-pair cancellation through double zeros.} For every $0 < X_1 \le X_2$, every admissible perforated box configuration $\{B_j\}$ on $[T_1, T_2]$ ($T_1 \ge 12$) with phase slope bound $M_{\mathrm{sl}} \ge 0$, and every $\eta \in (0, \frac{1}{8})$, the contour shift of $g_{\theta, X_1, X_2, t}$ from $\RePart s = \frac{5}{4}$ to $\RePart s = \frac{1}{4}$ satisfies the exact perforated Green identity equating the right vertical integral to the left vertical integral, perforated horizontal cuts, perforated $\dbar$-area integral, box sum $\Sigma_{\mathrm{box}}$, and micro-strip/neck residual $\mathcal{R}_{\eta}$; moreover, $\int_{T_0}^{2T_0} |\mathcal{R}_{\eta}(t)|^2\,\dd t \to 0$ as $\eta \to 0^+$. Furthermore, for any function $H$ analytic near $\rho_0 \in \C$, there exist $r > 0$ and $C \ge 0$ such that the close-pair residue sum $R_H(d) := (H(\rho_0+\ii d)-H(\rho_0-\ii d))/(2\ii d)$ (extended by $H'(\rho_0)$ at $d=0$) satisfies $|R_H(d) - H'(\rho_0)| \le C d^2$ for $|d| < r$ and is continuous at $d = 0$; for any $g$ continuous and bounded by $M_g$ on the closed rectangle $R = [\RePart\rho_0 - \alpha, \RePart\rho_0 + \alpha] \times [\ImPart\rho_0 - h, \ImPart\rho_0 + h]$ with $r_w := \min(\alpha, h)$, the model tiny-box contour $\mathcal{I}_{\mathrm{box}}(d) := \frac{1}{2\pi\ii}\oint_{\partial R} \frac{g(s)}{(s-\rho_0)^2 + d^2}\,\dd s$ obeys
+  \[
+    |\mathcal{I}_{\mathrm{box}}(d) - \mathcal{I}_{\mathrm{box}}(0)| \le \frac{4(2h + 2\alpha) M_g}{3\pi r_w^4}\,d^2 \qquad \left(|d| \le \frac{r_w}{2}\right).
+  \]
+
+  \item \emph{Calder\'on--Zygmund merged-clump structural bounds and three-regime shell closure.} There exist constants $T_{\mathrm{ccm}} \ge 1000$, $C_{\mathrm{CCM}} > 0$, $C_{\mathrm{rf}} > 0$, and $C_w > 0$ such that:
+  \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.6em]
+    \item Every high-density interval $[u_L, u_R] \subseteq [T, 2T]$ ($T \ge T_{\mathrm{ccm}}$, $M_0 \ge 12$) with unfolded zero density $\ge M_0/6$ has length $u_R - u_L \le 1$ and multiplicity-weighted zero count $\le 2 C_{\mathrm{CCM}} L_T / L_2$;
+    \item For every $T \ge 1000$, $M_0 \ge 1$, $u \in [T, 2T]$, $a_J \ge 1$, and $b \ge C_{\mathrm{rf}}/\pi$ with $(a_J+b)\alpha_0(T) \le \frac{3}{2}$, under the roof density bound $N(u - x a_J\alpha_0(T), u + x a_J\alpha_0(T)] \le 4 M_0 a_J \max(1, x)$ for $0 < x \le (2T+1)/(a_J\alpha_0(T))$, the roof-shifted Hadamard log-ratio satisfies $H_{\mathrm{roof}}(T, a_J, b, u)/b \le 2 C_{\mathrm{roof}} M_0$;
+    \item For every $T \ge 1000$, $M_0 \ge 1$, and valid excised box $B$ with $[u^-, u^+] \subseteq [T, 2T]$, half-width $\alpha_0(T)$, and $M_0$-safe horizontal walls,
+    \begin{multline*}
+      A_{\mathrm{hor}}(B) \le \alpha_0(T)\exp\bigl(2 M_0 \log(3(M_0+1)) + \pi M_0 + C_w\bigr) \\
+      \times \Bigl(\bigl|\zeta(\tfrac{1}{2}+\alpha_0(T)+\ii u^+)\bigr|^{-1} + \bigl|\zeta(\tfrac{1}{2}+\alpha_0(T)+\ii u^-)\bigr|^{-1}\Bigr);
+    \end{multline*}
+    \item In each of the three regimes below, there exist constants $\beta, c', C', X_1 > 0$ ($X_1 \ge 16$) and a positive decay constant ($C_{\mathrm{sep}}$, $C_{\mathrm{omni}}$, or $C_{\mathrm{na}}$) such that for all $X \ge X_1$, outside an exceptional set $E_{\mathrm{tt}} \subset [\sqrt{X}, X]$ of logarithmic density at most $C'(\log X)^{-c'}$, for every $T_0 \in [\sqrt{X}, X] \setminus E_{\mathrm{tt}}$ and every ordered list of valid merged Calder\'on--Zygmund shell boxes $\{B_j\}$ on $[T_0, 2T_0]$ (with $u_j^+ - u_j^- \le 1$, continuous phase $\theta$ on $[u_j^-, u_j^+]$, half-width $\alpha_0(T_0)$, and unfolded width $\ge 1$) with $M_0$-safe horizontal walls ($M_0 = M_0^{\ast}(p, T_0)$), wall comparison $A(B_j) \le C_{\mathrm{hw}} A_{\mathrm{hor}}(B_j)$, and anchor zeros $\rho_j^{\pm} \in B_{\mathrm{L}}(T_0; C_0, 2 C_{\mathrm{roof}} M_0)$ within $\pi/L_T$ of $u_j^{\pm}$ satisfying $|\zeta(\frac{1}{2}+\alpha_0(T_0)+\ii u_j^{\pm})|^{-1} \le C_{\mathrm{disk}}|\zeta(\frac{1}{2}+\alpha_0(T_0)+\ii\gamma_j^{\pm})|^{-1}$, the perforated-box shell energies vanish and fall strictly below the M\"obius shell diagonal ($\mathcal{E}_{\mathrm{box}} < \mathcal{E}_{\mathrm{sh}}$ and $\mathcal{E}_{\mathrm{box}}^{\mathrm{sm}} < \mathcal{E}_{\mathrm{sh}}^{\mathrm{sm}}$; evaluated at $c_0 = \ee^{\beta L_2(T_0)}$ in the first two regimes):
+    \begin{itemize}[leftmargin=1.2em]
+      \item \emph{Separated ($p = \frac{5}{2}$, box count $\le \eta_e T_0 L_T$, row-sum $\sum_k (1 + \mathrm{gap}(B_j, B_k)^2)^{-1} \le C_{\mathrm{row}}$):} $\eta_e \le L_T^{-1} \exp(-C_{\mathrm{sep}} L_2^{5/6} L_3)$ gives $\mathcal{E}_{\mathrm{box}} \le \exp(-(C_{\mathrm{sep}}/4) L_2^{2/3} L_3) \to 0$;
+      \item \emph{Omniscient clustered ($p = 2$, box count $\le \eta_e T_0 L_T$):} $\eta_e \le L_T^{-2} \ee^{-C_{\mathrm{omni}} L_2^{4/5} L_3^{4/5}}$ bounds the wall mean $\frac{1}{T_0}\sum_j A_{\mathrm{hor}}(B_j)^2 \le \ee^{-(C_{\mathrm{omni}}/8) L_2^{4/5} L_3^{4/5}} \to 0$, and at $\eta_e \le L_T^{-4} \ee^{-C_{\mathrm{omni}} L_2^{4/5} L_3^{4/5}}$ the full shell energy satisfies $\mathcal{E}_{\mathrm{box}} \le \ee^{-(C_{\mathrm{omni}}/8) L_2^{4/5} L_3^{4/5}} < \mathcal{E}_{\mathrm{sh}}$;
+      \item \emph{Non-adaptive ($p = 1$, box heights $u_j^+ - u_j^- \le (\beta L_2)^{-1}$, vertical comparison $A(B_j) \le C_{\mathrm{hv}} E(M_0, C_w) A_{\mathrm{vert}}(B_j)$ with $E(M_0, C_w)$ the exponential factor of~\textup{(c)}, anchor $M_{\mathrm{hor},1}$ proportionality with constant $C_{\mathrm{na},s}\eta_e$, and two-point proportionality on $\bigcup_j[u_j^-,u_j^+]$ vs.\ $B_{\mathrm{L}}^{\mathrm{cont}}(T_0; C_1)$ with constant $C_{\mathrm{na},b}\eta_e^2$):} $\eta_e \le L_T^{-1/4} \exp(-C_{\mathrm{na}} L_2^{2/3} L_3^2)$ yields $\omega \in [\frac{1}{2}\beta L_2, \beta L_2]$ with $\mathcal{E}_{\mathrm{box}} \le \exp(-(C_{\mathrm{na}}/4) L_2^{2/3} L_3^2) < \mathcal{E}_{\mathrm{sh}}$.
+    \end{itemize}
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+For our second theorem, let $\mathcal{V}_{\mu}(X, H) := \frac{1}{H(X+1)}\sum_{x=0}^X \bigl(\sum_{k=1}^H \mu(x+k)\bigr)^2$ denote the normalized short-interval M\"obius variance, set
+\[
+  M_{\mathrm{sqf}} := \frac{6}{\pi^2} - \prod_{p} \left(1 - \frac{2}{p^2}\right), \qquad
+  C_{\mathrm{toep}}(2) := \frac{2}{\pi^2} + \frac{2\,\zeta(5)}{3\pi^2\,\zeta(10)},
+\]
+and call a zero configuration a \emph{zero-hard-gap strict pure AH realization} if there exists a constant phase $\theta_0 \in \R$ such that for all $H \ge 1$, $\eta, r, \varepsilon > 0$ with $4r \le \eta$, and all sufficiently large $a \ge a_0(H, \eta, r, \varepsilon)$ (writing $\Delta := \log(1 + H\ee^{-a})$ and letting $\Sigma_{\mathrm{box}}^{\mathrm{par}}(t) := \sum_j \frac{1}{2\pi\ii}\oint_{\partial B_j} (1 - \ee^{4\pi\ii\theta_0}\chi(s)^2)\zeta(s)^{-1} K_{\Delta,\varphi}(t; s)\,\dd s$ be the parity box-contour sum for the $C^2$ quintic macro-bump $\varphi$ on $[a-2r, a+\eta+2r]$ defined in Section~\ref{sec:proof-parity}), every strip $[T_0, T_U'] \subseteq [12, 2\pi \ee^a]$ admits an admissible perforated box configuration $\{B_j\}$ with constant phase $\theta_0$ (so every inter-box critical-line zero is simple and satisfies $\bar{N}(\gamma) \equiv \theta_0 \pmod{\frac{1}{2}}$) whose parity box-contour $L^2$ energy obeys $\frac{1}{\pi}\int_0^{T_U^{\ast}} |\Sigma_{\mathrm{box}}^{\mathrm{par}}(t)|^2\,\dd t \le \varepsilon$ for every $0 < T_U^{\ast} \le T_U'$. For $\sigma > 1$ and $\psi > 0$, a smooth phase $\theta$ belongs to the \emph{Gevrey class} $G^{\sigma}(\psi; I)$ on an interval $I$ if $|\theta^{(j)}(u)| \le (j!)^{\sigma} \psi^j$ for all $j \ge 1$ and $u \in I$, with capped order-$k$ Taylor-jet extension strip width $c_L'(\sigma, \psi, k) := \min\bigl(\frac{1}{4}, (2\ee k^{\sigma - 1} \psi)^{-1}\bigr)$. Given $k \ge 1$, $\theta$, $c_0 = \ee^{\omega}$, $0 < \alpha_{\mathrm{box}} < c_L' \le \frac{1}{4}$, and $S \subseteq \R$, define the perforated Gevrey strip energies $\mathcal{E}_{\mathrm{Gev}}(k, \theta, c_0, \alpha_{\mathrm{box}}, c_L', T_0; S)$ and $\mathcal{E}_{\mathrm{Gev}}^{\mathrm{sm}}(k, \theta, c_0, \alpha_{\mathrm{box}}, c_L', T_0; S)$ as the unweighted and Fej\'er-smoothed $L^2$ means over $t \in [T_0, 2T_0]$ of the sum of the perforated bulk $\dbar$-integral over $[\alpha_{\mathrm{box}}, c_L'] \times ([T_0, 2T_0] \cap S)$ and the left-edge integral along $\RePart s = \frac{1}{2} - c_L'$ for the order-$k$ Taylor-jet phase $F_k(-\alpha, u) := \exp\bigl(4\pi\ii\sum_{j=0}^k \frac{(\ii\alpha)^j}{j!}\theta^{(j)}(u)\bigr)$.
+
+\begin{theorem}[Chowla-Free Rigid Zero-Hard-Gap AH Refutation and Shifted-Harper / Gevrey Shell-Energy Closures]
+\label{thm:part2}
+Assume RH. Fix $\delta \in (0, \frac{1}{2}]$, $\lambda > 0$, $0 < c_{\alpha} \le C_{\alpha}$, $C_h, C_w, C_{\mathrm{na}}, C_r > 0$, $\sigma > 1$, $\delta_b \ge 1$, and $C_1 \ge 0$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em,itemsep=0.35em]
+  \item \emph{Completely Chowla-free and Tao--Ter\"av\"ainen-free refutation of rigid zero-hard-gap AH.} Every zero-hard-gap strict pure AH realization satisfies the narrow-band Toeplitz upper bound
+  \[
+    \limsup_{X \to \infty} H\,\mathcal{V}_{\mu}(X, H) \le C_{\mathrm{toep}}(2) \qquad (\forall H \ge 1).
+  \]
+  Since $0 < C_{\mathrm{toep}}(2) < M_{\mathrm{sqf}}$ while Mirsky's parity bound yields $\liminf_{X \to \infty} H\,\mathcal{V}_{\mu}(X, H) \ge M_{\mathrm{sqf}}$ for squarefree $H \ge 2$, \emph{no zero-hard-gap strict pure AH realization exists}. In particular, global rigid half-integer spacing---all zeros simple with normalized gaps $\bar{N}(\gamma_{n+1}) - \bar{N}(\gamma_n) \in \frac{1}{2}\N$ for $T \ge 12$---implies zero-hard-gap strict pure AH with empty box list and is refuted under RH alone without Chowla's conjecture.
+
+  \item \emph{Four-regime Shifted-Harper and Gevrey-$G^{\sigma}$ perforated-box and perforated-strip shell-energy closures.} Outside an exceptional set $E_{\mathrm{tt}} \subset [\sqrt{X}, X]$ of logarithmic density $O((\log X)^{-c'})$, for every $T_0 \in [\sqrt{X}, X] \setminus E_{\mathrm{tt}}$ and every zero-hard-gap split $(E, \delta, T_0)$ with ordered valid shell boxes $\{B_j\}$ on $[T_0, 2T_0]$ (having $u_j^+ - u_j^- \le 1$, continuous phase $\theta$ on $[u_j^-, u_j^+]$, half-width $\alpha \in [c_{\alpha}/\log T_0, C_{\alpha}/\log T_0]$, and $A(B_j) \le C_h A_{\mathrm{vert}}(B_j)$; writing $U := \bigcup_j [u_j^-, u_j^+]$), the genuine perforated-box and Gevrey perforated-strip energies fall strictly below both unweighted and Fej\'er-smoothed M\"obius shell energies ($\mathcal{E}_{\mathrm{box}} < \mathcal{E}_{\mathrm{sh}}$, $\mathcal{E}_{\mathrm{box}}^{\mathrm{sm}} < \mathcal{E}_{\mathrm{sh}}^{\mathrm{sm}}$; and $\mathcal{E}_{\mathrm{Gev}} < \mathcal{E}_{\mathrm{sh}}$, $\mathcal{E}_{\mathrm{Gev}}^{\mathrm{sm}} < \mathcal{E}_{\mathrm{sh}}^{\mathrm{sm}}$) in all four regimes:
+  \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.6em]
+    \item \emph{Non-adaptive:} $\eta_e(T) = o\bigl((\beta L_2 / L_T)^{1/4}\bigr)$ under short-box heights $u_j^+ - u_j^- \le C_w \alpha$, single-point proportionality $I_{-1}(\alpha; T_0, U) \le \allowbreak C_{\mathrm{na}}\eta_e(T_0) \allowbreak I_{-1}(\alpha; T_0, \mathcal{G})$, and two-point proportionality $I_{-1/2,-1/2}(\alpha, \Delta; T_0, U) \le \allowbreak C_{\mathrm{na}}\eta_e(T_0)^2 \allowbreak I_{-1/2,-1/2}(\alpha, \Delta; T_0, \mathcal{G})$ ($\Delta \in (0, 1]$), for some $\omega \in [\frac{1}{2}\beta L_2, \beta L_2]$;
+    \item \emph{Omniscient clustered:} $\eta_e(T) = o(L_T^{-2} L_2^{-2})$ requiring only $U \subseteq \mathcal{G}(E; T_0, \lambda)$ and $|U|/T_0 \le \eta_e(T_0)$ (with zero non-adaptive or $O(\alpha)$ short-box height assumption beyond the unit-height shell-box cap $u_j^+ - u_j^- \le 1$), at $\omega = \beta L_2$;
+    \item \emph{Cross-box decoherence (full density-$1$):} $\eta_e(T) = o(1)$ under the short-box and non-adaptive hypotheses of (a) whenever the $\omega$-averaged $x$-space Fej\'er cross-terms between distinct boxes $j \neq k$ satisfy
+    \begin{align*}
+      \left|\frac{2}{\beta L_2}\int_{\frac{1}{2}\beta L_2}^{\beta L_2} \mathcal{C}_{\mathrm{Fej}}(\theta, \ee^{\omega}, T_0; B_j, B_k)\,\dd\omega\right| \\
+      \le r_e(T_0)\,\frac{5120\,\ee^{16}}{\pi^2}\,\frac{(X_m^{\alpha}+1)^2 A(B_j)A(B_k)}{\bigl(1+\mathrm{gap}(B_j, B_k)^2\bigr)\bigl(1+\beta L_2\,\mathrm{gap}(B_j, B_k)\bigr)}
+    \end{align*}
+    (with $X_m := \ee^{\beta L_2} T_0/(2\pi)$ and $r_e(T) \le C_r \sqrt{\beta L_2 / L_T}$), for some $\omega \in [\frac{1}{2}\beta L_2, \beta L_2]$;
+    \item \emph{Gevrey-$G^{\sigma}$ smooth phase drift:} For any $\psi(T) > 0$ with $\psi(T) L_3^{\sigma} / L_2 \to 0$ and any $\theta \in G^{\sigma}(\psi(T_0); [T_0, 2T_0])$, at $\omega_m = \beta \log\log X$ there exists $k \ge 1$ with $0 < \alpha_{\mathrm{box}} = 2\pi\delta_b / L_T < c_L' \le \frac{1}{4}$ achieving $\mathcal{E}_{\mathrm{Gev}} < \mathcal{E}_{\mathrm{sh}}$ and $\mathcal{E}_{\mathrm{Gev}}^{\mathrm{sm}} < \mathcal{E}_{\mathrm{sh}}^{\mathrm{sm}}$ on $\mathcal{G}(E; T_0, \lambda)$.
+  \end{enumerate}
+
+  \item \emph{Shifted-Harper two-point correlation engine.} For every $p > 0$, there exists $C_p > 0$ such that for all $0 < |\Delta| \le 1$,
+  \[
+    I_{-p/2,-p/2}(\alpha, \Delta; T_0, G) \le C_p\,\Lambda(T_0, \alpha)^{p^2/2} \min\bigl(\Lambda(T_0, \alpha), |\Delta|^{-1}\bigr)^{p^2/2},
+  \]
+  where $\Lambda(T_0, \alpha) := \min(\log T_0, 1/\max(\alpha, 1/\log T_0))$, across (i) all $T_0 \ge \ee^{\ee^2} + 1$ and measurable $G \subseteq \mathcal{G}(E; T_0, \lambda)$ for $\alpha \in [c_{\alpha}/\log T_0, \frac{1}{2}]$, (ii) all $T_0 \ge \ee^{\ee^2} + 1$ and $G = \mathcal{G}(E; T_0, \lambda) \cap E_{\mathrm{good}}(\delta, T_0, E)$ down to $\alpha \in [0, \frac{1}{2}]$, and (iii) all $T_0 \ge \ee^{16}$ and measurable $G \subseteq B_{\mathrm{L}}^{\mathrm{cont}}(T_0; C_1)$ at $\alpha = \alpha_0(T_0)$ (yielding also the unclipped $\alpha^{-p^2/2}\min(\alpha^{-1}, |\Delta|^{-1})^{p^2/2}$ bound in cases (i) and (iii)).
+\end{enumerate}
+\end{theorem}
+
+Our third theorem is completely unconditional and establishes the exact analytic optimality of the Lipschitz drift exponent $\gamma^{\ast} = \frac{1}{2}$. For $a < b$ and $\Omega \in \R$, set
+\[
+  \widehat{g}_{[a,b]}(-\Omega) := \frac{1}{b-a}\int_a^b g(u)\ee^{\ii\Omega u}\,\dd u, \quad
+  \|g\|_{L^2_{\mathrm{avg}}(a,b)} := \left(\frac{1}{b-a}\int_a^b |g(u)|^2\,\dd u\right)^{1/2},
+\]
+and define the $\dbar$-energy functional $\mathcal{E}_{\dbar}(a, b, \omega, c_L; \dbar F) := \int_0^{c_L} \alpha^{-1/2} \ee^{-\omega\alpha} \|\dbar F(\alpha, \cdot)\|_{L^2_{\mathrm{avg}}(a,b)}\,\dd\alpha$. Let $\phi_{\mathrm{saw}}(a; v)$ be the symmetric triangle wave equal to $a v$ on $[-\frac{\pi}{2}, \frac{\pi}{2}]$ and $a(\pi - v)$ on $[\frac{\pi}{2}, \frac{3\pi}{2}]$, set $m_a(v) := \ee^{\ii\phi_{\mathrm{saw}}(a; v)}$, and define the rescaled micro-sawtooth boundary datum $f_{\omega,\psi}(u) := m_{2\pi\psi/\omega}(2\omega u)$ on $I_{\omega} := [-\frac{\pi}{4\omega}, \frac{3\pi}{4\omega}]$ (so that $4\pi\theta(u) = \phi_{\mathrm{saw}}(a; 2\omega u)$ has exact Lipschitz phase slope $|\theta'(u)| = \frac{2\omega a}{4\pi} = \psi$ when $a = 2\pi\psi/\omega$).
+
+\begin{theorem}[Universal $W^{1,1}$ Fourier--Cauchy--Pompeiu Regularity Seal at $\gamma^{\ast} = \frac{1}{2}$]
+\label{thm:part3}
+Unconditionally (without RH):
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em,itemsep=0.35em]
+  \item \emph{Genuine $W^{1,1}$ Fourier--Cauchy--Pompeiu identity.} For any $a < b$, $c_L \ge 0$, $\Omega \in \R$, integrable $f : [a, b] \to \C$, and any strip extension $F(\alpha, u)$ that is absolutely continuous along every horizontal and vertical slice with a.e.\ partial derivatives $(F_{\alpha}, F_u)$, $\Omega$-periodic boundary condition $F(\alpha, b)\ee^{\ii\Omega b} = F(\alpha, a)\ee^{\ii\Omega a}$, and product-integrable integrand on $(0, c_L] \times (a, b]$,
+  \begin{multline*}
+    \widehat{f}_{[a,b]}(-\Omega) = -\widehat{(F(0,\cdot)-f)}_{[a,b]}(-\Omega) + \ee^{-\Omega c_L}\widehat{F(c_L,\cdot)}_{[a,b]}(-\Omega) \\
+    + \int_0^{c_L} \ee^{-\Omega\alpha}\,\widehat{(-F_{\alpha}(\alpha,\cdot) + \ii F_u(\alpha,\cdot))}_{[a,b]}(-\Omega)\,\dd\alpha.
+  \end{multline*}
+
+  \item \emph{Universal $W^{1,1}$ regularity seal with explicit constant $2\sqrt{2}$.} For every $\omega, \psi > 0$ with $\psi/\omega \le 1/(4\pi)$, every $c_L \ge 0$, and every admissible $W^{1,1}$ strip extension $F(\alpha, u)$ of $f_{\omega,\psi}$ on $[0, c_L] \times I_{\omega}$ (with $e_{\mathrm{b}}(u) := F(0, u) - f_{\omega,\psi}(u)$ and $\dbar F := \frac{1}{2}(-F_{\alpha} + \ii F_u)$),
+  \begin{equation}
+    \label{eq:w11-seal}
+    2\sqrt{2}\,\frac{\psi}{\sqrt{\omega}} \;\le\; \sqrt{\omega}\,\|e_{\mathrm{b}}\|_{L^2_{\mathrm{avg}}(I_{\omega})} + \sqrt{\omega}\,\ee^{-2\omega c_L}\|F(c_L,\cdot)\|_{L^2_{\mathrm{avg}}(I_{\omega})} + \sqrt{\frac{2}{\ee}}\,\mathcal{E}_{\dbar}(I_{\omega}, \omega, c_L; \dbar F).
+  \end{equation}
+  In particular, no $W^{1,1}$ strip extension can make the combined boundary, left-edge, and $\dbar$ error vanish once $\psi \gg \sqrt{\omega}$, sealing general Lipschitz drifts at exponent $\gamma^{\ast} = \frac{1}{2}$.
+
+  \item \emph{Exact micro-sawtooth negative Fourier mode.} For every $a \in \R \setminus \{\pm 1\}$,
+  \[
+    \widehat{(m_a)}_{[-\pi/2, 3\pi/2]}(-1) = \frac{-2 a \cos(\pi a / 2)}{\pi(1 - a^2)},
+  \]
+  and for every $\omega, \psi > 0$ with $\psi/\omega \le 1/(4\pi)$, $\sqrt{\omega}\,|\widehat{(f_{\omega,\psi})}_{I_{\omega}}(-2\omega)| \ge 2\sqrt{2}\,(\psi/\sqrt{\omega})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Peer-reviewed Tao (2016) fallback and scope distinction]
+\label{rem:tao2016-fallback}
+Theorem~\ref{thm:part2}(1) is a complete, unbridged refutation of rigid zero-hard-gap AH that is 100\% independent of both Tao~\cite{Tao2016} and Tao--Ter\"av\"ainen~\cite{TaoTeravainen2025}. By contrast, Theorems~\ref{thm:part1}(3)(d) and~\ref{thm:part2}(2) establish separate strict shell-energy closures ($\mathcal{E}_{\mathrm{box}} < \mathcal{E}_{\mathrm{sh}}$ on excised boxes and $\mathcal{E}_{\mathrm{Gev}} < \mathcal{E}_{\mathrm{sh}}$ on the perforated strip $[\alpha_{\mathrm{box}}, c_L'] \times ([T_0, 2T_0] \cap \mathcal{G})$); assembling those separate energy closures into a single end-to-end smooth-drift contradiction additionally requires combining them with the horizontal cuts at $T_1, T_2$ and the micro-slab $(0, \alpha_{\mathrm{box}})$. In Theorems~\ref{thm:part1}(3)(d) and~\ref{thm:part2}(2), the growing log-scale range $\omega \in [2, \beta L_2]$ uses the unconditional quantitative two-point logarithmic Chowla theorem of Tao--Ter\"av\"ainen~\cite[Theorem~3.1(ii)]{TaoTeravainen2025} (formalized end-to-end from Mathlib in Table~B.1). Replacing~\cite{TaoTeravainen2025} by the peer-reviewed theorem of Tao~\cite{Tao2016} immediately recovers the same perforated-box closures at any fixed $\omega \ge 2$ (with qualitative $o(1)$ exceptional-set logarithmic density and $\beta L_2$ replaced by fixed $\omega$, e.g.\ $\eta_e = o(L_T^{-1/4})$ in the non-adaptive regime and $r_e \ll L_T^{-1/2}$ for density-$1$ decoherence) and recovers the Gevrey-$G^{\sigma}$ strip bound for $\psi = o(1)$ at any sufficiently large fixed $\omega = \omega_0(\delta, \lambda) \ge 2$ (chosen large enough to dominate the bulk constant $C_{\mathrm{sub}}(\delta, \lambda)$).
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of the three original flagship theorems (Table~A). Here $L_T = \log(T_0/(2\pi))$, $L_k = \log_k T_0$, $\eta_e$ is the excised zero-density fraction on $E$, $\psi$ is the phase-drift rate, $\omega \in [2, \beta L_2]$ is the M\"obius shell log-scale (using~\cite{TaoTeravainen2025}; fixed $\omega \ge 2$ uses~\cite{Tao2016} alone), and $\mathcal{E}_{\mathrm{box}} < \mathcal{E}_{\mathrm{sh}}$ denotes strict closure of perforated-box shell energy below the M\"obius diagonal.}
+\label{tab:main-results}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{3.35cm} >{\raggedright\arraybackslash}p{6.55cm} >{\raggedright\arraybackslash}p{2.45cm} @{}}
+\toprule
+Result & Regime / Object & Sharp Threshold or Exact Constant & Hypotheses \\
+\midrule
+Thm.~\ref{thm:part1}(1)--(2) & Vitali bulk $\mathcal{G}(\lambda)$ \& tiny-box CP & $I_{-1} \ll \alpha^{-1}$; $O(d^2)$ cancellation through double zeros & RH alone \\
+Thm.~\ref{thm:part1}(3) & CZ merged clumps (sep / omni / non-adapt) & $L_T^{-1}\ee^{-C L_2^{5/6}L_3}$, $L_T^{-2}\ee^{-C L_2^{4/5}L_3^{4/5}}$ ($L_T^{-4}$ full), $L_T^{-1/4}\ee^{-C L_2^{2/3}L_3^2}$ & RH alone \\
+Thm.~\ref{thm:part2}(1) & Rigid zero-hard-gap Pure AH & $\frac{2}{\pi^2} \le C_{\mathrm{toep}}(2) \approx 0.272615 < M_{\mathrm{sqf}} \approx 0.285293$ & RH alone (no Chowla) \\
+Thm.~\ref{thm:part2}(2)(a)--(c) & Shifted-Harper (non-adapt / omni / decoh) & $o((\beta L_2/L_T)^{1/4})$, $o(L_T^{-2}L_2^{-2})$, $\eta_e = o(1)$ ($r_e \ll \sqrt{\beta L_2/L_T}$) & RH alone \\
+Thm.~\ref{thm:part2}(2)(d) & Gevrey-$G^{\sigma}$ strip ($\sigma > 1$) & $\psi = o(L_2 / L_3^{\sigma}) \implies \mathcal{E}_{\mathrm{Gev}} < \mathcal{E}_{\mathrm{sh}}$ & RH alone \\
+Thm.~\ref{thm:part2}(3) & Shifted-Harper two-point engine & $I_{-p/2,-p/2} \ll \Lambda^{p^2/2}\min(\Lambda, |\Delta|^{-1})^{p^2/2}$ & RH alone \\
+Thm.~\ref{thm:part3}(1)--(3) & Universal $W^{1,1}$ Fourier--CP seal & Explicit constant $2\sqrt{2}$, sharp ceiling $\gamma^{\ast} = \frac{1}{2}$ & Unconditional \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{\textbf{Program Context.}}
+This paper sits in a linked series of formally verified analytic-number-theory studies under RH: it builds directly on our hard-gap negative-moment and adjoint-conservation foundation~\cite{Sun2026HardGap} (\href{https://doi.org/10.5281/zenodo.24965521}{\code{10.5281/zenodo.24965521}}), critical $k = \frac{1}{2}$ and subcritical $0 < k < \frac{1}{2}$ RH negative moments~\cite{Sun2026MicroWindow} (\href{https://doi.org/10.5281/zenodo.24990953}{\code{10.5281/zenodo.24990953}}), and optimal-$\lambda$ $B_2(C_0)$ $O(T)$ closure, discrete $k > \frac{1}{2}$ moments, and shaved Harper bounds~\cite{Sun2026MultiscaleBulk} (\href{https://doi.org/10.5281/zenodo.24996920}{\code{10.5281/zenodo.24996920}}). Once rigid zero-hard-gap lattices are ruled out and smoothly drifting shell energies are closed under RH alone by Theorems~\ref{thm:part1}--\ref{thm:part3}, a natural follow-on question immediately arises: \emph{what is the maximum coherence length $\Delta_M$ over which piecewise-rigid half-integer spacings can persist under discontinuous adaptive phase resets?} That discontinuous block-phase problem is resolved down to $\Delta_M \ge \exp(c\sqrt{L_2 L_3})$ ($c > \sqrt{2}$) via Ballot--Bessel decomposition in the companion paper~\cite{Sun2026BallotBessel} (\url{https://github.com/syz51/rh-omniscient-block-phase-ballot-bessel}).
+
+\section{Proof of Theorem~\ref{thm:part1}: Vitali Bulk Excision, Perforated Tiny-Box Cauchy--Pompeiu, and Calder\'on--Zygmund Merged Clumps}
+\label{sec:proof-part1}
+
+\paragraph{\textbf{Proof Strategy Roadmap.}}
+We establish Theorem~\ref{thm:part1} in three stages. First, we apply the 1D Vitali $3$-dilation covering lemma to the Hardy--Littlewood maximal exceedance set $\mathcal{U}(E; T, \lambda)$ of the excised zero measure $\mu_E = \sum_{\gamma \in E} m(\gamma)\delta_{\gamma}$, bounding both its measure and the radial-decreasing Hadamard shift kernel on the complement $\mathcal{G}(E; T_0, \lambda)$, which transfers the sub-microscopic $I_{-1} \ll \alpha^{-1}$ bound from the good-gap bulk down to $\alpha \to 0^+$. Second, we split the strip $[\frac{1}{4}, \frac{5}{4}] \times [T_1, T_2]$ into left and right slabs punctured by the excised boxes $B_j$, apply Cauchy--Pompeiu (Green's theorem) on each smooth zero-free subrectangle, prove that the $L^2$ norm of the micro-strip and neck residuals vanishes as $\eta \to 0^+$, and expand the model close-pair box contour in even powers of $d$ to obtain uniform $O(d^2)$ stability continuously through exact double zeros. Third, we combine the Carneiro--Chandee--Milinovich (CCM) short-interval zero count~\cite{CarneiroChandeeMilinovich2013}, an integration-by-parts roof bound with constant $C_{\mathrm{roof}} = 2 + \frac{\pi}{2}$, a horizontal-wall shift bound, and the uniform growing-$(C_1, k)$ Harper estimate on $B_{\mathrm{L}}$ with optimal density threshold $M_0^{\ast}(p, T_0)$ to close the perforated-box shell energies in the separated, omniscient clustered, and non-adaptive regimes.
+
+\begin{proof}[Proof of Theorem~\ref{thm:part1}]
+\textbf{Part (1): Vitali excision, Hadamard shift kernel, and sub-microscopic bulk $I_{-1}$.}
+For each $u \in \mathcal{U}(E; T, \lambda)$, there exists $r_u > 0$ such that $\mu_E([u-r_u, u+r_u]) > 2 r_u \tau$ with $\tau := \lambda L_T(T)/(2\pi)$. Because $E$ is finite, each exceedance interval $[u - r_u, u + r_u]$ contains a nonempty subset $S \subseteq E$ and has radius bounded above by $\mu_E(S)/(2\tau)$; replacing each $[u - r_u, u + r_u]$ by the minimal span of $S$ dilated to radius $\mu_E(S)/(2\tau)$ reduces the uncountable exceedance family to finitely many candidate intervals (at most one maximizing interval per nonempty span of $E$). By the finite 1D Vitali $3$-dilation selection principle, selecting greedily by decreasing radius yields pairwise-disjoint closed intervals $J_1, \dots, J_k$ ($k \le |E|$) whose $3$-dilations cover $\mathcal{U}(E; T, \lambda)$. Merging any touching or overlapping $3$-dilations produces an ordered list of pairwise-disjoint closed intervals $I_1, \dots, I_m$ ($m \le k \le |E|$) covering $\mathcal{U}(E; T, \lambda)$ with total length
+\[
+  \sum_{j=1}^m |I_j| \le \sum_{i=1}^k 3 |J_i| \le \frac{3}{\tau} \sum_{i=1}^k \mu_E(J_i) \le \frac{3 M(E)}{\tau} \le \frac{3\eta_e}{\lambda}\,T,
+\]
+which simultaneously bounds the Lebesgue measure of $\mathcal{U}(E; T, \lambda)$ by $(3\eta_e/\lambda)T$.
+
+Now let $u \notin \mathcal{U}(E; T, \lambda)$, $\alpha \ge 0$, and $\Delta > 0$. Define the radial-decreasing kernel $K_{\alpha,\Delta}(x) := \frac{1}{2}\log\bigl(((\alpha+\Delta)^2 + x^2)/(\alpha^2 + x^2)\bigr)$ for $x \ge 0$. Note that $K_{\alpha,\Delta}$ is nonnegative, continuously differentiable on $(0, \infty)$ with $-K'_{\alpha,\Delta}(x) > 0$, vanishes as $x \to \infty$, and satisfies the exact layer-cake identity
+\[
+  \int_0^{\infty} K_{\alpha,\Delta}(x)\,\dd x = \frac{\pi}{2}\Delta
+\]
+(verified by integrating by parts and evaluating $\int_0^{\infty} \bigl(\frac{b^2}{b^2 + x^2} - \frac{a^2}{a^2 + x^2}\bigr)\,\dd x = \frac{\pi}{2}(b-a)$ for $a = \alpha$, $b = \alpha + \Delta$). Writing $K_{\alpha,\Delta}(|u-\gamma|) = \int_{|u-\gamma|}^{\infty} (-K'_{\alpha,\Delta}(r))\,\dd r$ and interchanging the finite sum over $\gamma \in E$ with the integral yields
+\begin{align*}
+  \sum_{\gamma \in E} m(\gamma) K_{\alpha,\Delta}(|u-\gamma|)
+  &= \int_0^{\infty} (-K'_{\alpha,\Delta}(r))\,\mu_E([u-r, u+r])\,\dd r \\
+  &\le 2\tau \int_0^{\infty} r(-K'_{\alpha,\Delta}(r))\,\dd r = 2\tau \int_0^{\infty} K_{\alpha,\Delta}(r)\,\dd r = \frac{\lambda}{2}\Delta L_T(T),
+\end{align*}
+since $u \notin \mathcal{U}(E; T, \lambda)$ enforces $\mu_E([u-r, u+r]) \le 2\tau r$ for all $r > 0$.
+
+For the sub-microscopic bulk moment $I_{-1}(\alpha; T_0, \mathcal{G}(E; T_0, \lambda))$ on $\alpha \in (0, \frac{1}{2}]$ ($T_0 \ge \ee^{10}$), let $(E, \delta, T_0)$ be a zero-hard-gap split and write $Z_g := \{\gamma \in [\frac{T_0}{2}, 3T_0] \setminus E : \zeta(\frac{1}{2}+\ii\gamma) = 0\}$ for the complementary $\delta$-separated simple zeros. In the macroscopic range $\alpha \ge \alpha_0(T_0)$, the Hardy--Littlewood shift bound above controls the contribution of $E$ to $\log|\zeta(\frac{1}{2}+\alpha+\Delta+\ii u)/\zeta(\frac{1}{2}+\alpha+\ii u)|$ by $\frac{\lambda}{2}\Delta L_T$ on $\mathcal{G}(E; T_0, \lambda)$, while the $\delta$-separation of $Z_g$ controls the complementary zero sum linearly in $\Delta L_T$. Together with the RH Hadamard factorization and Soundararajan--Harper prime-sum representation, this linear horizontal shift bound transfers $-\log|\zeta(\frac{1}{2}+\alpha+\ii u)|$ up to Harper's multiscale abscissas $\alpha_j = \beta_j / L_T$, where multiscale exponential moment splitting over prime intervals yields the macroscopic bulk bound $I_{-1}(\alpha; T_0, \mathcal{G}) \ll_{\delta,\lambda} \alpha^{-1}$ (full details appear in~\cite{Sun2026MultiscaleBulk} and the companion Lean proof). In the sub-microscopic range $0 < \alpha < \alpha_0(T_0)$, we partition $\mathcal{G}$ into heights at distance at least $\frac{\delta}{4}\alpha_0(T_0)$ from $Z_g$ and near-zero windows around individual simple zeros $\gamma \in Z_g$. On the well-separated part, shifting horizontally from $\alpha$ to $\alpha_0(T_0)$ changes $|\zeta|^{-2}$ by at most an $O_{\delta,\lambda}(1)$ factor via the Hadamard shift bound on $E$ and $\delta$-separation on $Z_g$; near an isolated simple zero $\gamma \in Z_g$, a local Taylor and Jensen comparison transfers the integral of $|\zeta(\frac{1}{2}+\alpha+\ii u)|^{-2}$ over $|u-\gamma| \le \frac{\delta}{4}\alpha_0(T_0)$ directly to $\alpha^{-1}$ times $|\zeta(\frac{1}{2}+\alpha_0(T_0)+\ii\gamma)|^{-2}$ (absorbing $\int \frac{\dd u}{\alpha^2 + (u-\gamma)^2} \le \pi/\alpha$). Summing over $T_0 \le \gamma \le 2T_0$ and applying the macroscopic bulk bound yields $I_{-1}(\alpha; T_0, \mathcal{G}(E; T_0, \lambda)) \le C_{\mathrm{sub}} / \alpha$ uniformly for all $\alpha \in (0, \frac{1}{2}]$.
+
+\medskip
+\noindent\textbf{Part (2): Perforated Cauchy--Pompeiu Green identity, residual $L^2$ annihilation, and $O(d^2)$ pair stability.}\par\nobreak\smallskip\noindent
+Given an admissible perforated configuration $\{B_j\}$ on $[T_1, T_2]$ and $\eta \in (0, \frac{1}{8})$, the closed strip $[\frac{1}{4}, \frac{5}{4}] \times [T_1, T_2]$ decomposes into horizontal slabs $[T_1, u_1^-], [u_1^-, u_1^+], [u_1^+, u_2^-], \dots, [u_m^+, T_2]$. On each inter-box slab $[v, w]$, removing the micro-slit $[\frac{1}{2}-\eta, \frac{1}{2}+\eta] \times [v, w]$ leaves two rectangles $[\frac{1}{4}, \frac{1}{2}-\eta] \times [v, w]$ and $[\frac{1}{2}+\eta, \frac{5}{4}] \times [v, w]$ on which $1/\zeta(s)$ is holomorphic (by RH, since $\RePart s \neq \frac{1}{2}$ and $T_1 \ge 12 > 0$ avoids $s = 1$) and $\theta$ is piecewise $C^1$ with $|\theta'| \le M_{\mathrm{sl}}$. Applying Green's theorem (Cauchy--Pompeiu formula) to $g_{\theta, X_1, X_2, t}(s)$ on each rectangle using
+\[
+  2\,\dbar_s\bigl(1 - F_0(\theta; \ImPart s)\chi(s)^2\bigr) = 4\pi \theta'(u) F_0(\theta; u) \chi(s)^2
+\]
+expresses the difference of the right and left vertical integrals as the sum of horizontal cut integrals, the slab $\dbar$-area integral, and the micro-strip residual across $\RePart s = \frac{1}{2} \pm \eta$. On each box slab $[u_j^-, u_j^+]$, removing the box $B_j = [\frac{1}{2}-\alpha_j, \frac{1}{2}+\alpha_j] \times [u_j^-, u_j^+]$ leaves two outer rectangles $[\frac{1}{4}, \frac{1}{2}-\alpha_j] \times [u_j^-, u_j^+]$ and $[\frac{1}{2}+\alpha_j, \frac{5}{4}] \times [u_j^-, u_j^+]$. Summing across all slabs telescopically cancels all interior horizontal edges outside the necks $[\frac{1}{2}-\eta, \frac{1}{2}+\eta] \times \{u_j^{\pm}\}$, leaving exactly the left vertical edge, the top/bottom perforated cuts at $T_1, T_2$, the perforated $\dbar$-integral, the box contour sum $\Sigma_{\mathrm{box}}$, and the residual $\mathcal{R}_{\eta}$ consisting of the inter-box micro-strip residuals and box-endpoint horizontal necks.
+
+To show $\int_{T_0}^{2T_0} |\mathcal{R}_{\eta}(t)|^2\,\dd t \to 0$ as $\eta \to 0^+$, observe that on every inter-box slab $[v, w]$, all critical-line zeros are simple and satisfy $1 - F_0(\theta; \gamma)\chi(\frac{1}{2}+\ii\gamma)^2 = 0$, while $\theta$ is continuous on $[v, w]$ with bounded derivative away from zeros. Consequently, $g_{\theta, X_1, X_2, t}(\frac{1}{2}\pm \eta + \ii u)$ remains uniformly bounded near every simple zero (the vanishing numerator cancels the simple pole of $1/\zeta$) and converges pointwise a.e.\ as $\eta \to 0^+$ to the same critical-line limit from the left and right, so the difference across $\frac{1}{2} \pm \eta$ vanishes in $L^2([T_0, 2T_0])$ by dominated convergence. Similarly, each horizontal neck at $u_j^{\pm}$ lies at a zero-free height ($\zeta(\frac{1}{2}+\ii u_j^{\pm}) \neq 0$), so its integrand is uniformly bounded on $[\frac{1}{2}-\eta, \frac{1}{2}+\eta]$ and the neck integral is $O(\eta) \to 0$ uniformly in $t \in [T_0, 2T_0]$.
+
+For close-pair stability, let $H$ be analytic in a disk $D(\rho_0, r_0)$ with Taylor expansion $H(\rho_0 + z) = \sum_{n=0}^{\infty} a_n z^n$. For $0 < |d| < r_0$,
+\[
+  R_H(d) = \frac{H(\rho_0 + \ii d) - H(\rho_0 - \ii d)}{2\ii d} = \sum_{m=0}^{\infty} (-1)^m a_{2m+1} d^{2m} = H'(\rho_0) + d^2 \sum_{m=1}^{\infty} (-1)^m a_{2m+1} d^{2m-2}.
+\]
+Both the $O(d^{-1})$ and $O(d)$ terms cancel identically, giving $|R_H(d) - H'(\rho_0)| \le C d^2$ for $|d| < r_0/2$ and continuity at $d = 0$. On the model tiny-box contour $\mathcal{I}_{\mathrm{box}}(d)$ around $R = [\RePart\rho_0 - \alpha, \RePart\rho_0 + \alpha] \times [\ImPart\rho_0 - h, \ImPart\rho_0 + h]$, every boundary point $s \in \partial R$ satisfies $|s - \rho_0| \ge r_w := \min(\alpha, h)$. Hence for $|d| \le r_w/2$, $|(s-\rho_0)^2 + d^2| \ge r_w^2 - \frac{1}{4}r_w^2 = \frac{3}{4}r_w^2$, and the algebraic identity
+\[
+  \frac{1}{(s-\rho_0)^2 + d^2} - \frac{1}{(s-\rho_0)^2} = \frac{-d^2}{(s-\rho_0)^2((s-\rho_0)^2 + d^2)}
+\]
+gives pointwise bound $\frac{4}{3} r_w^{-4} d^2$ on $\partial R$. Integrating over the perimeter $2(2h + 2\alpha)$ and dividing by $2\pi$ yields $|\mathcal{I}_{\mathrm{box}}(d) - \mathcal{I}_{\mathrm{box}}(0)| \le \frac{4(2h+2\alpha) M_g}{3\pi r_w^4}\,d^2$.
+
+\medskip
+\noindent\textbf{Part (3): Calder\'on--Zygmund merged-clump bounds and three-regime shell closure.}\par\nobreak\smallskip\noindent
+For (a), let $[u_L, u_R] \subseteq [T, 2T]$ have unfolded density $N_{LR} / ((u_R - u_L)/\alpha_0(T)) \ge M_0/6 \ge 2$. By the RH short-interval zero-count estimate of Carneiro--Chandee--Milinovich~\cite{CarneiroChandeeMilinovich2013} (Table~B.7), every $h \in [0, 1]$ with $[t, t+h] \subseteq [T/2, 3T]$ satisfies $|N(t, t+h] - \frac{h}{2\pi}L_T(T)| \le C_{\mathrm{CCM}} L_T(T)/L_2(T)$. If $u_R - u_L > 1$, tiling $[u_L, u_R]$ by unit subintervals gives $N_{LR} \le \frac{u_R - u_L}{2\pi} L_T(T) (1 + o(1)) < 2 (u_R - u_L)/\alpha_0(T)$, contradicting density $\ge M_0/6 \ge 2$ for $T \ge T_{\mathrm{ccm}}$. Thus $h := u_R - u_L \le 1$. Since $M_0/6 \ge 2$, the density hypothesis gives $\frac{h}{2\pi} L_T(T) = h/\alpha_0(T) \le \frac{1}{2} N_{LR}$, so a single application of CCM on $[u_L, u_R]$ yields $N_{LR} \le \frac{h}{2\pi} L_T(T) + C_{\mathrm{CCM}} L_T(T)/L_2(T) \le \frac{1}{2} N_{LR} + C_{\mathrm{CCM}} L_T(T)/L_2(T)$, whence $N_{LR} \le 2 C_{\mathrm{CCM}} L_T(T)/L_2(T)$.
+
+For (b), write the roof-shifted Hadamard sum $H_{\mathrm{roof}}(T, a_J, b, u)$ as a Stieltjes integral of the radial-decreasing kernel $K_{a_J, b}(x) = \frac{1}{2}\log\frac{(1+t)^2 + x^2}{1 + x^2}$ ($t := b/a_J$) against the symmetric zero-count function $N_u(x) := N(u - x a_J \alpha_0(T), u + x a_J \alpha_0(T)]$. Integrating by parts over $x \in (0, \infty)$ using the hypothesized roof density bound $N_u(x) \le 4 M_0 a_J \max(1, x)$ for $x \le (2T+1)/(a_J \alpha_0(T))$ (with distant zeros $|u-\gamma| > 2T+1$ contributing $O(1)$, bounded by $C_{\mathrm{rf}}$, which is absorbed by the $-\pi b$ subtraction in the Hadamard shift formula whenever $b \ge C_{\mathrm{rf}}/\pi$) gives
+\begin{align*}
+  \frac{H_{\mathrm{roof}}(T, a_J, b, u)}{b}
+  &\le 2 M_0 \cdot C_{\mathrm{roof}}(t)
+  := 2 M_0 \cdot \frac{1}{t}\left(2\log(1+t) + \pi t - \int_0^1 \log\frac{(1+t)^2 + x^2}{1 + x^2}\,\dd x\right) \\
+  &\le 2 C_{\mathrm{roof}} M_0.
+\end{align*}
+To verify $C_{\mathrm{roof}}(t) < C_{\mathrm{roof}} = 2 + \frac{\pi}{2}$ for all $t > 0$, let $N(t) := t\,C_{\mathrm{roof}}(t)$. Then $N(0) = 0$ and differentiating under the integral sign gives
+\[
+  N'(t) = \frac{2}{1+t} + \pi - \int_0^1 \frac{2(1+t)}{(1+t)^2 + x^2}\,\dd x = \frac{2}{1+t} + \pi - 2\arctan\!\left(\frac{1}{1+t}\right),
+\]
+with $N'(0) = 2 + \pi - 2\arctan(1) = 2 + \frac{\pi}{2} = C_{\mathrm{roof}}$ and
+\[
+  N''(t) = -\frac{2}{(1+t)^2} + \frac{2}{(1+t)^2 + 1} = -\frac{2}{(1+t)^2((1+t)^2 + 1)} < 0 \qquad (\forall t > 0).
+\]
+Thus $N$ is strictly concave on $[0, \infty)$, so $C_{\mathrm{roof}}(t) = N(t)/t$ decreases strictly from $2 + \frac{\pi}{2}$ toward $\pi$ as $t \to \infty$ (verified numerically to 95 digits in Section~\ref{sec:verification}).
+
+For (c), let $B$ be a valid excised box of half-width $\alpha_0(T)$ whose horizontal walls $u \in \{u^-, u^+\}$ are $M_0$-safe. By RH Hadamard factorization, for any $\beta \in (0, \alpha_0(T)]$, the log-ratio $\log|\zeta(\frac{1}{2}+\alpha_0(T)+\ii u)| - \log|\zeta(\frac{1}{2}+\beta+\ii u)|$ splits into near zeros $|u-\gamma| \le \alpha_0(T)$ (at most $2 M_0$ zeros, each contributing at most $\log(3(M_0+1))$ by the endpoint separation) and far zeros $|u-\gamma| > \alpha_0(T)$ (contributing at most $\pi M_0 + C_w$ by the radial density bound). Exponentiating and integrating $\beta$ over $[0, \alpha_0(T)]$ on both top and bottom walls gives the stated bound on $A_{\mathrm{hor}}(B)$.
+
+For (d), we combine three ingredients on the good scale set $[\sqrt{X}, X] \setminus E_{\mathrm{tt}}$ provided by the unconditional Tao--Ter\"av\"ainen two-point shell covariance (Table~B.1), where $\mathcal{E}_{\mathrm{sh}}^{\mathrm{sm}}(\ee^{\omega}, T_0) \ge \frac{1}{3}$ and $\mathcal{E}_{\mathrm{sh}}(\ee^{\omega}, T_0) \ge \frac{1}{6}$ uniformly for $\omega \in [2, \beta L_2(T_0)]$:
+\begin{itemize}[leftmargin=1.4em,itemsep=0.25em]
+  \item \emph{Fourier--Plancherel box expansion:} Expanding the sharp Mellin kernel $\Psi_{X_1, 2X_1, t}(s)$ along the six wall pieces of each box $B_j$ expresses $\mathcal{E}_{\mathrm{box}}$ in terms of the box amplitudes $A(B_j) \le C_{\mathrm{hw}} A_{\mathrm{hor}}(B_j)$, the horizontal-wall shift factor $\exp\bigl(2 M_0 \log(3(M_0+1)) + \pi M_0 + C_w\bigr)$, and off-diagonal decay $(1 + \mathrm{gap}(B_j, B_k)^2)^{-1}$ (with extra $(1 + \omega\,\mathrm{gap}(B_j, B_k))^{-1}$ gain after averaging over $\omega \in [\frac{1}{2}\beta L_2, \beta L_2]$).
+  \item \emph{Anchor transfer to $M_{\mathrm{hor}, q}$ and growing-$(C_1, k)$ Harper:} By the wall-anchor hypotheses, each box wall is bounded by $C_{\mathrm{disk}}$ times $|\zeta(\frac{1}{2}+\alpha_0(T_0)+\ii\gamma_j^{\pm})|^{-1}$ at an anchor zero in $B_{\mathrm{L}}(T_0; C_0, 2 C_{\mathrm{roof}} M_0)$, with endpoint disk overlap at most $3$. Applying discrete H\"older with exponent $q > 1$ reduces the box sum to $(|\{B_j\}|/(T_0 L_T))^{1 - 1/q}$ times $\bigl(M_{\mathrm{hor}, q}(T_0; B_{\mathrm{L}}) / (T_0 L_T^{1+q})\bigr)^{1/q}$. By the uniform growing-$(C_1, k)$ Harper bound (Table~B.7),
+  \[
+    M_{\mathrm{hor}, q}(T_0; B_{\mathrm{L}}) \ll T_0 L_T^{q^2+1}\exp\bigl(A_{\mathrm{Har}}(2 C_{\mathrm{roof}} M_0)^{2q}(\log(2 C_{\mathrm{roof}} M_0))^8\bigr),
+  \]
+  so dividing by $T_0 L_T^{1+q}$ and taking the $q$-th root yields $L_T^{q-1}$ times the sub-exponential Harper factor $\exp\bigl(O(M_0^{2q}(\log M_0)^8)\bigr)$ (after pairing $L_T^{q-1}$ with $(L_T^{-1})^{1-1/q}$ from $\eta_e^{1-1/q}$, the net $L_T$-power is $L_T^{(q-1)^2/q}$).
+  \item \emph{Minimax choice $M_0 = M_0^{\ast}(p, T_0) = L_2^{1/(2p+1)} L_3^{-9/(2p+1)}$:} Balancing the Harper exponent against the horizontal-wall shift and density factors closes all three regimes with zero power loss in $L_T$:
+  \begin{itemize}[leftmargin=1.2em]
+    \item At $p = \frac{5}{2}$ (separated, row-sum $\le C_{\mathrm{row}}$): here $M_0 = M_0^{\ast}(\frac{5}{2}, T_0) = L_2^{1/6} L_3^{-3/2}$. Applying discrete H\"older with the near-$1$ exponent $q := 1 + L_2^{-1/6}$ (so $1 - 1/q \asymp L_2^{-1/6}$, while $L_T^{(q-1)^2/q} = \exp(O(L_2^{2/3}))$ and the Harper factor at $q < \frac{5}{2}$ is $\exp(O(M_0^{2q}(\log M_0)^8)) \le \exp(O(L_2^{2/3}))$) converts $\eta_e \le L_T^{-1}\exp(-C_{\mathrm{sep}} L_2^{5/6} L_3)$ into $(\eta_e L_T)^{1-1/q}\exp(O(L_2^{2/3})) \le \exp(-(C_{\mathrm{sep}}/4) L_2^{2/3} L_3) < \frac{1}{6} \le \mathcal{E}_{\mathrm{sh}}$.
+    \item At $p = 2$ (omniscient clustered): applying discrete H\"older at $q = 2$ with $M_0 = M_0^{\ast}(2, T_0) = L_2^{1/5} L_3^{-9/5}$ ($2p/(2p+1) = \frac{4}{5}$) yields $(\eta_e L_T^2)^{1/2}\exp(O(L_2^{4/5} L_3^{4/5}))$, closing the diagonal sum $\frac{1}{T_0}\sum_j A_{\mathrm{hor}}(B_j)^2$ at $\eta_e \le L_T^{-2}\exp(-C_{\mathrm{omni}} L_2^{4/5} L_3^{4/5})$. Because the boxes are ordered with unfolded width $\ge 1$ (height $\ge 2\pi/L_T$), every box $B_j$ satisfies the unconditional row-sum bound $\sum_k (1 + \mathrm{gap}(B_j, B_k)^2)^{-1} \le 7 L_T$; applying Schur's test multiplies the diagonal sum by $7 L_T$, shifting $(\eta_e L_T^2)^{1/2}$ to $(\eta_e L_T^4)^{1/2}$ and closing the full shell energy $\mathcal{E}_{\mathrm{box}}$ at $\eta_e \le L_T^{-4}\exp(-C_{\mathrm{omni}} L_2^{4/5} L_3^{4/5})$.
+    \item At $p = 1$ (non-adaptive, with vertical-wall and continuous two-point proportionality on $B_{\mathrm{L}}^{\mathrm{cont}}$): here $M_0 = M_0^{\ast}(1, T_0) = L_2^{1/3} L_3^{-3}$ ($2p/(2p+1) = \frac{2}{3}$), and averaging over $\omega \in [\frac{1}{2}\beta L_2, \beta L_2]$ using the Shifted-Harper two-point bound of Theorem~\ref{thm:part2}(3) gives $\eta_e \le L_T^{-1/4}\exp(-C_{\mathrm{na}} L_2^{2/3} L_3^2) \implies \mathcal{E}_{\mathrm{box}} \le \exp(-(C_{\mathrm{na}}/4) L_2^{2/3} L_3^2) < \mathcal{E}_{\mathrm{sh}}$. \qedhere
+  \end{itemize}
+\end{itemize}
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:part2}(1): Chowla-Free Refutation of Rigid Zero-Hard-Gap AH}
+\label{sec:proof-parity}
+
+\paragraph{\textbf{Proof Strategy Roadmap.}}
+To refute rigid zero-hard-gap Alternative-Hypothesis realizations without any appeal to Chowla's conjecture, we pit an elementary parity lower bound on short-interval M\"obius sums against a macro-band Plancherel + narrow-band Toeplitz UV upper bound. On the arithmetic side, the congruence $\mu(n) \equiv \mu(n)^2 \pmod{2}$ guarantees that every interval $(x, x+H]$ containing an odd number of squarefree integers satisfies $|\sum_{k=1}^H \mu(x+k)| \ge 1$; pairing adjacent steps $x \mapsto x+1$ expresses the parity flip in terms of the squarefree pair correlation $\sum_{x \le X} \mu^2(x)\mu^2(x+H)$, evaluated unconditionally by Mirsky~\cite{Mirsky1948} to yield the asymptotic variance floor $M_{\mathrm{sqf}} = \frac{6}{\pi^2} - P_2 \approx 0.285293$. On the spectral side, under a zero-hard-gap strict pure AH realization (constant phase $\theta_0$, so $\dbar F_0 \equiv 0$), we pass from additive short intervals $(x, x+H]$ to multiplicative windows $(\ee^y, \ee^{y+\Delta}]$ ($\Delta = \log(1 + H\ee^{-a})$) on geometric macro-bands $[a, a+\eta]$ and split the Plancherel $L^2(\dd t)$ integral at frequency $2\pi\ee^{-\varepsilon_1}\ee^a$: shifting the perforated parity contour to a deep left edge $\RePart s = \frac{1}{2} - c_L$ ($c_L = c_L(\varepsilon, \varepsilon_1) \ge 2$) drives the entire low-frequency band $|t| \le 2\pi\ee^{-\varepsilon_1}\ee^a$ to $\le \varepsilon$, while subdividing $[a, a+\eta]$ into shrinking micro-bands of width $\delta \asymp \ee^{-7a/10}$ and applying a periodized narrow-band Toeplitz UV inequality bounds the high-frequency band $|t| \ge 2\pi\ee^{-\varepsilon_1}\ee^a$ by $\frac{2}{\pi^2}\eta + o(\eta)$. Tiling $[0, X]$ by geometric macro-bands yields $\limsup_{X \to \infty} H\mathcal{V}_{\mu}(X, H) \le \frac{2}{\pi^2} \le C_{\mathrm{toep}}(2) < M_{\mathrm{sqf}}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:part2}(1)]
+\textbf{Step 1: Elementary Mirsky squarefree odd-parity lower bound.}
+Fix any squarefree integer $H \ge 2$ and let $S_H(x) := \sum_{k=1}^H \mu(x+k)$ and $Q_H(x) := \sum_{k=1}^H \mu^2(x+k)$. Since $\mu(n) \in \{-1, 0, 1\}$, we have $\mu(n) \equiv \mu^2(n) \pmod{2}$ for every $n \in \N$, hence $S_H(x) \equiv Q_H(x) \pmod{2}$. Whenever $Q_H(x)$ is odd, $S_H(x)$ is an odd integer and therefore $S_H(x)^2 \ge 1$, giving
+\[
+  H\,\mathcal{V}_{\mu}(X, H) = \frac{1}{X+1}\sum_{x=0}^X S_H(x)^2 \ge \frac{|\{0 \le x \le X : Q_H(x)\ \text{odd}\}|}{X+1}.
+\]
+Observe the exact step-difference identity $Q_H(x+1) - Q_H(x) = \mu^2(x+H+1) - \mu^2(x+1) \in \{-1, 0, 1\}$. Thus $Q_H(x+1)$ and $Q_H(x)$ have opposite parity if and only if $\mu^2(x+1) + \mu^2(x+H+1) = 1$, i.e.,
+\[
+  \mathbf{1}_{Q_H(x) \not\equiv Q_H(x+1) \pmod 2} = \mu^2(x+1) + \mu^2(x+H+1) - 2\,\mu^2(x+1)\mu^2(x+H+1).
+\]
+Because at least one of $Q_H(x)$ and $Q_H(x+1)$ is odd whenever their parities differ, summing over $0 \le x \le X-1$ and dividing by $2$ yields
+\[
+  |\{0 \le x \le X : Q_H(x)\ \text{odd}\}| \ge \frac{1}{2}\sum_{x=0}^{X-1} \bigl(\mu^2(x+1) + \mu^2(x+H+1) - 2\mu^2(x+1)\mu^2(x+H+1)\bigr).
+\]
+By the elementary squarefree density $\frac{1}{X}\sum_{n \le X} \mu^2(n) = \frac{6}{\pi^2} + O(X^{-1/2})$ and Mirsky's quantitative squarefree pair-correlation asymptotic~\cite{Mirsky1948} (Table~B.5, for squarefree $H \le X$ and $X \ge 8$):
+\[
+  \left|\frac{1}{X}\sum_{n=1}^X \mu^2(n)\mu^2(n+H) - P_2\right| \le (39 + 12\log X)\,X^{-1/3}, \qquad P_2 := \prod_p \left(1 - \frac{2}{p^2}\right),
+\]
+we obtain for every squarefree $H \ge 2$ the completely unconditional lower bound
+\begin{equation}
+  \label{eq:mirsky-parity-lb}
+  \liminf_{X \to \infty} H\,\mathcal{V}_{\mu}(X, H) \ge \frac{6}{\pi^2} - P_2 = M_{\mathrm{sqf}}.
+\end{equation}
+
+\textbf{Step 2: Macro-band Plancherel + narrow-band Toeplitz UV upper bound under Zero-Hard-Gap Strict Pure AH.}
+Suppose a zero-hard-gap strict pure AH realization exists with constant phase $\theta_0 \in \R$. Fix $H \ge 1$ and $\varepsilon \in (0, 1]$, and choose small macro-band parameters $\varepsilon_1 \in (0, \min(\frac{\varepsilon}{80}, \frac{1}{16}))$ and $0 < \eta \le \min(\frac{\varepsilon_1}{4}, \frac{\varepsilon}{80})$. For large $a$ (setting $Y := \ee^a$ and $\Delta := \log(1 + H Y^{-1})$), consider the multiplicative short-interval M\"obius sum $M_{\Delta}(y) := \sum_{\ee^y < n \le \ee^{y+\Delta}} \mu(n)$ on the macro-band $y \in [a, a+\eta]$. Comparing integer endpoints shows that for $y \in [a, a+\eta]$ the additive sum $S_H(\lfloor \ee^y \rfloor)$ and multiplicative sum $M_{\Delta}(y)$ agree up to an $O(\eta H)$ boundary error, so bounding $\int_a^{a+\eta} M_{\Delta}(y)^2\,\dd y$ controls the discrete variance on $[Y, \ee^{\eta} Y]$.
+
+Introduce a $C^2$ quintic macro-bump $\varphi$ equal to $1$ on $[a - \delta, a + \eta + \delta]$ and supported in $[a - 2r, a + \eta + 2r]$ ($0 < 4r \le \eta$), and cover $[a, a+\eta]$ \emph{in physical space} by a smooth quadratic partition of unity $\sum_{j=1}^{N_{\mathrm{mic}}} \psi_j(y)^2 = 1$ on $[a, a+\eta]$ ($\sum_j \psi_j(y)^2 \le 1$ everywhere, with each $\psi_j$ supported on a shrinking micro-band $[y_j, y_j + \delta]$ of width $\delta \asymp Y^{-7/10}$ inside $[a - \delta, a + \eta + \delta]$, so $\psi_j \varphi = \psi_j$). Writing $\widehat{F}_{\varphi}(t) := \int_{\R} \varphi(y) M_{\Delta}(y)\ee^{-\ii t y}\,\dd y$ and $\widehat{F}_j(t) := \int_{\R} \psi_j(y) M_{\Delta}(y)\ee^{-\ii t y}\,\dd y$, applying Plancherel's theorem to each micro-band individually yields
+\[
+  \int_a^{a+\eta} M_{\Delta}(y)^2\,\dd y \le \sum_{j=1}^{N_{\mathrm{mic}}} \int_{\R} |\psi_j(y) M_{\Delta}(y)|^2\,\dd y = \sum_{j=1}^{N_{\mathrm{mic}}} \frac{1}{2\pi}\int_{\R} |\widehat{F}_j(t)|^2\,\dd t.
+\]
+Split each micro-band Plancherel integral at the frequency cutoff $T_U := 2\pi \ee^{-\frac{3}{2}\varepsilon_1} Y$, strictly below the macro-band cutoff $T_U^{\ast} := 2\pi \ee^{-\varepsilon_1} Y$:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em]
+  \item \emph{High-frequency (UV) band $|t| \ge T_U$ (micro-band Toeplitz UV compression to $\frac{2}{\pi^2}\eta$):} On each micro-band $[y_j, y_j+\delta]$ around $Y_j = \ee^{y_j}$ (where $Y\delta \to \infty$ while $Y\delta^2 \to 0$), linearizing $\log n = y_j + (n - Y_j)/Y_j + O(\delta^2)$ converts $\widehat{F}_j(t)$ into a trigonometric polynomial of length $\asymp Y_j \delta$ with squarefree coefficients $\mu(n)\psi_j(\log n)$. Applying the periodized narrow-band Toeplitz UV inequality per micro-band compresses the two-sided tail $|t| \ge T_U$ to at most $\frac{1}{3}$ of the local weighted squarefree count plus $O(Y^{-1/2})$ linearization errors; summing over $j = 1, \dots, N_{\mathrm{mic}}$ using $\sum_j \psi_j(\log n)^2 \le 1$ (with zero micro-band cross-terms!) yields at most $\frac{1}{3}\cdot\frac{6}{\pi^2}\eta = \frac{2}{\pi^2}\eta$ plus $o(\eta)$.
+
+  \item \emph{Low-frequency transfer to $\widehat{F}_{\varphi}$ and vanishing via deep perforated parity contour:} Since $\psi_j = \psi_j \varphi$, Fourier convolution gives $\widehat{F}_j(t) = \frac{1}{2\pi}(\widehat{\psi}_j \ast \widehat{F}_{\varphi})(t)$. Separating $|u| \le T_U^{\ast}$ from $|u| > T_U^{\ast}$ in the convolution integral transfers the summed micro-band low-frequency energy cleanly back to the single macro-band integral:
+  \[
+    \sum_{j=1}^{N_{\mathrm{mic}}} \frac{1}{2\pi}\int_{|t| \le T_U} |\widehat{F}_j(t)|^2\,\dd t \le (1 + \alpha_{\mathrm{tr}})\frac{1}{2\pi}\int_{|u| \le T_U^{\ast}} |\widehat{F}_{\varphi}(u)|^2\,\dd u + O\!\left((T_U^{\ast} - T_U)^{-5}\delta^{-4}\,Y^2\right),
+  \]
+  where the cross-leakage tail vanishes rapidly since $(T_U^{\ast} - T_U) \asymp \varepsilon_1 Y$ and $\delta \asymp Y^{-7/10}$. For the single macro-band low-frequency integral $\frac{1}{2\pi}\int_{|u| \le T_U^{\ast}} |\widehat{F}_{\varphi}(u)|^2\,\dd u$, applying Perron's exact Mellin inversion formula along $\RePart s = \frac{5}{4}$ expresses $\widehat{F}_{\varphi}(t)$ in terms of the Mellin integral of $\zeta(s)^{-1} K_{\Delta,\varphi}(t; s)$, where $K_{\Delta,\varphi}(t; s) := \bigl(\int_0^{\Delta} \ee^{s w}\,\dd w\bigr)\bigl(\int_{\R} \varphi(y)\ee^{(s-\ii t)y}\,\dd y\bigr)$. Because $\theta(u) \equiv \theta_0$ is constant, $F_0(\theta_0) = \ee^{4\pi\ii\theta_0}$ is holomorphic and the perforated $\dbar$-area integral vanishes identically. Fixing a sufficiently large integer contour depth $c_L = c_L(\varepsilon, \varepsilon_1) \ge 2$ and shifting the contour for the parity integrand
+  \[
+    g^{\mathrm{par}}(s) := \bigl(1 - \ee^{4\pi\ii\theta_0}\chi(s)^2\bigr)\,\zeta(s)^{-1}\,K_{\Delta,\varphi}(t; s)
+  \]
+  across the critical line to $\RePart s = \frac{1}{2} - c_L$ (excising the admissible boxes $\{B_j\}$ on $[T_0, T_U^{\ast}]$ provided by the zero-hard-gap strict pure AH hypothesis with parity box-contour $L^2$ energy at most $\varepsilon'$) leaves four pieces: low-height $|t| \le T_0$ and horizontal cuts (vanishing as $a \to \infty$ by the $C^2$ decay of $K_{\Delta,\varphi}$), perforated micro-strip/neck residuals (vanishing in $L^2$ as $\eta_s \to 0^+$ as in Theorem~\ref{thm:part1}(2)), the excised box-contour sum (bounded by $\varepsilon'$), and the left edge $\RePart s = \frac{1}{2} - c_L$. Along the left edge, $\zeta(s) = \chi(s)\zeta(1-s)$ gives
+  \[
+    \frac{1 - \ee^{4\pi\ii\theta_0}\chi(s)^2}{\zeta(s)} = \frac{\chi(s)^{-1} - \ee^{4\pi\ii\theta_0}\chi(s)}{\zeta(1 - s)},
+  \]
+  where $|\zeta(\frac{1}{2}+c_L-\ii u)^{-1}| \le \zeta(\frac{5}{2})/\zeta(5)$ is uniformly bounded for $c_L \ge 2$, while Stirling's formula gives $|\chi(\frac{1}{2}-c_L+\ii u)\,\ee^{-c_L a}| \ll (|u|/(2\pi Y))^{c_L} \le \ee^{-c_L \varepsilon_1}$ uniformly across $|u| \le T_U^{\ast} = 2\pi\ee^{-\varepsilon_1} Y$. Choosing $c_L = c_L(\varepsilon, \varepsilon_1) \ge 2$ large enough and $\varepsilon' > 0$ small enough drives the entire low-frequency energy below $\frac{\varepsilon}{8}\eta$ for all sufficiently large $a$.
+\end{enumerate}
+Combining (i) and (ii) proves that for all sufficiently large $a \ge a_0(\eta, H, \varepsilon)$,
+\[
+  \int_a^{a+\eta} M_{\Delta}(y)^2\,\dd y \le \left(\frac{2}{\pi^2} + \frac{\varepsilon}{4}\right)\eta.
+\]
+Finally, tiling $[0, X]$ by a negligible initial block $[0, \lceil \delta_{\mathrm{init}} X \rceil)$ (contributing at most $\frac{\varepsilon}{4}$ for $\delta_{\mathrm{init}} \ll \varepsilon/H^2$) together with geometric macro-bands $[\lceil Y_k \rceil, \lfloor \ee^{\eta} Y_k \rfloor]$ ($Y_k = \delta_{\mathrm{init}} X \ee^{k\eta}$) and summing the geometric series yields an effective threshold $X_0$ such that for all $X \ge X_0$,
+\begin{equation}
+  \label{eq:toep-ub}
+  H\,\mathcal{V}_{\mu}(X, H) \le \frac{2}{\pi^2} + \varepsilon \le C_{\mathrm{toep}}(2) + \varepsilon,
+\end{equation}
+where $\frac{2}{\pi^2} \le C_{\mathrm{toep}}(2) = \frac{2}{\pi^2} + \frac{2\zeta(5)}{3\pi^2\zeta(10)}$ since $\zeta(5), \zeta(10) > 0$.
+
+\textbf{Step 3: Strict separation $0 < C_{\mathrm{toep}}(2) < M_{\mathrm{sqf}}$ and non-vacuity inclusion.}
+Comparing the partial Euler product for $P_2 = \prod_p(1 - 2/p^2)$ with explicit rational bounds on $\pi$, $\zeta(5)$, and $\zeta(10)$ certifies (proved algebraically in Lean~4 and independently confirmed to 95 digits in Section~\ref{sec:verification})
+\[
+  0 < \frac{2}{\pi^2} \approx 0.202642 < C_{\mathrm{toep}}(2) \approx 0.272615 < 0.285 < 0.285293 \approx M_{\mathrm{sqf}}.
+\]
+Choosing $H = 2$ (squarefree) and $\varepsilon := (M_{\mathrm{sqf}} - C_{\mathrm{toep}}(2))/2 > 0$ makes~\eqref{eq:mirsky-parity-lb} and~\eqref{eq:toep-ub} directly contradictory for all sufficiently large $X$, proving that no zero-hard-gap strict pure AH realization exists.
+
+Finally, if global rigid half-integer spacing holds for all $T \ge 12$ (every zero on $[12, T]$ is simple and consecutive zeros satisfy $\bar{N}(\gamma_{n+1}) - \bar{N}(\gamma_n) \in \frac{1}{2}\N$), then $\bar{N}(\gamma) \equiv \theta_0 \pmod{\frac{1}{2}}$ for a single global constant $\theta_0 \in \R$ (the value of $\bar{N}$ at the first zero above $12$). Taking the empty box list trivially satisfies the perforated configuration predicate with constant phase $\theta_0$ and identically zero box-contour sum ($\le \varepsilon$), confirming the non-vacuity inclusion.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:part2}(2)--(3): Shifted-Harper Engine, Smooth Drifts, Decoherence, and Gevrey-\texorpdfstring{$G^{\sigma}$}{G\^{}sigma} Lift}
+\label{sec:proof-shifted-harper}
+
+\paragraph{\textbf{Proof Strategy Roadmap.}}
+We first establish the continuous Shifted-Harper two-point negative-moment bound (Theorem~\ref{thm:part2}(3)) on the Vitali bulk $\mathcal{G}(E; T_0, \lambda)$ and the multiscale bulk $B_{\mathrm{L}}^{\mathrm{cont}}(T_0; C_1)$ by splitting the prime-sum approximation of $-\log|\zeta(\frac{1}{2}+\alpha+\ii u)| - \log|\zeta(\frac{1}{2}+\alpha+\ii(u+\Delta))|$ at the correlation prime scale $P_{\Delta} := \exp\bigl(\min(\Lambda(T_0, \alpha), |\Delta|^{-1})\bigr)$: below $P_{\Delta}$ the two shifts add coherently (variance $\approx 4\log\min(\Lambda(T_0, \alpha), |\Delta|^{-1})$), while above $P_{\Delta}$ the oscillatory factor $q^{-\ii\Delta}$ decorrelates them (variance $\approx 2\log(\Lambda(T_0, \alpha)/\min(\Lambda(T_0, \alpha), |\Delta|^{-1}))$). We then pair this two-point engine with unconditional two-sided Tao--Ter\"av\"ainen~\cite{TaoTeravainen2025} shell covariance (Table~B.1) and the perforated-box Fourier expansion to close all four regimes of Theorem~\ref{thm:part2}(2): non-adaptive $o((\beta L_2/L_T)^{1/4})$, omniscient clustered $o(L_T^{-2} L_2^{-2})$, cross-box decohered density-$1$ ($\eta_e = o(1)$), and Gevrey-$G^{\sigma}$ drift $\psi = o(L_2 / L_3^{\sigma})$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:part2}(2)--(3)]
+\textbf{Part (3): Shifted-Harper two-point negative-moment engine.}
+Fix $p > 0$, $0 < |\Delta| \le 1$, and $\alpha \in [c_{\alpha}/\log T_0, \frac{1}{2}]$. On any measurable subset $G \subseteq \mathcal{G}(E; T_0, \lambda)$ ($T_0 \ge \ee^{\ee^2} + 1$) or $G \subseteq B_{\mathrm{L}}^{\mathrm{cont}}(T_0; C_1)$ ($T_0 \ge \ee^{16}$, $\alpha = \alpha_0(T_0)$), the Hadamard shift bound of Theorem~\ref{thm:part1}(1) (resp.\ the linear-shift definition of $B_{\mathrm{L}}^{\mathrm{cont}}$) controls the vertical shift from $\alpha$ to any coarser abscissa $\alpha_j$, yielding the Soundararajan--Harper~\cite{Soundararajan2009,Harper2013} Dirichlet-polynomial upper bound for $-\log|\zeta(\frac{1}{2}+\alpha+\ii u)|$ simultaneously at $u$ and $u + \Delta$. Decomposing the prime range $[2, T_0^{1/\beta_0}]$ into Harper's multiscale intervals $I_j = (T_0^{\beta_{j-1}}, T_0^{\beta_j}]$, the two-point prime sum at shifts $u$ and $u + \Delta$ takes the form
+\[
+  P_j(u) + P_j(u + \Delta) = \RePart \sum_{q \in I_j} w_j(q)\,\bigl(1 + q^{-\ii\Delta}\bigr)\,q^{-\frac{1}{2}-\ii u}.
+\]
+Its mean-square variance over $u \in [T_0, 2T_0]$ is governed by
+\[
+  \sum_{q \in I_j} \frac{|1 + q^{-\ii\Delta}|^2}{q} = 2\sum_{q \in I_j} \frac{1 + \cos(\Delta \log q)}{q}.
+\]
+Splitting at the transition prime scale $P_{\Delta} := \exp\bigl(\min(\Lambda(T_0, \alpha), |\Delta|^{-1})\bigr)$:
+\begin{itemize}[leftmargin=1.4em]
+  \item For $q \le P_{\Delta}$, $|1 + q^{-\ii\Delta}|^2 \le 4$, contributing total variance $4\log\min(\Lambda(T_0, \alpha), |\Delta|^{-1}) + O(1)$ by Mertens' theorem;
+  \item For $P_{\Delta} < q \le \exp(\Lambda(T_0, \alpha))$, partial summation against the prime number theorem cancels $\sum \cos(\Delta \log q)/q = O(1)$, contributing variance $2\log(\Lambda(T_0, \alpha)/\min(\Lambda(T_0, \alpha), |\Delta|^{-1})) + O(1)$.
+\end{itemize}
+Adding the two regimes yields total variance
+\[
+  V_{\mathrm{pair}}(T_0, \alpha, \Delta) = 2\log\Lambda(T_0, \alpha) + 2\log\min\bigl(\Lambda(T_0, \alpha), |\Delta|^{-1}\bigr) + O(1).
+\]
+Applying Harper's multiscale exponential moment splitting (handling large-value events on each scale $I_j$ via high even moments of $P_j(u) + P_j(u+\Delta)$ and Montgomery--Vaughan mean-value orthogonality) yields
+\[
+  I_{-p/2,-p/2}(\alpha, \Delta; T_0, G) \le C_p\,\exp\!\left(\frac{p^2}{4} V_{\mathrm{pair}}(T_0, \alpha, \Delta)\right) = C_p\,\Lambda(T_0, \alpha)^{p^2/2}\min\bigl(\Lambda(T_0, \alpha), |\Delta|^{-1}\bigr)^{p^2/2},
+\]
+and since $\Lambda(T_0, \alpha) \le \alpha^{-1}$ whenever $\alpha \ge c_{\alpha}/\log T_0$, this immediately implies the unclipped bound $C_p \alpha^{-p^2/2}\min(\alpha^{-1}, |\Delta|^{-1})^{p^2/2}$. For $G = \mathcal{G}(E; T_0, \lambda) \cap E_{\mathrm{good}}(\delta, T_0, E)$ and $0 \le \alpha < \alpha_0(T_0)$, the good-gap separation from all non-excised zeros transfers $\alpha$ up to $\alpha_0(T_0)$ with only an $O_{\delta,\lambda}(1)$ factor, extending the bound continuously down to $\alpha = 0$.
+
+\medskip
+\textbf{Part (2): Four-regime perforated-box and Gevrey-$G^{\sigma}$ shell-energy closures.}
+By the unconditional Tao--Ter\"av\"ainen two-point logarithmic Chowla and Plancherel covariance theorem (Table~B.1), there exist $\beta, c', C' > 0$ and $X_{\min} \ge 16$ such that for all $X \ge X_{\min}$ and all $T_0 \in [\sqrt{X}, X] \setminus E_{\mathrm{tt}}$ (with logarithmic density of $E_{\mathrm{tt}}$ at most $C'(\log X)^{-c'}$), every $\omega \in [2, \beta L_2(T_0)]$ obeys $\mathcal{E}_{\mathrm{sh}}^{\mathrm{sm}}(\ee^{\omega}, T_0) \ge \frac{1}{3}$ and $\mathcal{E}_{\mathrm{sh}}(\ee^{\omega}, T_0) \ge \frac{1}{6}$. Write $\omega_m := \beta L_2(T_0)$ in regimes (a)--(c) and $\omega_m := \beta\log\log X$ in regime (d).
+
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em,itemsep=0.35em]
+  \item \emph{Non-adaptive regime $\eta_e(T) = o((\beta L_2 / L_T)^{1/4})$.} Expanding $\mathcal{E}_{\mathrm{box}}$ over $\omega \in [\frac{1}{2}\omega_m, \omega_m]$ via the Fej\'er Fourier kernel and bounding each box amplitude by $A(B_j) \le C_h A_{\mathrm{vert}}(B_j)$ gives a diagonal term bounded by $O(\alpha I_{-1}(\alpha; T_0, U)) \ll \alpha\eta_e I_{-1}(\alpha; T_0, \mathcal{G}) \ll \alpha\eta_e L_T = O(\eta_e)$ (here the short-box height bound $u_j^+ - u_j^- \le C_w \alpha$ supplies the factor $\alpha$ canceling $L_T$) plus an off-diagonal pair integral over $(u, v) \in U \times U$ weighted by $(1 + |u - v|^2)^{-1}(1 + \omega_m |u - v|)^{-1}$. Tiling $[T_0, 2T_0]$ into half-unit blocks $I_m = [T_0 + \frac{m}{2}, T_0 + \frac{m+1}{2}]$ and applying Cauchy--Schwarz across block separations $|m - m'| \ge 2$ dominates the distant tail $|u - v| > 1$ by an $O(1)$ multiple of the unit-range integral $\Delta = |u - v| \in (0, 1]$ (since $\sum_{d \ge 2} (1 + (d/2)^2)^{-1} < \infty$). Substituting the non-adaptive two-point proportionality $I_{-1/2,-1/2}(\alpha, \Delta; T_0, U) \le C_{\mathrm{na}} \eta_e^2 I_{-1/2,-1/2}(\alpha, \Delta; T_0, \mathcal{G})$ together with Part~(3) at $p = 1$ yields the off-diagonal bound
+  \[
+    O\left(\eta_e^2 \int_0^1 \frac{L_T^{1/2}\min(L_T, \Delta^{-1})^{1/2}}{(1+\Delta^2)(1+\omega_m \Delta)}\,\dd\Delta\right) \ll \eta_e^2 \sqrt{\frac{L_T}{\omega_m}}.
+  \]
+  (Integrating over $\Delta \le \omega_m^{-1}$ contributes $\int_0^{\omega_m^{-1}} \Delta^{-1/2}\,\dd\Delta = 2\omega_m^{-1/2}$, while $\Delta > \omega_m^{-1}$ contributes $\omega_m^{-1}\int_{\omega_m^{-1}}^1 \Delta^{-3/2}\,\dd\Delta \le 2\omega_m^{-1/2}$.) Thus the $\omega$-averaged perforated-box energy is $O(\eta_e + \eta_e^2 \sqrt{L_T/\omega_m}) \to 0$ whenever $\eta_e = o((\omega_m / L_T)^{1/4})$. Picking a minimizing $\omega \in [\frac{1}{2}\omega_m, \omega_m]$ gives $\mathcal{E}_{\mathrm{box}} < \frac{1}{6} \le \mathcal{E}_{\mathrm{sh}}$ and $\mathcal{E}_{\mathrm{box}}^{\mathrm{sm}} < \frac{1}{3} \le \mathcal{E}_{\mathrm{sh}}^{\mathrm{sm}}$.
+
+  \item \emph{Omniscient clustered regime $\eta_e(T) = o(L_T^{-2} L_2^{-2})$.} With zero non-adaptive proportionality or $O(\alpha)$ short-box height assumption, assume only $U = \bigcup_j [u_j^-, u_j^+] \subseteq \mathcal{G}(E; T_0, \lambda)$, $|U|/T_0 \le \eta_e(T_0)$, and the unit-height shell-box cap $u_j^+ - u_j^- \le 1$. Expanding $\mathcal{E}_{\mathrm{box}}$ at $\omega = \omega_m = \beta L_2(T_0)$ via $A(B_j) \le C_h A_{\mathrm{vert}}(B_j)$ expresses the box energy in terms of the two-point integral over $(u, v) \in U \times U$ weighted by $(1 + (u-v)^2)^{-1}$ (absorbing diagonal $j = k$ terms directly since $u_j^+ - u_j^- \le 1$). Using the same half-unit block tiling as in (a) to absorb the $|u - v| > 1$ tail into $\Delta \in (0, 1]$, changing variables to $v = u + \Delta$, and applying Cauchy--Schwarz in $u$ for each fixed shift $\Delta$ (bounding the indicator $\mathbf{1}_{U \cap (U-\Delta)}$ in $L^2$ by $\sqrt{|U|/T_0} \le \eta_e(T_0)^{1/2}$ against the $p = 2$ Shifted-Harper two-point moment $I_{-1,-1}(\alpha, \Delta; T_0, \mathcal{G})^{1/2}$ from Part~(3)) gives
+  \[
+    \mathcal{E}_{\mathrm{box}} \ll \eta_e(T_0)^{1/2} \int_0^1 \frac{\alpha^{-1}\min(\alpha^{-1}, \Delta^{-1})}{1 + \Delta^2}\,\dd\Delta + \eta_e(T_0)^{1/2}\,\alpha^{-1},
+  \]
+  where the integral over $\Delta \in (0, \alpha]$ contributes $\alpha^{-1}$ and the logarithmic tail $\int_{\alpha}^1 \Delta^{-1}\,\dd\Delta = \log(\alpha^{-1}) \asymp L_2(T_0)$ yields $\mathcal{E}_{\mathrm{box}} \ll \eta_e(T_0)^{1/2} L_T(T_0) L_2(T_0) = \sqrt{\eta_e(T_0) L_T(T_0)^2 L_2(T_0)^2}$. Hence $\eta_e(T) L_T^2 L_2^2 \to 0$ drives $\mathcal{E}_{\mathrm{box}}$ and $\mathcal{E}_{\mathrm{box}}^{\mathrm{sm}}$ strictly below $\mathcal{E}_{\mathrm{sh}}$ and $\mathcal{E}_{\mathrm{sh}}^{\mathrm{sm}}$ at $\omega = \beta L_2(T_0)$.
+
+  \item \emph{Cross-box decoherence regime ($\eta_e(T) = o(1)$).} Under the short-box and non-adaptive hypotheses of (a), when the $\omega$-averaged Fej\'er cross-terms between distinct boxes $j \neq k$ satisfy the pairwise decoherence bound with factor $r_e(T) \le C_r \sqrt{\beta L_2 / L_T}$, the off-diagonal contribution in (a) picks up the extra multiplicative factor $r_e(T)$, becoming
+  \[
+    O\left(\eta_e + r_e(T)\,\eta_e^2 \sqrt{\frac{L_T}{\beta L_2}}\right) = O(\eta_e + \eta_e^2) \to 0
+  \]
+  for \emph{every} vanishing excised density $\eta_e(T) = o(1)$, yielding $\mathcal{E}_{\mathrm{box}} < \mathcal{E}_{\mathrm{sh}}$ and $\mathcal{E}_{\mathrm{box}}^{\mathrm{sm}} < \mathcal{E}_{\mathrm{sh}}^{\mathrm{sm}}$ for some $\omega \in [\frac{1}{2}\beta L_2, \beta L_2]$.
+
+  \item \emph{Gevrey-$G^{\sigma}$ smooth drift lift $\psi(T) = o(L_2 / L_3^{\sigma})$.} Given $\theta \in G^{\sigma}(\psi(T_0); [T_0, 2T_0])$ with $\sigma > 1$, define the order-$k$ pseudo-analytic Taylor-jet extension $\Theta_k(-\alpha, u) := \sum_{j=0}^k \frac{(\ii\alpha)^j}{j!} \theta^{(j)}(u)$ and phase $F_k(-\alpha, u) := \exp(4\pi\ii \Theta_k(-\alpha, u))$. A direct telescoping calculation shows that all derivatives of orders $0, \dots, k-1$ cancel identically in $\dbar[F_k(-\alpha, u)] := \frac{1}{2}(-\partial_{\alpha} + \ii\partial_u)[F_k(-\alpha, u)]$, leaving only the $k$-th remainder term:
+  \[
+    \bigl|\dbar\bigl[F_k(-\alpha, u)\bigr]\bigr| \le 2\pi \frac{\alpha^k}{k!}|\theta^{(k+1)}(u)|\,|F_k(-\alpha, u)|.
+  \]
+  Using $|\theta^{(j)}(u)| \le (j!)^{\sigma} \psi^j$ on the strip width $c_L' := \min(\frac{1}{4}, (2\ee k^{\sigma-1}\psi)^{-1})$ keeps $|F_k(-\alpha, u)| = O(1)$ and makes $|\dbar[F_k(-\alpha, u)]|$ decay exponentially in $k$ ($\ll \ee^{-c k}$, super-polynomially in $\alpha$), while the left-edge operator along $\RePart s = \frac{1}{2} - c_L'$ decays as $\ee^{-\omega_m c_L'}$ against the bulk moment factor $\sqrt{C_{\mathrm{sub}}/c_L'}$. Choosing $k = k(T_0) \asymp (\omega_m / \psi(T_0))^{1/\sigma}$ balances $\omega_m c_L' \asymp (\omega_m / \psi)^{1/\sigma} \asymp k \gg \log L_2 = L_3$ precisely when $\psi(T_0) L_3^{\sigma} / L_2 \to 0$, ensuring $\alpha_{\mathrm{box}} = 2\pi\delta_b / L_T < c_L' \le \frac{1}{4}$ and driving both the perforated bulk $\dbar$-energy over $[\alpha_{\mathrm{box}}, c_L'] \times ([T_0, 2T_0] \cap \mathcal{G})$ and the left-edge energy to $0$, strictly below $\mathcal{E}_{\mathrm{sh}}$ and $\mathcal{E}_{\mathrm{sh}}^{\mathrm{sm}}$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{remark}[Analytic $Z''$ double-zero sign-parity observation]
+\label{rem:zpp-parity}
+For any smooth factorization $Z(t) = G(t)\prod_{s \in S}(t-s)\prod_{d \in D}(t-d)^2$ with $G(d_1)G(d_2) > 0$ at two double zeros $d_1 < d_2 \in D \setminus S$ and $N_s := |\{s \in S : d_1 < s < d_2\}|$ intervening simple zeros, direct product-rule differentiation gives $Z''(d_0) = 2 G(d_0)\prod_{s \in S}(d_0 - s)\prod_{d \in D \setminus \{d_0\}}(d_0 - d)^2$, whence $(-1)^{N_s} Z''(d_1) Z''(d_2) > 0$. This elementary sign-parity identity is formally verified in \code{lean/ZeroHardGapAH/ShiftedHarper/Main.lean} as an auxiliary diagnostic for Hardy's $Z$-function and is strictly segregated from Table~A.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:part3}: Universal \texorpdfstring{$W^{1,1}$}{W\^{}\{1,1\}} Regularity Seal}
+\label{sec:proof-lipschitz}
+
+\paragraph{\textbf{Proof Strategy Roadmap.}}
+We first derive the exact $W^{1,1}$ Fourier--Cauchy--Pompeiu identity directly from slicewise absolute continuity, the Fundamental Theorem of Calculus, and Fubini's theorem on $(0, c_L] \times (a, b]$, avoiding any $C^1$ smoothing proxy. Second, we compute the exact negative Fourier mode $c_{-1}(a)$ of the periodic micro-sawtooth phase $m_a(v)$ on $[-\frac{\pi}{2}, \frac{3\pi}{2}]$ and bound $\frac{4\cos(\pi a/2)}{1-a^2} \ge 2\sqrt{2}$ uniformly across $a = 2\pi\psi/\omega \in (0, \frac{1}{2}]$. Third, applying Cauchy--Schwarz in $u$ and the exact extremal $\sup_{\alpha > 0} \alpha^{1/2}\ee^{-\omega\alpha} = (2\ee\omega)^{-1/2}$ to the $W^{1,1}$ identity at $\Omega = 2\omega$ yields the universal lower bound~\eqref{eq:w11-seal} with explicit constant $2\sqrt{2}$ and sharp $\dbar$-weight $\sqrt{2/\ee}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:part3}]
+\textbf{Part (1): Exact $W^{1,1}$ Fourier--Cauchy--Pompeiu identity.}
+Fix $a < b$, $c_L \ge 0$, and $\Omega \in \R$. For each $u \in [a, b]$, the function $\alpha \mapsto \ee^{-\Omega\alpha} F(\alpha, u)$ is absolutely continuous on $[0, c_L]$ with a.e.\ derivative $\ee^{-\Omega\alpha}(F_{\alpha}(\alpha, u) - \Omega F(\alpha, u))$. By the Fundamental Theorem of Calculus for absolutely continuous functions,
+\[
+  F(0, u) = \ee^{-\Omega c_L} F(c_L, u) + \int_0^{c_L} \ee^{-\Omega\alpha}\bigl(-F_{\alpha}(\alpha, u) + \Omega F(\alpha, u)\bigr)\,\dd\alpha.
+\]
+Multiplying by $\frac{1}{b-a}\ee^{\ii\Omega u}$, integrating over $u \in [a, b]$, and applying Fubini's theorem (justified by the product-measure integrability hypothesis on $(0, c_L] \times (a, b]$) yields
+\begin{equation}
+  \label{eq:w11-ftc-step}
+  \widehat{F(0,\cdot)}_{[a,b]}(-\Omega) = \ee^{-\Omega c_L}\widehat{F(c_L,\cdot)}_{[a,b]}(-\Omega) + \int_0^{c_L} \ee^{-\Omega\alpha}\,\widehat{(-F_{\alpha}(\alpha,\cdot) + \Omega F(\alpha,\cdot))}_{[a,b]}(-\Omega)\,\dd\alpha.
+\end{equation}
+Meanwhile, for every $\alpha \in [0, c_L]$, the slice $u \mapsto F(\alpha, u)\ee^{\ii\Omega u}$ is absolutely continuous on $[a, b]$ with a.e.\ derivative $(F_u(\alpha, u) + \ii\Omega F(\alpha, u))\ee^{\ii\Omega u}$. Because of the $\Omega$-periodic boundary condition $F(\alpha, b)\ee^{\ii\Omega b} = F(\alpha, a)\ee^{\ii\Omega a}$, the Fundamental Theorem of Calculus gives $\int_a^b (F_u(\alpha, u) + \ii\Omega F(\alpha, u))\ee^{\ii\Omega u}\,\dd u = 0$, hence
+\[
+  \widehat{(\Omega F(\alpha,\cdot))}_{[a,b]}(-\Omega) = \widehat{(\ii F_u(\alpha,\cdot))}_{[a,b]}(-\Omega).
+\]
+Substituting this identity into~\eqref{eq:w11-ftc-step} and writing $\widehat{f}_{[a,b]}(-\Omega) = -\widehat{(F(0,\cdot)-f)}_{[a,b]}(-\Omega) + \widehat{F(0,\cdot)}_{[a,b]}(-\Omega)$ establishes Part~(1).
+
+\medskip
+\textbf{Part (3): Exact micro-sawtooth negative Fourier mode and $2\sqrt{2}$ lower bound.}
+For $a \in \R \setminus \{\pm 1\}$, splitting $[-\frac{\pi}{2}, \frac{3\pi}{2}]$ at $\frac{\pi}{2}$ gives
+\begin{align*}
+  \widehat{(m_a)}_{[-\pi/2, 3\pi/2]}(-1)
+  &= \frac{1}{2\pi}\left(\int_{-\pi/2}^{\pi/2} \ee^{\ii(a+1)v}\,\dd v + \ee^{\ii\pi a}\int_{\pi/2}^{3\pi/2} \ee^{\ii(1-a)v}\,\dd v\right) \\
+  &= \frac{1}{2\pi}\left(\frac{2\sin(\frac{\pi}{2}(a+1))}{a+1} + \ee^{\ii\pi a}\cdot \frac{\ee^{\ii\frac{3\pi}{2}(1-a)} - \ee^{\ii\frac{\pi}{2}(1-a)}}{\ii(1-a)}\right).
+\end{align*}
+Since $\sin(\frac{\pi}{2}(a+1)) = \cos(\frac{\pi a}{2})$ and $\ee^{\ii\pi a}(\ee^{\ii\frac{3\pi}{2}(1-a)} - \ee^{\ii\frac{\pi}{2}(1-a)})/(\ii(1-a)) = -2\cos(\frac{\pi a}{2})/(1-a)$, combining the two fractions gives
+\[
+  \widehat{(m_a)}_{[-\pi/2, 3\pi/2]}(-1) = \frac{\cos(\pi a / 2)}{\pi}\left(\frac{1}{1+a} - \frac{1}{1-a}\right) = \frac{-2 a \cos(\pi a / 2)}{\pi(1 - a^2)}.
+\]
+Rescaling $v = 2\omega u$ maps $I_{\omega} = [-\frac{\pi}{4\omega}, \frac{3\pi}{4\omega}]$ onto $[-\frac{\pi}{2}, \frac{3\pi}{2}]$ with $a := 2\pi\psi/\omega \in (0, \frac{1}{2}]$, so
+\[
+  \sqrt{\omega}\,|\widehat{(f_{\omega,\psi})}_{I_{\omega}}(-2\omega)| = \sqrt{\omega}\,\frac{2a\cos(\pi a / 2)}{\pi(1-a^2)} = \frac{4\cos(\pi a / 2)}{1 - a^2}\cdot \frac{\psi}{\sqrt{\omega}}.
+\]
+Since $0 < a \le \frac{1}{2}$, we have $0 < 1 - a^2 \le 1$ and $\cos(\pi a / 2) \ge \cos(\pi/4) = \frac{\sqrt{2}}{2}$, whence $\frac{4\cos(\pi a/2)}{1-a^2} \ge 4\cdot\frac{\sqrt{2}}{2} = 2\sqrt{2}$ uniformly across all $\psi/\omega \le 1/(4\pi)$ (approaching $4$ as $a \to 0^+$ and equaling $\frac{8\sqrt{2}}{3} \approx 3.7712$ at $a = \frac{1}{2}$).
+
+\medskip
+\textbf{Part (2): Universal $W^{1,1}$ regularity seal~\eqref{eq:w11-seal}.}
+Apply Part~(1) on $I_{\omega}$ with $\Omega = 2\omega$ and $f = f_{\omega,\psi}$, take norms, and use the triangle inequality. By Cauchy--Schwarz, $|\widehat{g}_{I_{\omega}}(-2\omega)| \le \|g\|_{L^2_{\mathrm{avg}}(I_{\omega})}$ for every square-integrable $g$ on $I_{\omega}$. For the $\dbar$-integral, write $-F_{\alpha} + \ii F_u = 2\,\dbar F$ and factor the exponential weight as
+\[
+  2\,\ee^{-2\omega\alpha} = \bigl(2\alpha^{1/2}\ee^{-\omega\alpha}\bigr)\cdot \alpha^{-1/2}\ee^{-\omega\alpha}.
+\]
+Because $x \ee^{-x} \le \ee^{-1}$ for all $x \ge 0$ (equivalently $\ee^x \ge \ee x$, with equality at $x = 1$), setting $x = 2\omega\alpha$ gives
+\[
+  2\alpha^{1/2}\ee^{-\omega\alpha} = \sqrt{\frac{2}{\omega}}\,(2\omega\alpha)^{1/2}\ee^{-(2\omega\alpha)/2} \le \sqrt{\frac{2}{\ee\,\omega}} \qquad (\forall \alpha \ge 0).
+\]
+Multiplying the resulting triangle inequality by $\sqrt{\omega}$ and substituting Part~(3)'s lower bound $2\sqrt{2}\,(\psi/\sqrt{\omega}) \le \sqrt{\omega}\,|\widehat{(f_{\omega,\psi})}_{I_{\omega}}(-2\omega)|$ yields~\eqref{eq:w11-seal}.
+\end{proof}
+
+\begin{remark}[Finite-$N$ random-matrix benchmark $\ACUE(N)$]
+\label{rem:acue}
+Rodgers and Vallabhaneni~\cite{RodgersVallabhaneni2024} introduced the finite-$N$ Alternative Circular Unitary Ensemble $\ACUE(N)$ as a random-matrix model whose eigenangles lie on the $2N$-th roots of unity (mimicking half-integer zero spacing). Its radial negative-moment compression identity $\frac{1}{2\pi}\int_0^{2\pi} \E_{\ACUE(N)}[|\Lambda_N(r\ee^{\ii\theta})|^{-2}]\,\dd\theta = \frac{1 - r^{2N+2}}{(1-r^2)(1-r^{4N})} < (1-r^2)^{-1}$ and discrete residue expectation $\frac{N+1}{2N} \in (\frac{1}{2}, 1)$ provide a clean finite-$N$ diagnostic benchmark for the critical-line contour behavior; for completeness, both identities are formally verified from Mathlib in Table~B.6 (and strictly segregated from Table~A of new results).
+\end{remark}
+
+\begin{remark}[Auxiliary smooth-ramp $L_T \varepsilon_T \asymp \omega$ transition and Gaussian cross-cut benchmark]
+\label{rem:smooth-ramp}
+Three elementary auxiliary estimates motivate the transition from smoothly drifting lattices to discontinuous phase resets; they are formally verified in the companion module \code{lean/ZeroHardGapAH/ParityLipschitz/Main.lean} (strictly segregated from Table~A):
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.6em]
+  \item \emph{Local slope scaling:} For $k_n \ge 1$, $|\delta_n| \le \varepsilon_T < \frac{1}{2}$, and gap $\Delta\gamma \ge (2\pi/L_T)(\frac{k_n}{2} + \delta_n)$, dividing directly gives $|\delta_n|/\Delta\gamma \le L_T\varepsilon_T/(\pi(1-2\varepsilon_T))$.
+  \item \emph{Supercritical Poisson ramp-minus-step error:} For a jump $\Delta\theta > 0$ smoothed linearly across $[-w, w]$ ($w := \pi\Delta\theta/(L_T\varepsilon_T)$) via $\theta_{\mathrm{ramp}}(\Delta\theta, w; u) := \frac{\Delta\theta}{2}(1 + \mathrm{clip}(u/w, -1, 1))$ versus the Heaviside step $\theta_{\mathrm{step}}(\Delta\theta; u) := \Delta\theta\,\mathbf{1}_{u \ge 0}$, the phase factors agree for $|u| > w$ and differ by at most $2$ on $[-w, w]$; since the Poisson kernel obeys $P_{\alpha}(t, u) = \frac{\alpha}{\pi(\alpha^2+(u-t)^2)} \le \frac{\omega}{\pi}$ for $\alpha \ge \omega^{-1}$, integrating over $[a, b] \supseteq [-w, w]$ gives $\bigl|\int_a^b (\ee^{4\pi\ii\theta_{\mathrm{ramp}}} - \ee^{4\pi\ii\theta_{\mathrm{step}}}) P_{\alpha}(t, u)\,\dd u\bigr| \le 4\Delta\theta\,\omega/(L_T\varepsilon_T)$.
+  \item \emph{Classical Gaussian cross-cut benchmark:} For $c > 0$ and $\Delta \in \R$, the classical normal characteristic function gives $\bigl(\int_{\R}\cos(\Delta x)\ee^{-x^2/(2c)}\,\dd x\bigr)/\bigl(\int_{\R}\ee^{-x^2/(2c)}\,\dd x\bigr) = \ee^{-c\Delta^2/2}$.
+\end{enumerate}
+\end{remark}
+
+\section{Formal Verification Architecture and High-Precision Diagnostics}
+\label{sec:verification}
+
+\subsection{Two-Table Separation and Five-Kernel Verification}
+\label{subsec:two-table}
+
+The complete Lean~4 formalization (\code{leanprover/lean4:v4.36.0}) is publicly archived at
+\begin{center}
+  \url{https://github.com/syz51/rh-zero-hardgap-alternative-hypothesis}.
+\end{center}
+Every numbered flagship theorem in this paper (Theorems~\ref{thm:part1}--\ref{thm:part3}) is stated in proof-free, zero-local-import specification shards (\code{lean/Statement*.lean}) whose sole non-Mathlib import is \code{lean/ZeroHardGapAH/PaperDefs.lean}. All statements use canonical Mathlib primitives for $\zeta(s)$, $\zeta'(s)$, analytic zero orders, finite sums, the M\"obius function, Bochner integrals, and slicewise absolute continuity, with zero custom zero-sum wrappers and zero avoidable statement weakenings (\code{Bucket B = 0} in \code{lean/DEPARTURES.md}).
+
+In continuous integration (\code{.github/workflows/verify.yml}), all three comparator shards are verified using only the three standard Lean axioms \code{[propext, Classical.choice, Quot.sound]} across five independent Lean~4 kernels in three programming languages: (1)~the official Lean~4 C++ kernel (\code{lake comparator} inside a Linux \code{bwrap} sandbox, \code{lake build -{}-wfail}, \code{leanchecker}, and \code{leanchecker-paranoid}), (2)~the Rust \code{nanoda\_bin} checker, (3)~the Aeneas-verified Rust checker \code{con-ron -{}-verified}, (4)~the formally verified Lean checker \code{con-leche -{}-verified}, and (5)~the pure-Lean kernel \code{lean4lean -{}-fresh}.
+
+Following strict originality accounting, Table~\ref{tab:table-a} lists \emph{only} the three original flagship theorems proved in this paper. Separately, Table~\ref{tab:table-b} catalogues the seven classical and external prerequisite pillars formalized directly from Mathlib in \code{lean/ZeroHardGapAH/KnownExternalInputs.lean} and axiom-audited in \code{lean/VerifyAxioms.lean}, ensuring that the end-to-end verification chain uses zero unformalized analytic axioms.
+
+\begin{table}[ht]
+\centering
+\caption{Table~A: Original flagship theorems verified by \code{lake comparator} and re-exported in \code{lean/Headline.lean}.}
+\label{tab:table-a}
+\fontsize{6.6}{8.0}\selectfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{1.65cm} >{\raggedright\arraybackslash}p{7.15cm} >{\raggedright\arraybackslash}p{5.85cm} >{\raggedright\arraybackslash}p{1.15cm} @{}}
+\toprule
+Result & Lean Declaration (\code{ZeroHardGapAH.Paper.*}) & Shard Config & Scope \\
+\midrule
+Theorem~\ref{thm:part1} & \code{thm1\_zero\_hardgap\_tinybox\_cp\_and\_merged\_clumps} & \code{lean/comparator-tinybox-clumps.json} & RH alone \\
+Theorem~\ref{thm:part2} & \code{thm2\_chowla\_free\_ah\_and\_shifted\_harper\_bal16} & \code{lean/comparator-parity-shifted-harper.json} & RH alone \\
+Theorem~\ref{thm:part3} & \code{thm3\_universal\_w11\_lipschitz\_seal} & \code{lean/comparator-lipschitz-seal.json} & Uncond. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Table~B: Known classical and published prerequisites formalized from Mathlib in \code{lean/ZeroHardGapAH/KnownExternalInputs.lean} for end-to-end verification completeness (strictly excluded from Table~A and comparator counts).}
+\label{tab:table-b}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.8cm} >{\raggedright\arraybackslash}p{5.9cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{2.7cm} @{}}
+\toprule
+Pillar & Lean Declaration (\code{KnownExternalInputs.*}) & Primary Reference & Hypotheses \\
+\midrule
+B.1 & \code{known\_tt25\_chowla\_shell\_covariance} & Tao--Ter\"av\"ainen~\cite{TaoTeravainen2025} (fallback~\cite{Tao2016}) & Unconditional \\
+B.2 & \code{known\_mrt15\_short\_exp\_sum} & Matom\"aki--Radziwi\l\l--Tao~\cite{MRT2015,MRT2020} & Unconditional \\
+B.3 & \code{known\_pilatte\_decoupling} & Pilatte~\cite{Pilatte2023};~\cite{TaoTeravainen2025} Thm.~3.3 & Unconditional \\
+B.4 & \code{known\_vk\_zfr\_and\_nonpretentious} & Vinogradov~\cite{Vinogradov1958}; Korobov~\cite{Korobov1958} & Unconditional \\
+B.5 & \code{known\_mirsky\_1949} & Mirsky~\cite{Mirsky1948} (1948/1949) & Unconditional \\
+B.6 & \code{known\_rv23\_acue\_compression} & Rodgers--Vallabhaneni~\cite{RodgersVallabhaneni2024} & Unconditional \\
+B.7 & \code{known\_vitali\_besicovitch\_cz\_ccm\_harper} & Vitali; Besicovitch;~\cite{HardyLittlewood1916,CarneiroChandeeMilinovich2013,Harper2013} & Mixed (RH: CCM/Harper) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{High-Precision FLINT/Arb Diagnostic Benchmarks}
+\label{subsec:flint-diagnostics}
+
+Independently of the Lean~4 proofs, the companion script \code{scripts/verify\_flint.py} certifies 28 transcendental, Euler-product, and complex Arb quadrature (\code{acb.integral}) diagnostics at both 65 and 95 decimal digits with 100\% ball overlap between precisions and zero floating-point assertions. The unnumbered diagnostic table below summarizes representative enclosures illustrating the quantitative constants in Theorems~\ref{thm:part1}--\ref{thm:part3}.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{5.55cm} >{\raggedright\arraybackslash}p{4.75cm} @{}}
+\toprule
+Diagnostic Quantity & Certified 95-Digit Enclosure (Rounded) & Role in Theorems~\ref{thm:part1}--\ref{thm:part3} \\
+\midrule
+Mirsky $P_2 = \prod_p(1 - 2/p^2)$ & $0.322634098939245$ & Squarefree pair density (Thm.~\ref{thm:part2}(1)) \\
+Mirsky odd-parity floor $M_{\mathrm{sqf}} = \frac{6}{\pi^2} - P_2$ & $0.285293002914782$ & Chowla-free lower bound (Thm.~\ref{thm:part2}(1)) \\
+Toeplitz $c_L = 2$ ceiling $C_{\mathrm{toep}}(2)$ & $0.272614606304588$ & Strictly $< M_{\mathrm{sqf}}$ (ratio $1.04651$) \\
+IBP MV $c_L = 4$ ceiling $C_{\mathrm{MV}}(4)$ & $0.275390513778913$ & Comparison ceiling ($> C_{\mathrm{toep}}(2)$) \\
+Universal $W^{1,1}$ seal constant $2\sqrt{2}$ & $2.82842712474619$ & Uniform lower bound in~\eqref{eq:w11-seal} (Thm.~\ref{thm:part3}(2)) \\
+Exact $\dbar$-weight constant $\sqrt{2/\ee}$ & $0.857763884960707$ & Coefficient of $\mathcal{E}_{\dbar}$ in~\eqref{eq:w11-seal} \\
+Sawtooth prefactor $\frac{4\cos(\pi a/2)}{1-a^2}$ ($a = \frac{1}{8}, \frac{1}{4}, \frac{1}{2}$) & $3.985413,\ 3.941886,\ 3.771236$ & Complex Arb quadrature (all $> 2\sqrt{2}$) \\
+CZ roof constant $C_{\mathrm{roof}} = 2 + \frac{\pi}{2}$ & $3.57079632679490$ & Roof shift bound (Thm.~\ref{thm:part1}(3)(b)) \\
+Roof profile $C_{\mathrm{roof}}(t)$ ($t = 1, 2, 4, 8$) & $3.327802,\ 3.255632,\ 3.204284,\ 3.174073$ & Quadrature check ($< C_{\mathrm{roof}}$, $\to \pi$) \\
+Dyadic shell diagonal $E_d = \frac{6}{\pi^2}\log 2$ & $0.421382956636097$ & Shell lower floor $\in (\frac{1}{3}, \frac{1}{2})$ \\
+Ramp Poisson ($\Delta\theta=\frac{1}{4}, \omega=16, \alpha=\frac{1}{16}, t=0$; $L_T\varepsilon_T = 64, 128, 256$) & $0.079005,\ 0.039716,\ 0.019885$ & Strictly $\le 0.25, 0.125, 0.0625$ (Rem.~\ref{rem:smooth-ramp}(b)) \\
+Gaussian Gram $\ee^{-c\Delta^2/2}$ ($c=1$; $\Delta = 2, 4$) & $0.135335283236613,\ 0.000335462627903$ & Classical benchmark (Rem.~\ref{rem:smooth-ramp}(c)) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Acknowledgments and Transparency Disclosure}
+
+The author conceived the overarching research program, designed and engineered the automated research, formal-audit, and multi-kernel verification workflow, chose the research direction and publication scope, directed the AI agents, and takes responsibility for the release and its formal-verification pipeline. Large-language-model agents (Gemini~4 Neon via Antigravity) carried out the mathematical derivations, literature and primary-source checks, Lean~4 formalization, Python/FLINT verification scripts, LaTeX manuscript drafting, and isolated adversarial referee audits. The author did not independently hand-verify every mathematical proof step on paper; instead, mathematical soundness rests on end-to-end machine checking of every numbered result directly from standard Mathlib definitions across the five independent Lean~4 kernels listed in Section~\ref{sec:verification}, whose exact theorem statements can be audited directly in the companion Lean~4 specification files (\code{lean/ZeroHardGapAH/PaperDefs.lean}, \code{lean/Statement*.lean}, and \code{lean/Headline.lean}).
+
+Minimal transitive Lean~4 prerequisite modules carried under \code{lean/FormalMath/}, \code{lean/OpenAI/}, and \code{lean/PaperLib/} are used under the Apache-2.0 license with full commit-level attribution in \code{lean/NOTICE} to \code{anthropics/formal-math}, \code{PrimeNumberTheoremAnd}, \code{openai/math} (commit \code{3344da59}), \code{teorth/expdb}, \code{google-deepmind/formal-papers}, and \code{AxiomMath/RiemannJensen}.
+
+{\raggedright
+\bibliographystyle{amsplain}
+\bibliography{references}
+}
+
+\end{document}

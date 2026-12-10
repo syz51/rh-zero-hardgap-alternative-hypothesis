@@ -1,0 +1,7 @@
+[project]
+name = "rh-zero-hardgap-alternative-hypothesis-verify"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = [
+    "python-flint>=0.7.0",
+]

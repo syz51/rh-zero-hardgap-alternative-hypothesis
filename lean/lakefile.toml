@@ -1,0 +1,66 @@
+name = "rh-zero-hardgap-alternative-hypothesis"
+version = "1.0.0"
+defaultTargets = [
+  "SolutionTinyBoxClumps",
+  "SolutionParityShiftedHarper",
+  "SolutionLipschitzSeal",
+  "Headline",
+  "Solution",
+]
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "FormalMath"
+
+[[lean_lib]]
+name = "Foundations"
+
+[[lean_lib]]
+name = "OpenAI"
+
+[[lean_lib]]
+name = "PaperLib"
+
+[[lean_lib]]
+name = "HardGapBarrier1"
+
+[[lean_lib]]
+name = "MicroWindow"
+
+[[lean_lib]]
+name = "MultiscaleBulk"
+
+[[lean_lib]]
+name = "ZeroHardGapAH"
+
+[[lean_lib]]
+name = "StatementTinyBoxClumps"
+
+[[lean_lib]]
+name = "SolutionTinyBoxClumps"
+
+[[lean_lib]]
+name = "StatementParityShiftedHarper"
+
+[[lean_lib]]
+name = "SolutionParityShiftedHarper"
+
+[[lean_lib]]
+name = "StatementLipschitzSeal"
+
+[[lean_lib]]
+name = "SolutionLipschitzSeal"
+
+[[lean_lib]]
+name = "Headline"
+
+[[lean_lib]]
+name = "Solution"

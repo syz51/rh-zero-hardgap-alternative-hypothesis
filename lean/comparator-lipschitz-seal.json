@@ -1,0 +1,13 @@
+{
+  "challenge_module": "StatementLipschitzSeal",
+  "solution_module": "SolutionLipschitzSeal",
+  "theorem_names": [
+    "ZeroHardGapAH.Paper.thm3_universal_w11_lipschitz_seal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

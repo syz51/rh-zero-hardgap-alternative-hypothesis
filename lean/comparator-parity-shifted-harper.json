@@ -1,0 +1,13 @@
+{
+  "challenge_module": "StatementParityShiftedHarper",
+  "solution_module": "SolutionParityShiftedHarper",
+  "theorem_names": [
+    "ZeroHardGapAH.Paper.thm2_chowla_free_ah_and_shifted_harper_bal16"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

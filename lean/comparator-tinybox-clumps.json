@@ -1,0 +1,13 @@
+{
+  "challenge_module": "StatementTinyBoxClumps",
+  "solution_module": "SolutionTinyBoxClumps",
+  "theorem_names": [
+    "ZeroHardGapAH.Paper.thm1_zero_hardgap_tinybox_cp_and_merged_clumps"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
