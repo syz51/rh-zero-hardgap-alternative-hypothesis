@@ -68,6 +68,36 @@ private lemma finsum_M_hor_subset_eq (k T₀ δ : ℝ) (S : Set ℂ) :
   ext ρ
   simp [MultiscaleBulk.Bulk.zerosFinset, zerosIn_eq_raw, Set.Finite.mem_toFinset]
 
+private lemma perforatedConfig_iff (M_sl : ℝ) (θ : ℝ → ℝ) :
+    ∀ (boxes : List ExcisedBox) (T₁ T₂ : ℝ),
+      PerforatedConfig M_sl θ T₁ T₂ boxes ↔
+        ZeroHardGapAH.PureAHBase.PerforatedConfig M_sl θ T₁ T₂ boxes
+  | [], _, _ => Iff.rfl
+  | B :: rest, T₁, T₂ =>
+      and_congr Iff.rfl <| and_congr Iff.rfl <| and_congr Iff.rfl <|
+        and_congr Iff.rfl <| and_congr Iff.rfl <| perforatedConfig_iff M_sl θ rest B.u_hi T₂
+
+private lemma perfDbarIntegral_eq (θ : ℝ → ℝ) (X₁ X₂ t η : ℝ) :
+    ∀ (boxes : List ExcisedBox) (T₁ T₂ : ℝ),
+      perfDbarIntegral θ X₁ X₂ t η T₁ T₂ boxes =
+        ZeroHardGapAH.PureAHBase.perfDbarIntegral θ X₁ X₂ t η T₁ T₂ boxes
+  | [], _, _ => rfl
+  | B :: rest, T₁, T₂ =>
+      congrArg (dbarSlabIntegral θ X₁ X₂ t η T₁ B.u_lo +
+        dbarSlabIntegral θ X₁ X₂ t B.α B.u_lo B.u_hi + ·)
+        (perfDbarIntegral_eq θ X₁ X₂ t η rest B.u_hi T₂)
+
+private lemma perfResidual_eq (θ : ℝ → ℝ) (X₁ X₂ t η : ℝ) :
+    ∀ (boxes : List ExcisedBox) (T₁ T₂ : ℝ),
+      perfResidual θ X₁ X₂ t η T₁ T₂ boxes =
+        ZeroHardGapAH.PureAHBase.perfResidual θ X₁ X₂ t η T₁ T₂ boxes
+  | [], _, _ => rfl
+  | B :: rest, T₁, T₂ =>
+      congrArg (microStripResidual θ X₁ X₂ t η T₁ B.u_lo -
+        horNeckResidual θ X₁ X₂ t η B.u_hi +
+        horNeckResidual θ X₁ X₂ t η B.u_lo + ·)
+        (perfResidual_eq θ X₁ X₂ t η rest B.u_hi T₂)
+
 theorem thm1_zero_hardgap_tinybox_cp_and_merged_clumps (hRH : RiemannHypothesis)
     {δ lam C₀ C₁ C_hw C_hv C_disk C_row C_na_s C_na_b : ℝ}
     (hδ0 : 0 < δ) (hδ_half : δ ≤ 1 / 2) (hlam : 0 < lam)
@@ -291,7 +321,13 @@ theorem thm1_zero_hardgap_tinybox_cp_and_merged_clumps (hRH : RiemannHypothesis)
   obtain ⟨⟨_, hccm, hroof, _⟩, hsep, homni, hna⟩ := hs3
   have hhor := ZeroHardGapAH.PerfBoxBridges.cz_box_horWallAmp_shift_bound hRH
   refine ⟨⟨⟨h1b1.2.1, h1b1.2.2.1, h1b1.2.2.2.2.2.1⟩,
-    ⟨h1b2.1, h1b2.2.1, h1b2.2.2.2.1, h1b2.2.2.2.2.1⟩⟩, ⟨⟨?_, ?_⟩, ?_, ?_, ?_⟩⟩
+    ⟨fun hη0 hη8 boxes T₁ T₂ hT₁ hcfg => by
+        rw [perfDbarIntegral_eq, perfResidual_eq]
+        exact h1b2.1 hη0 hη8 boxes T₁ T₂ hT₁ ((perforatedConfig_iff _ _ _ _ _).mp hcfg),
+      fun hT₀ hT₁ hX₁ hX₁₂ hcfg => by
+        simpa only [perfResidual_eq] using
+          h1b2.2.1 hT₀ hT₁ hX₁ hX₁₂ ((perforatedConfig_iff _ _ _ _ _).mp hcfg),
+      h1b2.2.2.2.1, h1b2.2.2.2.2.1⟩⟩, ⟨⟨?_, ?_⟩, ?_, ?_, ?_⟩⟩
   · obtain ⟨T_ccm, C_CCM, hT, hC, hbd⟩ := hccm
     refine ⟨T_ccm, C_CCM, hT, hC, fun hT' hM huL huLR huR hρ => ?_⟩
     simpa only [finsum_Ncount_eq_cast] using hbd hT' hM huL huLR huR (by simpa only [finsum_Ncount_eq_cast] using hρ)

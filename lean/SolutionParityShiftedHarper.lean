@@ -25,6 +25,31 @@ namespace ZeroHardGapAH.Paper
 
 noncomputable section
 
+private lemma perforatedConfig_iff (M_sl : ℝ) (θ : ℝ → ℝ) :
+    ∀ (boxes : List ExcisedBox) (T₁ T₂ : ℝ),
+      PerforatedConfig M_sl θ T₁ T₂ boxes ↔
+        ZeroHardGapAH.PureAHBase.PerforatedConfig M_sl θ T₁ T₂ boxes
+  | [], _, _ => Iff.rfl
+  | B :: rest, T₁, T₂ =>
+      and_congr Iff.rfl <| and_congr Iff.rfl <| and_congr Iff.rfl <|
+        and_congr Iff.rfl <| and_congr Iff.rfl <| perforatedConfig_iff M_sl θ rest B.u_hi T₂
+
+private lemma zeroHardGapStrictPureAH_iff :
+    ZeroHardGapStrictPureAH ↔ ZeroHardGapAH.ParityPerron.ZeroHardGapStrictPureAH := by
+  constructor
+  · rintro ⟨θ₀, h⟩
+    refine ⟨θ₀, fun hH hη hr h4r hε => ?_⟩
+    obtain ⟨a₀, ha⟩ := h hH hη hr h4r hε
+    refine ⟨a₀, fun ha₀ hT₀ hTT hTU hTs hTsU => ?_⟩
+    obtain ⟨boxes, hcfg, hbd⟩ := ha ha₀ hT₀ hTT hTU hTs hTsU
+    exact ⟨boxes, (perforatedConfig_iff 0 (fun _ => θ₀) boxes _ _).mp hcfg, hbd⟩
+  · rintro ⟨θ₀, h⟩
+    refine ⟨θ₀, fun hH hη hr h4r hε => ?_⟩
+    obtain ⟨a₀, ha⟩ := h hH hη hr h4r hε
+    refine ⟨a₀, fun ha₀ hT₀ hTT hTU hTs hTsU => ?_⟩
+    obtain ⟨boxes, hcfg, hbd⟩ := ha ha₀ hT₀ hTT hTU hTs hTsU
+    exact ⟨boxes, (perforatedConfig_iff 0 (fun _ => θ₀) boxes _ _).mpr hcfg, hbd⟩
+
 theorem thm2_chowla_free_ah_and_shifted_harper_bal16 (hRH : RiemannHypothesis)
     {δ lam c_α C_α C_h C_w C_na C_r σ δ_b C₁ : ℝ}
     (hδ0 : 0 < δ) (hδ_half : δ ≤ 1 / 2) (hlam : 0 < lam)
@@ -163,7 +188,10 @@ theorem thm2_chowla_free_ah_and_shifted_harper_bal16 (hRH : RiemannHypothesis)
     hRH hδ0 hδ_half hlam hcα hCα hCh hCw hCna hCr hσ hδb
   have hsh := ZeroHardGapAH.ShiftedHarper.b22_shifted_harper_master_bundle
     hRH hδ0 hδ_half hlam hcα (C₀ := 100) le_rfl hC₁ (C_W := 1) one_pos hσ hδb
-  exact ⟨⟨fun hAH {_} hH => hpar.1 hRH hAH hH, hpar.2.1 hRH, hpar.2.2.1, hpar.2.2.2.2⟩,
+  exact ⟨⟨fun hAH {_} hH => hpar.1 hRH (zeroHardGapStrictPureAH_iff.mp hAH) hH,
+    fun hAH => hpar.2.1 hRH (zeroHardGapStrictPureAH_iff.mp hAH),
+    fun hstr => zeroHardGapStrictPureAH_iff.mpr (hpar.2.2.1 hstr),
+    hpar.2.2.2.2⟩,
     hs2, hsh.1⟩
 
 end
