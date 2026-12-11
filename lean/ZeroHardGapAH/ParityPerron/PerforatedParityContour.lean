@@ -23,8 +23,9 @@ import Mathlib.Tactic.Ring
 2. **`ZeroHardGapStrictPureAH`**: genuine raw-Mathlib zero-Hard-Gap Strict Pure `AH` predicate
    wired directly to `riemannZeta`, `chiFE`, `F0Phase`, and `B22PureAHBase.PerforatedConfig` —
    ZERO fake `h_toep_ub` hypothesis!
-3. **`strictPureAH_Nbar_implies_zeroHardGapStrictPureAH`**: proves unconditionally that global
-   unperforated `StrictPureAH_Nbar` implies `ZeroHardGapStrictPureAH` with `boxes = []` (non-vacuity!).
+3. **`strictPureAH_Nbar_implies_zeroHardGapStrictPureAH`**: proves unconditionally that eventual
+   unperforated `StrictPureAH_Nbar` from any `T_start ≥ 12` implies `ZeroHardGapStrictPureAH` with
+   `boxes = []` (non-vacuity!).
 4. **`perforated_parity_contour_identity`**: exact Cauchy rectangle telescoping on
    `[1/2 - c_L, 5/4] × [T₀, T_U'] \ ⋃ B_j` (ZERO `∂̄` bulk!).
    (The `η_s → 0⁺` `L²` residual annihilation theorem lives in `PerforatedParityResidual`.)
@@ -88,16 +89,16 @@ def parityPerfResidual (θ₀ Δ a b r t η_s : ℝ) : ℝ → ℝ → List Exci
 
 /-- **Genuine Raw-Mathlib Zero-Hard-Gap Strict Pure `AH` Predicate (`ZeroHardGapStrictPureAH`):**
 Wired directly to `riemannZeta`, `chiFE`, `F0Phase`, `shortIntervalMellinKernel`, and
-`B22PureAHBase.PerforatedConfig 0 (fun _ => θ₀)` (ZERO `h_toep_ub`, ZERO Chowla, ZERO `TT25`,
-ZERO Hard-Gap!). Requires a constant phase `θ₀ : ℝ` (`M_sl = 0`) and, on every large macro-band
-window `[T₀, T_U']`, a finite disjoint family `boxes` of excised bad/near-double boxes satisfying
-`PerforatedConfig 0 (fun _ => θ₀) T₀ T_U' boxes` whose `L²(t ∈ [0, T_U^*])` perforated-box budget
-vanishes as `a → ∞`. -/
+`ZeroHardGapAH.PureAHBase.PerforatedConfig 0 (fun _ => θ₀)`. Requires a constant phase `θ₀ : ℝ`
+(`M_sl = 0`) and an arbitrary starting height `T_start ≥ 12` such that every macro-band window
+`[T₀, T_U'] ⊆ [T_start, 2π e^a]` admits a finite disjoint family `boxes` of excised boxes
+satisfying `PerforatedConfig 0 (fun _ => θ₀) T₀ T_U' boxes` whose `L²(t ∈ [0, T_U^*])`
+perforated-box budget vanishes as `a → ∞`. -/
 def ZeroHardGapStrictPureAH : Prop :=
-  ∃ θ₀ : ℝ,
+  ∃ (θ₀ T_start : ℝ), 12 ≤ T_start ∧
     ∀ {H : ℕ} {η r ε : ℝ}, 1 ≤ H → 0 < η → 0 < r → 4 * r ≤ η → 0 < ε →
       ∃ a₀ : ℝ, ∀ {a T₀ T_U' T_U_star : ℝ},
-        a₀ ≤ a → 12 ≤ T₀ → T₀ ≤ T_U' → T_U' ≤ 2 * Real.pi * Real.exp a →
+        a₀ ≤ a → T_start ≤ T₀ → T₀ ≤ T_U' → T_U' ≤ 2 * Real.pi * Real.exp a →
         0 < T_U_star → T_U_star ≤ T_U' →
         ∃ boxes : List ExcisedBox,
           PerforatedConfig 0 (fun _ => θ₀) T₀ T_U' boxes ∧
@@ -105,27 +106,30 @@ def ZeroHardGapStrictPureAH : Prop :=
             ‖parityPerfBoxSum θ₀ (Real.log (1 + (H : ℝ) / Real.exp a))
               (a - 2 * r) (a + η + 2 * r) r t boxes‖ ^ 2 ≤ ε
 
-/-- **Non-Vacuity / Classical Specialization:** Global unperforated `StrictPureAH_Nbar` on `[12, ∞)`
-implies `ZeroHardGapStrictPureAH` unconditionally with `boxes = []` (zero excised boxes!). -/
+/-- **Non-Vacuity / Classical Specialization:** Eventual unperforated `StrictPureAH_Nbar` from
+any starting height `T_start ≥ 12` implies `ZeroHardGapStrictPureAH` unconditionally with
+`boxes = []` (zero excised boxes!). -/
 theorem strictPureAH_Nbar_implies_zeroHardGapStrictPureAH
-    (hAH : ∀ T : ℝ, 12 ≤ T → StrictPureAH_Nbar 12 T) :
+    (hAH : ∃ T_start : ℝ, 12 ≤ T_start ∧ ∀ T : ℝ, T_start ≤ T → StrictPureAH_Nbar T_start T) :
     ZeroHardGapStrictPureAH := by
-  by_cases hex : ∃ γ₀ : ℝ, 12 ≤ γ₀ ∧ riemannZeta (sline γ₀) = 0
-  · obtain ⟨γ₀, hγ₀12, hζγ₀⟩ := hex
-    refine ⟨Nbar γ₀, fun {H η r ε} _ _ _ _ hε => ⟨0, fun {a T₀ T_U' T_U_star} _ hT₀12 hTT _ _ _ => ?_⟩⟩
+  obtain ⟨T_start, hT_start12, hAH_T⟩ := hAH
+  by_cases hex : ∃ γ₀ : ℝ, T_start ≤ γ₀ ∧ riemannZeta (sline γ₀) = 0
+  · obtain ⟨γ₀, hγ₀_ge, hζγ₀⟩ := hex
+    refine ⟨Nbar γ₀, T_start, hT_start12,
+      fun {H η r ε} _ _ _ _ hε => ⟨0, fun {a T₀ T_U' T_U_star} _ hT₀_ge hTT _ _ _ => ?_⟩⟩
     refine ⟨[], ?_, ?_⟩
     · set T : ℝ := max γ₀ T_U'
-      have h12T : 12 ≤ T := hγ₀12.trans (le_max_left _ _)
-      have hAHT := hAH T h12T
-      obtain ⟨θ_T, hP_T⟩ := strictPureAH_Nbar_phaseInterpolant h12T hAHT
-      have hconst_T : ∀ u ∈ Set.Icc (12 : ℝ) T, θ_T u = θ_T γ₀ := fun u hu => by
-        have hlip := phaseInterpolant_lipschitz hP_T u hu γ₀ ⟨hγ₀12, le_max_left _ _⟩
+      have hTsT : T_start ≤ T := hγ₀_ge.trans (le_max_left _ _)
+      have hAHT := hAH_T T hTsT
+      obtain ⟨θ_T, hP_T⟩ := strictPureAH_Nbar_phaseInterpolant hTsT hAHT
+      have hconst_T : ∀ u ∈ Set.Icc T_start T, θ_T u = θ_T γ₀ := fun u hu => by
+        have hlip := phaseInterpolant_lipschitz hP_T u hu γ₀ ⟨hγ₀_ge, le_max_left _ _⟩
         rw [zero_mul] at hlip; exact sub_eq_zero.mp (abs_nonpos_iff.mp hlip)
-      obtain ⟨m₀, hm₀⟩ := hP_T.2.2.1 γ₀ ⟨hγ₀12, le_max_left _ _⟩ hζγ₀
-      refine ⟨hTT, fun γ hγ hζγ => hAHT.2.2.1 γ ⟨hT₀12.trans hγ.1, hγ.2.trans (le_max_right _ _)⟩ hζγ,
+      obtain ⟨m₀, hm₀⟩ := hP_T.2.2.1 γ₀ ⟨hγ₀_ge, le_max_left _ _⟩ hζγ₀
+      refine ⟨hTT, fun γ hγ hζγ => hAHT.2.2.1 γ ⟨hT₀_ge.trans hγ.1, hγ.2.trans (le_max_right _ _)⟩ hζγ,
         le_rfl, continuousOn_const, ?_, ?_⟩
       · intro γ hγ hζγ
-        have hγI : γ ∈ Set.Icc (12 : ℝ) T := ⟨hT₀12.trans hγ.1, hγ.2.trans (le_max_right _ _)⟩
+        have hγI : γ ∈ Set.Icc T_start T := ⟨hT₀_ge.trans hγ.1, hγ.2.trans (le_max_right _ _)⟩
         obtain ⟨m, hm⟩ := hP_T.2.2.1 γ hγI hζγ
         rw [hconst_T γ hγI] at hm
         refine ⟨m - m₀, ?_⟩; push_cast; linarith
@@ -134,9 +138,10 @@ theorem strictPureAH_Nbar_implies_zeroHardGapStrictPureAH
           (continuousOn_const (c := (0 : ℝ))).congr fun u _ => by simp⟩
     · simp [parityPerfBoxSum, hε.le]
   · push Not at hex
-    refine ⟨0, fun {H η r ε} _ _ _ _ hε => ⟨0, fun {a T₀ T_U' T_U_star} _ hT₀12 hTT _ _ _ => ?_⟩⟩
-    refine ⟨[], ⟨hTT, fun γ hγ hζγ => absurd hζγ (hex γ (hT₀12.trans hγ.1)),
-      le_rfl, continuousOn_const, fun γ hγ hζγ => absurd hζγ (hex γ (hT₀12.trans hγ.1)),
+    refine ⟨0, T_start, hT_start12,
+      fun {H η r ε} _ _ _ _ hε => ⟨0, fun {a T₀ T_U' T_U_star} _ hT₀_ge hTT _ _ _ => ?_⟩⟩
+    refine ⟨[], ⟨hTT, fun γ hγ hζγ => absurd hζγ (hex γ (hT₀_ge.trans hγ.1)),
+      le_rfl, continuousOn_const, fun γ hγ hζγ => absurd hζγ (hex γ (hT₀_ge.trans hγ.1)),
       fun _ _ _ _ _ _ => ⟨fun _ _ => ⟨differentiableAt_const _, by simp⟩,
         (continuousOn_const (c := (0 : ℝ))).congr fun u _ => by simp⟩⟩, ?_⟩
     simp [parityPerfBoxSum, hε.le]
@@ -364,8 +369,9 @@ end
 
 /-! ## Concrete Non-Vacuity Witness -/
 
-/-- Concrete witness: global `StrictPureAH_Nbar` implies `ZeroHardGapStrictPureAH`. -/
-example (hAH : ∀ T : ℝ, 12 ≤ T → StrictPureAH_Nbar 12 T) : ZeroHardGapStrictPureAH :=
+/-- Concrete witness: eventual `StrictPureAH_Nbar` from any `T_start ≥ 12` implies `ZeroHardGapStrictPureAH`. -/
+example (hAH : ∃ T_start : ℝ, 12 ≤ T_start ∧ ∀ T : ℝ, T_start ≤ T → StrictPureAH_Nbar T_start T) :
+    ZeroHardGapStrictPureAH :=
   strictPureAH_Nbar_implies_zeroHardGapStrictPureAH hAH
 
 end ZeroHardGapAH.ParityPerron

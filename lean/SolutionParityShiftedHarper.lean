@@ -37,14 +37,14 @@ private lemma perforatedConfig_iff (M_sl : ℝ) (θ : ℝ → ℝ) :
 private lemma zeroHardGapStrictPureAH_iff :
     ZeroHardGapStrictPureAH ↔ ZeroHardGapAH.ParityPerron.ZeroHardGapStrictPureAH := by
   constructor
-  · rintro ⟨θ₀, h⟩
-    refine ⟨θ₀, fun hH hη hr h4r hε => ?_⟩
+  · rintro ⟨θ₀, T_start, hT_start12, h⟩
+    refine ⟨θ₀, T_start, hT_start12, fun hH hη hr h4r hε => ?_⟩
     obtain ⟨a₀, ha⟩ := h hH hη hr h4r hε
     refine ⟨a₀, fun ha₀ hT₀ hTT hTU hTs hTsU => ?_⟩
     obtain ⟨boxes, hcfg, hbd⟩ := ha ha₀ hT₀ hTT hTU hTs hTsU
     exact ⟨boxes, (perforatedConfig_iff 0 (fun _ => θ₀) boxes _ _).mp hcfg, hbd⟩
-  · rintro ⟨θ₀, h⟩
-    refine ⟨θ₀, fun hH hη hr h4r hε => ?_⟩
+  · rintro ⟨θ₀, T_start, hT_start12, h⟩
+    refine ⟨θ₀, T_start, hT_start12, fun hH hη hr h4r hε => ?_⟩
     obtain ⟨a₀, ha⟩ := h hH hη hr h4r hε
     refine ⟨a₀, fun ha₀ hT₀ hTT hTU hTs hTsU => ?_⟩
     obtain ⟨boxes, hcfg, hbd⟩ := ha ha₀ hT₀ hTT hTU hTs hTsU
@@ -60,7 +60,7 @@ theorem thm2_chowla_free_ah_and_shifted_harper_bal16 (hRH : RiemannHypothesis)
         ∀ ε : ℝ, 0 < ε → ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →
           (H : ℝ) * mobiusShortVariance X H ≤ C_toep_cL2 + ε) ∧
       (ZeroHardGapStrictPureAH → False) ∧
-      ((∀ T : ℝ, 12 ≤ T → StrictPureAH_Nbar 12 T) → ZeroHardGapStrictPureAH) ∧
+      ((∃ T_start : ℝ, 12 ≤ T_start ∧ ∀ T : ℝ, T_start ≤ T → StrictPureAH_Nbar T_start T) → ZeroHardGapStrictPureAH) ∧
       (0 < C_toep_cL2 ∧ C_toep_cL2 < M_sqf)) ∧
     -- (II.2a) Four-regime Shifted-Harper & Gevrey-G^σ end-to-end perfBoxShellEnergy closures
     ((∃ β c' C' X_min : ℝ, 0 < β ∧ 0 < c' ∧ 0 < C' ∧ 16 ≤ X_min ∧

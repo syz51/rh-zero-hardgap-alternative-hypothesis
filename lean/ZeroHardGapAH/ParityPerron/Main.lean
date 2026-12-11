@@ -40,14 +40,14 @@ Packages the substantive Perron-to-Toeplitz parity theorems (zero external-input
 zero Chowla / `TT25` / Hard-Gap dependencies):
 1. Unbridged Perron/Plancherel + narrow-band Toeplitz `c_L = 2` upper bound from `StrictPureAH + RH`.
 2. Unbridged 100% Chowla-free & `TT25`-free refutation of `ZeroHardGapStrictPureAH` under `RH`.
-3. Inclusion of global `StrictPureAH_Nbar` into `ZeroHardGapStrictPureAH` (with `boxes = []`).
+3. Inclusion of eventual `StrictPureAH_Nbar` (from any `T_start ≥ 12`) into `ZeroHardGapStrictPureAH` (with `boxes = []`).
 4. Exact `2 * Real.sqrt 2` micro-sawtooth coefficient lower bound + strict Mirsky gap `0 < C_toep_cL2 < M_sqf`. -/
 theorem b22a_parity_perron_bridge_master_bundle :
     (RiemannHypothesis → ZeroHardGapStrictPureAH → ∀ {H : ℕ}, 1 ≤ H →
       ∀ ε : ℝ, 0 < ε → ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →
         (H : ℝ) * mobiusShortVariance X H ≤ C_toep_cL2 + ε)
     ∧ (RiemannHypothesis → ZeroHardGapStrictPureAH → False)
-    ∧ ((∀ T : ℝ, 12 ≤ T → StrictPureAH_Nbar 12 T) → ZeroHardGapStrictPureAH)
+    ∧ ((∃ T_start : ℝ, 12 ≤ T_start ∧ ∀ T : ℝ, T_start ≤ T → StrictPureAH_Nbar T_start T) → ZeroHardGapStrictPureAH)
     ∧ (∀ {ω ψ : ℝ}, 0 < ω → 0 < ψ → ψ / ω ≤ 1 / (4 * Real.pi) →
         2 * Real.sqrt 2 * (ψ / Real.sqrt ω) ≤
           Real.sqrt ω *

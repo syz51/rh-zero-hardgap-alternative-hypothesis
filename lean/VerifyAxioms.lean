@@ -9,8 +9,8 @@ import Solution
 # Standard-Axiom Audit (`VerifyAxioms.lean`)
 
 Prints the exact axiom footprint of all three Table-A comparator-verified flagship theorems,
-their three `Headline.lean` raw-Mathlib exports, and all seven strictly segregated Table-B
-formalized classical/external prerequisite pillars (expected subset of
+their five standalone and three full `Headline.lean` raw-Mathlib exports, and all seven strictly
+segregated Table-B formalized classical/external prerequisite pillars (expected subset of
 `{propext, Classical.choice, Quot.sound}`).
 -/
 
@@ -19,7 +19,12 @@ formalized classical/external prerequisite pillars (expected subset of
 #print axioms ZeroHardGapAH.Paper.thm2_chowla_free_ah_and_shifted_harper_bal16
 #print axioms ZeroHardGapAH.Paper.thm3_universal_w11_lipschitz_seal
 
--- Table A — Zero-Custom-Def Raw-Mathlib Headline Showcase
+-- Table A — Zero-Custom-Def Raw-Mathlib Headline Showcase (Standalone Projections + Full Re-Exports)
+#print axioms ZeroHardGapAH.Headline.strict_pure_ah_eventually_false
+#print axioms ZeroHardGapAH.Headline.zero_hardgap_strict_pure_ah_false
+#print axioms ZeroHardGapAH.Headline.mirsky_strictly_exceeds_toeplitz
+#print axioms ZeroHardGapAH.Headline.zero_hardgap_submicroscopic_I_neg
+#print axioms ZeroHardGapAH.Headline.universal_w11_lipschitz_seal
 #print axioms ZeroHardGapAH.Headline.headline_thm1_zero_hardgap_tinybox_cp_and_merged_clumps
 #print axioms ZeroHardGapAH.Headline.headline_thm2_chowla_free_ah_and_shifted_harper_bal16
 #print axioms ZeroHardGapAH.Headline.headline_thm3_universal_w11_lipschitz_seal

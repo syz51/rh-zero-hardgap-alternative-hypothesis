@@ -10,7 +10,7 @@ authors:
 repository-code: "https://github.com/syz51/rh-zero-hardgap-alternative-hypothesis"
 doi: 10.5281/zenodo.25079658
 license: MIT
-version: "1.0.1"
+version: "1.1.0"
 date-released: "2026-12-11"
 abstract: >-
   Under the Riemann Hypothesis (RH), Montgomery's pair correlation theorem constrains normalized
@@ -23,14 +23,19 @@ abstract: >-
   zeros, and couple it to Calderón–Zygmund merged-clump bounds to close perforated-box Möbius shell
   energies strictly below the Möbius diagonal across separated, omniscient clustered, and
   non-adaptive regimes. Second, we obtain a completely Chowla-free refutation of rigid zero-hard-gap
-  Alternative-Hypothesis lattices under RH alone by contrasting Mirsky's squarefree odd-parity floor
-  M_sqf ≈ 0.285293 against a narrow-band Toeplitz UV ceiling 2/π² ≤ C_toep(2) ≈ 0.272615, and we
-  pair unconditional Tao–Teräväinen two-point shell covariance with a shifted-Harper two-point
-  negative-moment engine to close perforated-box and Gevrey perforated-strip shell energies in
-  non-adaptive, omniscient clustered, decohered density-1, and Gevrey class (order σ strictly above 1)
-  drift regimes up to ψ = o(L₂ / (log L₂)^σ). Third, we prove unconditionally a universal Sobolev
-  W¹˒¹ Fourier–Cauchy–Pompeiu lower bound with explicit constant 2√2 and sharp ∂̄-weight √(2/e),
-  sealing non-Gevrey Lipschitz phase drifts sharply at exponent γ* = 1/2. All main theorems and
-  classical prerequisites are formally verified end-to-end from Mathlib in Lean 4 across five
-  independent kernels in three languages, accompanied by a 65- and 95-digit FLINT/Arb diagnostic
-  suite.
+  Alternative-Hypothesis lattices (from any starting height T_start ≥ 12) under RH alone by
+  contrasting Mirsky's squarefree odd-parity floor M_sqf ≈ 0.285293 against a narrow-band Toeplitz
+  UV ceiling 2/π² ≤ C_toep(2) ≈ 0.272615, and we pair unconditional Tao–Teräväinen two-point shell
+  covariance with a shifted-Harper two-point negative-moment engine to close perforated-box and
+  Gevrey perforated-strip shell energies in non-adaptive, omniscient clustered, decohered density-1,
+  and Gevrey class (order σ strictly above 1) drift regimes up to ψ = o(L₂ / (log L₂)^σ). Third, we
+  prove unconditionally a universal Sobolev W¹˒¹ Fourier–Cauchy–Pompeiu lower bound with explicit
+  constant 2√2 and sharp ∂̄-weight √(2/e), sealing non-Gevrey Lipschitz phase drifts sharply at
+  exponent γ* = 1/2. As explicit scope boundaries (Remark 1.4), Theorem 1.2(1) refutes rigid
+  (ε_T = 0) zero-hard-gap AH lattices and does not claim to refute the unconstrained Alternative
+  Hypothesis past |α| = 1, while Theorems 1.1(3)(d) and 1.2(2) establish separate strict
+  perforated-box and Gevrey-strip shell-energy closures (assembling a single end-to-end
+  smooth-drift contradiction additionally requires combining them with the horizontal cuts at
+  T₁, T₂ and the micro-slab (0, α_box)). All main theorems and classical prerequisites are formally
+  verified end-to-end from Mathlib in Lean 4 across five independent kernels in three languages,
+  accompanied by a 65- and 95-digit FLINT/Arb diagnostic suite.

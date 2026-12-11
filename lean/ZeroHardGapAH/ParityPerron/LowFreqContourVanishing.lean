@@ -56,7 +56,7 @@ theorem macro_low_freq_l2_eventually_le (hRH : RiemannHypothesis) (hAH : ZeroHar
         ‖∫ y in (a - 2 * r)..(a + η + 2 * r),
           (macroBump (a - 2 * r) (a + η + 2 * r) r y : ℂ) * (mobiusMultSum Δ y : ℂ) *
             Complex.exp (-(Complex.I * (t : ℂ) * (y : ℂ)))‖ ^ 2 ≤ ε := by
-  obtain ⟨θ₀, hAH_θ⟩ := hAH
+  obtain ⟨θ₀, T_start, hT_start12, hAH_θ⟩ := hAH
   obtain ⟨a_AH, ha_AH⟩ := hAH_θ (H := H) (η := η) (r := r) (ε := ε / 400) hH hη hr h4r (by positivity)
   obtain ⟨C_cap, hCcap, hcap⟩ := exists_good_cap_height_rh hRH
   obtain ⟨C_rh1, hCrh1, hv_bd⟩ := central_vert_l2_bound hRH
@@ -128,20 +128,20 @@ theorem macro_low_freq_l2_eventually_le (hRH : RiemannHypothesis) (hAH : ZeroHar
   have hYmin_ge16 : 16 ≤ Y_min := by
     refine le_trans ?_ (le_max_left _ _); refine le_trans ?_ (le_max_left _ _)
     refine le_trans ?_ (le_max_left _ _); exact le_max_left _ _
-  set a₀ : ℝ := max (max a_AH (2 * r)) (Real.log Y_min)
+  set a₀ : ℝ := max (max a_AH (2 * r)) (max (Real.log Y_min) (Real.log (T_start ^ 2)))
   refine ⟨a₀, fun a ha => ?_⟩
   intro Δ T_U_star
   set A : ℝ := a - 2 * r
   set B : ℝ := a + η + 2 * r
   set Y : ℝ := Real.exp a
   have hA0 : 0 ≤ A := by
-    have h2r_le : 2 * r ≤ a₀ := (le_max_right a_AH (2 * r)).trans (le_max_left (max a_AH (2 * r)) (Real.log Y_min))
+    have h2r_le : 2 * r ≤ a₀ := (le_max_right a_AH (2 * r)).trans (le_max_left (max a_AH (2 * r)) _)
     dsimp [A]; linarith
   have hB0 : 0 ≤ B := by dsimp [B]; linarith
   have h2r_BA : 2 * r ≤ B - A := by dsimp [A, B]; linarith
   have hBA_eq : B - A = η + 4 * r := by dsimp [A, B]; ring
   have hY_ge : Y_min ≤ Y := by
-    have hlog : Real.log Y_min ≤ a := le_trans (le_max_right _ _) ha
+    have hlog : Real.log Y_min ≤ a := le_trans ((le_max_left _ _).trans (le_max_right _ _)) ha
     have h16_pos : (0 : ℝ) < 16 := by norm_num
     have hYmin_pos : 0 < Y_min := lt_of_lt_of_le h16_pos hYmin_ge16
     rw [← Real.exp_log hYmin_pos]; exact Real.exp_le_exp.mpr hlog
@@ -247,9 +247,22 @@ theorem macro_low_freq_l2_eventually_le (hRH : RiemannHypothesis) (hAH : ZeroHar
     have hmul := mul_le_mul_of_nonneg_right h3 (Real.rpow_nonneg hY_pos.le (3 / 4 : ℝ))
     rw [mul_assoc, ← Real.rpow_add hY_pos] at hmul; norm_num at hmul
     linarith
+  have hT_start_pos : 0 < T_start := by linarith
+  have hT₀_ge_start : T_start ≤ T₀ := by
+    have hT_start_sq_le_Y : T_start ^ 2 ≤ Y := by
+      have hlog : Real.log (T_start ^ 2) ≤ a :=
+        le_trans ((le_max_right (Real.log Y_min) (Real.log (T_start ^ 2))).trans (le_max_right _ _)) ha
+      rw [← Real.exp_log (by positivity : (0 : ℝ) < T_start ^ 2)]
+      exact Real.exp_le_exp.mpr hlog
+    have hsq : T_start ≤ Y ^ (1 / 2 : ℝ) := by
+      have h := Real.rpow_le_rpow (by positivity) hT_start_sq_le_Y (by norm_num : (0 : ℝ) ≤ 1 / 2)
+      rw [show T_start ^ 2 = T_start ^ (2 : ℝ) by norm_cast,
+          ← Real.rpow_mul hT_start_pos.le] at h
+      norm_num at h; exact h
+    exact hsq.trans ((Real.rpow_le_rpow_of_exponent_le hY_ge1 (by norm_num)).trans hT₀_lo1)
   -- Invoke `ZeroHardGapStrictPureAH` to obtain `boxes` with `L²` budget `≤ ε / 400`!
   obtain ⟨boxes, hcfg, hbox_bd⟩ := ha_AH (le_trans (le_trans (le_max_left a_AH (2 * r)) (le_max_left _ _)) ha)
-    hT₀12 hTT hTU'_hi_Y hTU_pos (by linarith)
+    hT₀_ge_start hTT hTU'_hi_Y hTU_pos (by linarith)
   -- Define `M₀, M₁` and verify all 9 algebraic decay bounds using `Y^{-1/64} ≤ ε / (400 * (C_max + 1))`!
   set M₀ : ℝ := max 5 C_cap * Y ^ (3 / 64 : ℝ)
   set M₁ : ℝ := max 5 (C_cap * c_U ^ (1 / 16 : ℝ)) * Y ^ (1 / 16 : ℝ)

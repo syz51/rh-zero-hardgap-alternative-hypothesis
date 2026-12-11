@@ -464,10 +464,10 @@ end
 
 /-! ## Concrete Non-Vacuity Witness -/
 
-/-- Concrete witness: global `StrictPureAH_Nbar` is unconditionally refuted under `RiemannHypothesis`
-without Hard-Gap, Chowla, or `TT25`, and `2 / π² ≤ C_toep_cL2 < M_sqf`. -/
+/-- Concrete witness: eventual `StrictPureAH_Nbar` from any `T_start ≥ 12` is unconditionally
+refuted under `RiemannHypothesis` without Hard-Gap, Chowla, or `TT25`, and `2 / π² ≤ C_toep_cL2 < M_sqf`. -/
 example :
-    (RiemannHypothesis → (∀ T : ℝ, 12 ≤ T → StrictPureAH_Nbar 12 T) → False) ∧
+    (RiemannHypothesis → (∃ T_start : ℝ, 12 ≤ T_start ∧ ∀ T : ℝ, T_start ≤ T → StrictPureAH_Nbar T_start T) → False) ∧
     2 / Real.pi ^ 2 ≤ C_toep_cL2 ∧ C_toep_cL2 < M_sqf :=
   ⟨fun hRH hGlob =>
     b22a_chowla_free_zero_hardgap_strict_pure_ah_refutation_unbridged hRH

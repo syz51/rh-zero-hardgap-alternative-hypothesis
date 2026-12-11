@@ -34,7 +34,7 @@ Under `RiemannHypothesis` alone (zero global hard-gap, zero simplicity on the ex
 1. **(II.1) 100% Chowla-Free & Tao–Teräväinen-Free Rigid AH Refutation:**
    Perron/Plancherel + narrow-band Toeplitz upper bound `H * mobiusShortVariance X H ≤ C_toep_cL2 + ε`,
    unbridged contradiction `ZeroHardGapStrictPureAH → False`, non-vacuity inclusion
-   `(∀ T ≥ 12, StrictPureAH_Nbar 12 T) → ZeroHardGapStrictPureAH`, and strict Mirsky separation
+   `(∃ T_start ≥ 12, ∀ T ≥ T_start, StrictPureAH_Nbar T_start T) → ZeroHardGapStrictPureAH`, and strict Mirsky separation
    `0 < C_toep_cL2 < M_sqf`;
 2. **(II.2) Four-Regime Shifted-Harper & Gevrey-`G^σ` Shell-Energy Closures + Two-Point Engine:**
    Non-adaptive `o((β L_2 / L_T)^{1/4})`, omniscient clustered `o(L_T⁻² L_2⁻²)`, cross-box
@@ -51,7 +51,7 @@ theorem thm2_chowla_free_ah_and_shifted_harper_bal16 (hRH : RiemannHypothesis)
         ∀ ε : ℝ, 0 < ε → ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →
           (H : ℝ) * mobiusShortVariance X H ≤ C_toep_cL2 + ε) ∧
       (ZeroHardGapStrictPureAH → False) ∧
-      ((∀ T : ℝ, 12 ≤ T → StrictPureAH_Nbar 12 T) → ZeroHardGapStrictPureAH) ∧
+      ((∃ T_start : ℝ, 12 ≤ T_start ∧ ∀ T : ℝ, T_start ≤ T → StrictPureAH_Nbar T_start T) → ZeroHardGapStrictPureAH) ∧
       (0 < C_toep_cL2 ∧ C_toep_cL2 < M_sqf)) ∧
     -- (II.2a) Four-regime Shifted-Harper & Gevrey-G^σ end-to-end perfBoxShellEnergy closures
     ((∃ β c' C' X_min : ℝ, 0 < β ∧ 0 < c' ∧ 0 < C' ∧ 16 ≤ X_min ∧

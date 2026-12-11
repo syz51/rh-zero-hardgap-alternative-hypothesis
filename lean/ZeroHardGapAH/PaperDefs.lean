@@ -484,14 +484,19 @@ def parityBoxContour (θ₀ Δ a b r t : ℝ) (B : ExcisedBox) : ℂ :=
 def parityPerfBoxSum (θ₀ Δ a b r t : ℝ) (boxes : List ExcisedBox) : ℂ :=
   (boxes.map (parityBoxContour θ₀ Δ a b r t)).sum
 
-/-- Zero-Hard-Gap Strict Pure Alternative Hypothesis predicate: admits arbitrary perforated box
-configurations with vanishing `L²` box-contour energy (generalizing global `StrictPureAH_Nbar` with
-`boxes = []`). -/
+/-- Zero-Hard-Gap Strict Pure Alternative Hypothesis predicate: admits a constant phase `θ₀` and
+an arbitrary starting height `T_start ≥ 12` such that every macro-band strip
+`[T₀, T_U'] ⊆ [T_start, 2π e^a]` admits a finite perforated box configuration with vanishing `L²`
+box-contour energy (generalizing eventual `StrictPureAH_Nbar` from any `T_start ≥ 12` with
+`boxes = []`). This `L²` box-contour condition is non-circular: for a rigid lattice (`boxes = []`),
+`parityPerfBoxSum` is identically `0` so the energy bound holds trivially, while the generalized
+predicate simply allows excising arbitrary non-lattice zero clusters (without spacing or simplicity
+hypotheses) whenever their contour energy stays `o(1)`. -/
 def ZeroHardGapStrictPureAH : Prop :=
-  ∃ θ₀ : ℝ,
+  ∃ (θ₀ T_start : ℝ), 12 ≤ T_start ∧
     ∀ {H : ℕ} {η r ε : ℝ}, 1 ≤ H → 0 < η → 0 < r → 4 * r ≤ η → 0 < ε →
       ∃ a₀ : ℝ, ∀ {a T₀ T_U' T_U_star : ℝ},
-        a₀ ≤ a → 12 ≤ T₀ → T₀ ≤ T_U' → T_U' ≤ 2 * Real.pi * Real.exp a →
+        a₀ ≤ a → T_start ≤ T₀ → T₀ ≤ T_U' → T_U' ≤ 2 * Real.pi * Real.exp a →
         0 < T_U_star → T_U_star ≤ T_U' →
         ∃ boxes : List ExcisedBox,
           PerforatedConfig 0 (fun _ => θ₀) T₀ T_U' boxes ∧

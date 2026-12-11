@@ -25,7 +25,7 @@ for m in re.finditer(
         if bad:
             print(f"FAIL: {m.group(1)} uses disallowed axioms: {sorted(bad)}", file=sys.stderr)
             sys.exit(1)
-if decls != 13:
-    print(f"FAIL: expected 13 audited declarations, found {decls}", file=sys.stderr)
+if decls != 18:
+    print(f"FAIL: expected 18 audited declarations, found {decls}", file=sys.stderr)
     sys.exit(1)
 print(f"OK: verified all {decls} declarations rely solely on {sorted(ALLOWED)}.")
