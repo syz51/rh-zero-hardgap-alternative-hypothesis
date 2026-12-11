@@ -1,24 +1,25 @@
 /-
 Copyright (c) 2026 Yizhe Sun. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Released under MIT license as described in the file LICENSE.
+SPDX-License-Identifier: MIT
 -/
 import ZeroHardGapAH.ParityPerron.ParityPerronBridge
 
 /-!
-# Paper B2-2A (`B22AParityPerronBridge`) — Clean Table A Master Entry Point
+# Chowla-Free Parity Perron Bridge (`ZeroHardGapAH.ParityPerron.Main`)
 
-100% pure-Mathlib (`Bucket B = 0`, zero `sorry`, zero custom axioms, zero external-input `structure`s,
-100% Chowla-free & `TT25`-free, zero Hard-Gap).
+Pure-Mathlib (zero `sorry`, zero custom axioms, zero external-input `structure`s, completely
+Chowla-free and `TT25`-free, zero Hard-Gap) entry point for the Perron/Plancherel parity bridge.
 
-Closes Referee-4 Seam 1 by proving from raw Mathlib definitions (`riemannZeta`, `chiFE`, `F0Phase`,
-`ArithmeticFunction.moebius`, `B22PureAHBase.PerforatedConfig`) that `RiemannHypothesis` and
-`ZeroHardGapStrictPureAH` imply the narrow-band Toeplitz `c_L = 2` upper bound `h_toep_ub` —
-eliminating the raw `h_toep_ub` hypothesis in `B22ParityAndLipschitz` — and composing directly
-with `B22ParityAndLipschitz.chowla_free_zero_hardgap_strict_pure_ah_refutation` to yield the
+Proves directly from standard Mathlib definitions (`riemannZeta`, `chiFE`, `F0Phase`,
+`ArithmeticFunction.moebius`, `ZeroHardGapAH.PureAHBase.PerforatedConfig`) that `RiemannHypothesis`
+and `ZeroHardGapStrictPureAH` imply the narrow-band Toeplitz `c_L = 2` upper bound `h_toep_ub` —
+discharging the `h_toep_ub` hypothesis in `ZeroHardGapAH.ParityLipschitz` — and composes directly
+with `ZeroHardGapAH.ParityLipschitz.chowla_free_zero_hardgap_strict_pure_ah_refutation` to yield the
 unbridged refutation, together with the verified exact `2 * Real.sqrt 2` universal `W^{1,1}`
 micro-sawtooth regularity seal.
 
-## Substantive Table A Exports (via `ParityPerronBridge`)
+## Substantive Exports (via `ParityPerronBridge`)
 - `ZeroHardGapAH.ParityPerron.b22a_strict_pure_ah_implies_toep_ub`
 - `ZeroHardGapAH.ParityPerron.b22a_chowla_free_zero_hardgap_strict_pure_ah_refutation_unbridged`
 - `ZeroHardGapAH.ParityPerron.b22a_universal_w11_lipschitz_gamma_half_seal`
@@ -34,8 +35,8 @@ namespace ZeroHardGapAH.ParityPerron
 
 /-! ## Clean Table A Master Bundle (`b22a_parity_perron_bridge_master_bundle`) -/
 
-/-- **Table A Master Bundle for Paper B2-2A (`b22a_parity_perron_bridge_master_bundle`):**
-Packages ONLY substantive theorems (zero trivial decimal bounds, zero external-input `structure`s,
+/-- **Parity Perron Bridge Master Bundle (`b22a_parity_perron_bridge_master_bundle`):**
+Packages the substantive Perron-to-Toeplitz parity theorems (zero external-input `structure`s,
 zero Chowla / `TT25` / Hard-Gap dependencies):
 1. Unbridged Perron/Plancherel + narrow-band Toeplitz `c_L = 2` upper bound from `StrictPureAH + RH`.
 2. Unbridged 100% Chowla-free & `TT25`-free refutation of `ZeroHardGapStrictPureAH` under `RH`.

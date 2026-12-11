@@ -462,7 +462,7 @@ Finally, if global rigid half-integer spacing holds for all $T \ge 12$ (every ze
 \label{sec:proof-shifted-harper}
 
 \paragraph{\textbf{Proof Strategy Roadmap.}}
-We first establish the continuous Shifted-Harper two-point negative-moment bound (Theorem~\ref{thm:part2}(3)) on the Vitali bulk $\mathcal{G}(E; T_0, \lambda)$ and the multiscale bulk $B_{\mathrm{L}}^{\mathrm{cont}}(T_0; C_1)$ by splitting the prime-sum approximation of $-\log|\zeta(\frac{1}{2}+\alpha+\ii u)| - \log|\zeta(\frac{1}{2}+\alpha+\ii(u+\Delta))|$ at the correlation prime scale $P_{\Delta} := \exp\bigl(\min(\Lambda(T_0, \alpha), |\Delta|^{-1})\bigr)$: below $P_{\Delta}$ the two shifts add coherently (variance $\approx 4\log\min(\Lambda(T_0, \alpha), |\Delta|^{-1})$), while above $P_{\Delta}$ the oscillatory factor $q^{-\ii\Delta}$ decorrelates them (variance $\approx 2\log(\Lambda(T_0, \alpha)/\min(\Lambda(T_0, \alpha), |\Delta|^{-1}))$). We then pair this two-point engine with unconditional two-sided Tao--Ter\"av\"ainen~\cite{TaoTeravainen2025} shell covariance (Table~B.1) and the perforated-box Fourier expansion to close all four regimes of Theorem~\ref{thm:part2}(2): non-adaptive $o((\beta L_2/L_T)^{1/4})$, omniscient clustered $o(L_T^{-2} L_2^{-2})$, cross-box decohered density-$1$ ($\eta_e = o(1)$), and Gevrey-$G^{\sigma}$ drift $\psi = o(L_2 / L_3^{\sigma})$.
+We first establish the continuous Shifted-Harper two-point negative-moment bound (Theorem~\ref{thm:part2}(3)) on the Vitali bulk $\mathcal{G}(E; T_0, \lambda)$ and the multiscale bulk $B_{\mathrm{L}}^{\mathrm{cont}}(T_0; C_1)$ by splitting the prime-sum approximation of $-\log|\zeta(\frac{1}{2}+\alpha+\ii u)| - \log|\zeta(\frac{1}{2}+\alpha+\ii(u+\Delta))|$ at the correlation prime scale $P_{\Delta} := \exp\bigl(\min(\Lambda(T_0, \alpha), |\Delta|^{-1})\bigr)$: below $P_{\Delta}$ the two shifts add coherently (doubled variance $V_{\mathrm{pair}} = 2\,\mathrm{Var} \approx 4\log\min(\Lambda(T_0, \alpha), |\Delta|^{-1})$), while above $P_{\Delta}$ the oscillatory factor $q^{-\ii\Delta}$ decorrelates them ($V_{\mathrm{pair}} = 2\,\mathrm{Var} \approx 2\log(\Lambda(T_0, \alpha)/\min(\Lambda(T_0, \alpha), |\Delta|^{-1}))$). We then pair this two-point engine with unconditional two-sided Tao--Ter\"av\"ainen~\cite{TaoTeravainen2025} shell covariance (Table~B.1) and the perforated-box Fourier expansion to close all four regimes of Theorem~\ref{thm:part2}(2): non-adaptive $o((\beta L_2/L_T)^{1/4})$, omniscient clustered $o(L_T^{-2} L_2^{-2})$, cross-box decohered density-$1$ ($\eta_e = o(1)$), and Gevrey-$G^{\sigma}$ drift $\psi = o(L_2 / L_3^{\sigma})$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:part2}(2)--(3)]
 \textbf{Part (3): Shifted-Harper two-point negative-moment engine.}
@@ -470,20 +470,20 @@ Fix $p > 0$, $0 < |\Delta| \le 1$, and $\alpha \in [c_{\alpha}/\log T_0, \frac{1
 \[
   P_j(u) + P_j(u + \Delta) = \RePart \sum_{q \in I_j} w_j(q)\,\bigl(1 + q^{-\ii\Delta}\bigr)\,q^{-\frac{1}{2}-\ii u}.
 \]
-Its mean-square variance over $u \in [T_0, 2T_0]$ is governed by
+Because taking $\RePart$ halves the complex Dirichlet-polynomial mean square, the real-part mean-square variance $\mathrm{Var}_j$ of $P_j(u) + P_j(u + \Delta)$ over $u \in [T_0, 2T_0]$ satisfies $2\,\mathrm{Var}_j \le \sum_{q \in I_j} |1 + q^{-\ii\Delta}|^2 / q$, where the doubled variance sum is
 \[
   \sum_{q \in I_j} \frac{|1 + q^{-\ii\Delta}|^2}{q} = 2\sum_{q \in I_j} \frac{1 + \cos(\Delta \log q)}{q}.
 \]
 Splitting at the transition prime scale $P_{\Delta} := \exp\bigl(\min(\Lambda(T_0, \alpha), |\Delta|^{-1})\bigr)$:
 \begin{itemize}[leftmargin=1.4em]
-  \item For $q \le P_{\Delta}$, $|1 + q^{-\ii\Delta}|^2 \le 4$, contributing total variance $4\log\min(\Lambda(T_0, \alpha), |\Delta|^{-1}) + O(1)$ by Mertens' theorem;
-  \item For $P_{\Delta} < q \le \exp(\Lambda(T_0, \alpha))$, partial summation against the prime number theorem cancels $\sum \cos(\Delta \log q)/q = O(1)$, contributing variance $2\log(\Lambda(T_0, \alpha)/\min(\Lambda(T_0, \alpha), |\Delta|^{-1})) + O(1)$.
+  \item For $q \le P_{\Delta}$, $|1 + q^{-\ii\Delta}|^2 \le 4$, contributing $4\log\min(\Lambda(T_0, \alpha), |\Delta|^{-1}) + O(1)$ to the doubled variance sum by Mertens' theorem;
+  \item For $P_{\Delta} < q \le \exp(\Lambda(T_0, \alpha))$, partial summation against the prime number theorem cancels $\sum \cos(\Delta \log q)/q = O(1)$, contributing $2\log(\Lambda(T_0, \alpha)/\min(\Lambda(T_0, \alpha), |\Delta|^{-1})) + O(1)$.
 \end{itemize}
-Adding the two regimes yields total variance
+Adding the two regimes yields the doubled variance sum $V_{\mathrm{pair}} = 2\,\mathrm{Var}$:
 \[
   V_{\mathrm{pair}}(T_0, \alpha, \Delta) = 2\log\Lambda(T_0, \alpha) + 2\log\min\bigl(\Lambda(T_0, \alpha), |\Delta|^{-1}\bigr) + O(1).
 \]
-Applying Harper's multiscale exponential moment splitting (handling large-value events on each scale $I_j$ via high even moments of $P_j(u) + P_j(u+\Delta)$ and Montgomery--Vaughan mean-value orthogonality) yields
+Applying Harper's multiscale exponential moment splitting (handling large-value events on each scale $I_j$ via high even moments of $P_j(u) + P_j(u+\Delta)$ and Montgomery--Vaughan mean-value orthogonality, with Gaussian exponent $\frac{p^2}{2}\mathrm{Var} = \frac{p^2}{4} V_{\mathrm{pair}}$) yields
 \[
   I_{-p/2,-p/2}(\alpha, \Delta; T_0, G) \le C_p\,\exp\!\left(\frac{p^2}{4} V_{\mathrm{pair}}(T_0, \alpha, \Delta)\right) = C_p\,\Lambda(T_0, \alpha)^{p^2/2}\min\bigl(\Lambda(T_0, \alpha), |\Delta|^{-1}\bigr)^{p^2/2},
 \]
@@ -602,9 +602,10 @@ Three elementary auxiliary estimates motivate the transition from smoothly drift
 
 The complete Lean~4 formalization (\code{leanprover/lean4:v4.36.0}) is publicly archived at
 \begin{center}
-  \url{https://github.com/syz51/rh-zero-hardgap-alternative-hypothesis}.
+  \url{https://github.com/syz51/rh-zero-hardgap-alternative-hypothesis} \\
+  (Zenodo Concept DOI~\href{https://doi.org/10.5281/zenodo.25079658}{\texttt{10.5281/zenodo.25079658}}).
 \end{center}
-Every numbered flagship theorem in this paper (Theorems~\ref{thm:part1}--\ref{thm:part3}) is stated in proof-free, zero-local-import specification shards (\code{lean/Statement*.lean}) whose sole non-Mathlib import is \code{lean/ZeroHardGapAH/PaperDefs.lean}. All statements use canonical Mathlib primitives for $\zeta(s)$, $\zeta'(s)$, analytic zero orders, finite sums, the M\"obius function, Bochner integrals, and slicewise absolute continuity, with zero custom zero-sum wrappers and zero avoidable statement weakenings (\code{Bucket B = 0} in \code{lean/DEPARTURES.md}).
+Every numbered flagship theorem in this paper (Theorems~\ref{thm:part1}--\ref{thm:part3}) is stated in proof-free, zero-local-import specification shards (\code{lean/Statement*.lean}) whose sole non-Mathlib import is \code{lean/ZeroHardGapAH/PaperDefs.lean}. All statements use canonical Mathlib primitives for $\zeta(s)$, $\zeta'(s)$, analytic zero orders, finite sums, the M\"obius function, Bochner integrals, and slicewise absolute continuity, with zero custom zero-sum wrappers and zero statement weakenings; see \code{lean/DEPARTURES.md}.
 
 In continuous integration (\code{.github/workflows/verify.yml}), all three comparator shards are verified using only the three standard Lean axioms \code{[propext, Classical.choice, Quot.sound]} across five independent Lean~4 kernels in three programming languages: (1)~the official Lean~4 C++ kernel (\code{lake comparator} inside a Linux \code{bwrap} sandbox, \code{lake build -{}-wfail}, \code{leanchecker}, and \code{leanchecker-paranoid}), (2)~the Rust \code{nanoda\_bin} checker, (3)~the Aeneas-verified Rust checker \code{con-ron -{}-verified}, (4)~the formally verified Lean checker \code{con-leche -{}-verified}, and (5)~the pure-Lean kernel \code{lean4lean -{}-fresh}.
 

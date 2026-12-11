@@ -544,7 +544,9 @@ def gevreyPhaseExt (k : ℕ) (θ : ℝ → ℝ) (α u : ℝ) : ℂ :=
 def gevreyStripWidth (σ ψ : ℝ) (k : ℕ) : ℝ :=
   (2 * Real.exp 1 * (k : ℝ) ^ (σ - 1) * ψ)⁻¹
 
-/-- `∂̄`-derivative of the order-`k` Gevrey phase extension. -/
+/-- Twice the Wirtinger `∂̄`-derivative (`-∂_α + i ∂_u = 2 ∂̄_s` in coordinates `s = 1/2 - α + i u`)
+of the order-`k` Gevrey phase extension; the factor of `2` is compensated by the `1 / (2π)`
+prefactor in `gevreyPerfDbarOp` (matching Cauchy–Pompeiu's `1/π` area weight on `∂̄_s`). -/
 def gevreyPhaseDbar (k : ℕ) (θ : ℝ → ℝ) (α u : ℝ) : ℂ :=
   -(deriv (fun a : ℝ => gevreyPhaseExt k θ (-a) u) α) +
     Complex.I * deriv (fun v : ℝ => gevreyPhaseExt k θ (-α) v) u

@@ -10,7 +10,7 @@ authors:
 repository-code: "https://github.com/syz51/rh-zero-hardgap-alternative-hypothesis"
 doi: 10.5281/zenodo.25079658
 license: MIT
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-11"
 abstract: >-
   Under the Riemann Hypothesis (RH), Montgomery's pair correlation theorem constrains normalized

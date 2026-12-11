@@ -1,6 +1,7 @@
 /-
 Copyright (c) 2026 Yizhe Sun. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Released under MIT license as described in the file LICENSE.
+SPDX-License-Identifier: MIT
 -/
 import ZeroHardGapAH.PerfBoxBridges.PerfBoxDefs
 import ZeroHardGapAH.PerfBoxBridges.PerfBoxEnergy
@@ -19,24 +20,24 @@ import ZeroHardGapAH.PerfBoxBridges.Seam3OmniBridge
 import ZeroHardGapAH.PerfBoxBridges.Seam3NonAdaptBridge
 
 /-!
-# Paper B2-2A (`this-series`) — Master Perforated-Box Bridge Barrel (`B22APerfBoxBridges.Main`)
+# Perforated-Box Shell-Energy Bridge Barrel (`ZeroHardGapAH.PerfBoxBridges.Main`)
 
-100% pure-Mathlib (`Bucket B = 0`, zero `sorry`, zero `admit`, zero `native_decide`, zero custom
-axioms, zero external-input `structure`s, zero proxy abstractions) top-level Table A entry point closing
-**BOTH Referee-4 Seams 2 & 3** for Paper B2-2A (`this-series`, Parts I–III) under
-`RiemannHypothesis`, wired end-to-end to `B22PureAHBase`, `B22ShiftedHarper`, `B22MergedClumps`,
-and `B22TT25Chowla`:
-1. **`b22a_shifted_harper_perfBox_end_to_end` (Seam 2):** Direct `perfBoxSum ↔ I_neg_two_point ↔ shellEnergySmooth`
-   bridges across all four Zero-Hard-Gap regimes — non-adaptive `o((ω_m / L_T)^{1/4})`, omniscient
-   clustered `o(L_T^{-2} L_2^{-2})`, cross-box decoherence `r_e ≪ √(β L_2 / L_T) ⇒ η_e = o(1)`,
-   and Gevrey-`G^σ` drift lift `ψ = o(L_2 / (log L_2)^σ)` on `gevreyPerfStripEnergy`.
-2. **`b22a_merged_clumps_perfBox_end_to_end` (Seam 3):** Direct CZ/Besicovitch/CCM/Roof/Wall-shift
-   bridge (`M_hor_subset ↔ perfBoxSum`) over CZ-excised merged boxes across ALL three `785` Thm. 1B
-   regimes — separated `L_T^{-1} e^{-C L_2^{5/6} L_3}`, omniscient clustered
-   `L_T^{-2} e^{-C L_2^{4/5} L_3^{4/5}}`, and non-adaptive `L_T^{-1/4} e^{-C L_2^{2/3} L_3^2}` —
-   showing genuine `perfBoxShellEnergy → 0` and strictly `< shellEnergySmooth`.
-3. **`b22a_perf_box_bridges_master_bundle`:** Clean Table A master export uniting Seams 2 & 3 with
-   zero trivial decimal/arithmetic clauses.
+Pure-Mathlib (zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, zero
+external-input `structure`s) top-level entry point uniting the end-to-end perforated-box
+shell-energy bridges under `RiemannHypothesis`, wired directly to `ZeroHardGapAH.PureAHBase`,
+`ZeroHardGapAH.ShiftedHarper`, `ZeroHardGapAH.MergedClumps`, and `ZeroHardGapAH.ChowlaShell`:
+1. **`b22a_shifted_harper_perfBox_end_to_end` (Shifted-Harper & Gevrey Bridge):** Direct
+   `perfBoxSum ↔ I_neg_two_point ↔ shellEnergySmooth` bridges across all four zero-hard-gap regimes —
+   non-adaptive `o((ω_m / L_T)^{1/4})`, omniscient clustered `o(L_T^{-2} L_2^{-2})`, cross-box
+   decoherence `r_e ≪ √(β L_2 / L_T) ⇒ η_e = o(1)`, and Gevrey-`G^σ` drift lift
+   `ψ = o(L_2 / (log L_2)^σ)` on `gevreyPerfStripEnergy`.
+2. **`b22a_merged_clumps_perfBox_end_to_end` (Calderón–Zygmund Merged-Clump Bridge):** Direct
+   CZ/Besicovitch/CCM/Roof/Wall-shift bridge (`M_hor_subset ↔ perfBoxSum`) over CZ-excised merged
+   boxes across all three Theorem 1.1(3)(d) regimes — separated `L_T^{-1} e^{-C L_2^{5/6} L_3}`,
+   omniscient clustered `L_T^{-2} e^{-C L_2^{4/5} L_3^{4/5}}`, and non-adaptive
+   `L_T^{-1/4} e^{-C L_2^{2/3} L_3^2}` — showing `perfBoxShellEnergy → 0` and strictly
+   `< shellEnergySmooth`.
+3. **`b22a_perf_box_bridges_master_bundle`:** Combined export uniting both end-to-end bridges.
 -/
 
 set_option autoImplicit false
@@ -54,10 +55,10 @@ namespace ZeroHardGapAH.PerfBoxBridges
 
 noncomputable section
 
-/-- **Seam 2 Master Export (`b22a_shifted_harper_perfBox_end_to_end`):**
-Closes Referee-4 Seam 2 end-to-end under `RiemannHypothesis` wired to `B22TT25Chowla` (`ω_m = β L_2`)
-across all four Zero-Hard-Gap `Bal16` / `Strong AH-Pairs` regimes on genuine `perfBoxShellEnergy`
-and `gevreyPerfStripEnergy`:
+/-- **Shifted-Harper & Gevrey Perforated-Box Master Export (`b22a_shifted_harper_perfBox_end_to_end`):**
+End-to-end perforated-box and Gevrey perforated-strip closures under `RiemannHypothesis`, wired to
+`ZeroHardGapAH.ChowlaShell` (`ω_m = β L_2`) across all four zero-hard-gap smooth-drift regimes on
+`perfBoxShellEnergy` and `gevreyPerfStripEnergy`:
 1. Non-adaptive `o((β L_2 / L_T)^{1/4})`;
 2. Omniscient clustered `o(L_T^{-2} L_2^{-2})` (zero non-adaptive assumption);
 3. Cross-box decoherence `r_e ≪ √(β L_2 / L_T)` ⇒ full density-1 `η_e = o(1)`;
@@ -176,14 +177,14 @@ theorem b22a_shifted_harper_perfBox_end_to_end (hRH : RiemannHypothesis)
    b22a_shifted_harper_decoherence_perfBox_bridge hRH hδ0 hδ_half hlam hcα hCα hCh hCw hCna hCr,
    fun hψ_pos hψ_o => b22a_gevrey_perf_strip_tt25_bridge hRH hσ hδ0 hδ_half hlam hδb hψ_pos hψ_o⟩
 
-/-- **Seam 3 Master Export (`b22a_merged_clumps_perfBox_end_to_end`):**
-Closes Referee-4 Seam 3 end-to-end under `RiemannHypothesis` wired to `B22MergedClumps` and
-`B22TT25Chowla`:
+/-- **Calderón–Zygmund Merged-Clump Perforated-Box Master Export (`b22a_merged_clumps_perfBox_end_to_end`):**
+End-to-end Calderón–Zygmund merged-clump closures under `RiemannHypothesis`, wired to
+`ZeroHardGapAH.MergedClumps` and `ZeroHardGapAH.ChowlaShell`:
 1. Genuine CZ/Besicovitch/Nudge/Merge cover + `CCM` sub-unit cap (`u_R - u_L ≤ 1`) + IBP roof
    `B_L` bridge + horizontal-wall shift integral bound on `horWallAmp B`;
-2. Separated `785` Thm. 1B regime (`L_T^{-1} e^{-C L_2^{5/6} L_3}`): `perfBoxShellEnergy → 0` and `< shellEnergySmooth`;
-3. Omniscient clustered `785` Thm. 1B regime (`L_T^{-2} e^{-C L_2^{4/5} L_3^{4/5}}`): BOTH direct `M_hor_subset 2` horizontal-wall `L²` sum AND full `perfBoxShellEnergy → 0`, `< shellEnergySmooth`;
-4. Non-adaptive `785` Thm. 1B regime (`L_T^{-1/4} e^{-C L_2^{2/3} L_3^2}`): BOTH `M_hor_subset 1` diagonal energy AND full `ω`-averaged `perfBoxShellEnergy → 0`, `< shellEnergySmooth`. -/
+2. Separated regime (`L_T^{-1} e^{-C L_2^{5/6} L_3}`): `perfBoxShellEnergy → 0` and `< shellEnergySmooth`;
+3. Omniscient clustered regime (`L_T^{-2} e^{-C L_2^{4/5} L_3^{4/5}}`): both direct `M_hor_subset 2` horizontal-wall `L²` sum and full `perfBoxShellEnergy → 0`, `< shellEnergySmooth`;
+4. Non-adaptive regime (`L_T^{-1/4} e^{-C L_2^{2/3} L_3^2}`): both `M_hor_subset 1` diagonal energy and full `ω`-averaged `perfBoxShellEnergy → 0`, `< shellEnergySmooth`. -/
 theorem b22a_merged_clumps_perfBox_end_to_end (hRH : RiemannHypothesis)
     {C₀ C₁ C_hw C_hv C_disk C_row C_na_s C_na_b : ℝ}
     (hC₀ : 1 ≤ C₀) (hC₁ : 0 ≤ C₁) (hChw : 0 < C_hw) (hChv : 0 < C_hv)
@@ -220,7 +221,7 @@ theorem b22a_merged_clumps_perfBox_end_to_end (hRH : RiemannHypothesis)
             alpha0 T * Real.exp (czWallShiftExp M₀ C_w) *
               (‖riemannZeta (((1 / 2 + alpha0 T : ℝ) : ℂ) + (B.u_hi : ℂ) * Complex.I)‖⁻¹ +
                ‖riemannZeta (((1 / 2 + alpha0 T : ℝ) : ℂ) + (B.u_lo : ℂ) * Complex.I)‖⁻¹))) ∧
-    -- (2) Separated `785` Thm. 1B regime (`L_T^{-1} e^{-C_sep L_2^{5/6} L_3}`)
+    -- (2) Separated merged-clump regime (`L_T^{-1} e^{-C_sep L_2^{5/6} L_3}`)
     (∃ β c' C' C_sep X₁ : ℝ, 0 < β ∧ 0 < c' ∧ 0 < C' ∧ 0 < C_sep ∧ 16 ≤ X₁ ∧
       (∀ {X : ℝ}, X₁ ≤ X →
         ∃ E_tt : Set ℝ, MeasurableSet E_tt ∧ E_tt ⊆ Set.Icc (Real.sqrt X) X ∧
@@ -258,7 +259,7 @@ theorem b22a_merged_clumps_perfBox_end_to_end (hRH : RiemannHypothesis)
               perfBoxShellEnergySmooth θ (Real.exp (β * L_2 T₀)) T₀ boxes <
                 shellEnergySmooth (Real.exp (β * L_2 T₀)) T₀) ∧
       Tendsto (fun T : ℝ => Real.exp (-(C_sep / 4) * (L_2 T) ^ (2 / 3 : ℝ) * L_3 T)) atTop (𝓝 0)) ∧
-    -- (3) Omniscient clustered `785` Thm. 1B regime (100% pure `M_hor_subset 2`, zero `B_L_cont`)
+    -- (3) Omniscient clustered merged-clump regime (pure `M_hor_subset 2`, zero `B_L_cont`)
     (∃ β c' C' C_omni X₁ : ℝ, 0 < β ∧ 0 < c' ∧ 0 < C' ∧ 0 < C_omni ∧ 16 ≤ X₁ ∧
       (∀ {X : ℝ}, X₁ ≤ X →
         ∃ E_tt : Set ℝ, MeasurableSet E_tt ∧ E_tt ⊆ Set.Icc (Real.sqrt X) X ∧
@@ -297,7 +298,7 @@ theorem b22a_merged_clumps_perfBox_end_to_end (hRH : RiemannHypothesis)
                 perfBoxShellEnergySmooth θ (Real.exp (β * L_2 T₀)) T₀ boxes <
                   shellEnergySmooth (Real.exp (β * L_2 T₀)) T₀)) ∧
       Tendsto (fun T : ℝ => Real.exp (-(C_omni / 8) * (L_2 T) ^ (4 / 5 : ℝ) * (L_3 T) ^ (4 / 5 : ℝ))) atTop (𝓝 0)) ∧
-    -- (4) Non-adaptive `785` Thm. 1B regime (`L_T^{-1/4} e^{-C_na L_2^{2/3} L_3^2}`)
+    -- (4) Non-adaptive merged-clump regime (`L_T^{-1/4} e^{-C_na L_2^{2/3} L_3^2}`)
     (∃ β c' C' C_na X₁ : ℝ, 0 < β ∧ 0 < c' ∧ 0 < C' ∧ 0 < C_na ∧ 16 ≤ X₁ ∧
       (∀ {X : ℝ}, X₁ ≤ X →
         ∃ E_tt : Set ℝ, MeasurableSet E_tt ∧ E_tt ⊆ Set.Icc (Real.sqrt X) X ∧
@@ -361,10 +362,10 @@ theorem b22a_merged_clumps_perfBox_end_to_end (hRH : RiemannHypothesis)
     b22a_merged_clumps_omni_perfBox_bridge hRH hC₀ hChw hCdisk,
     b22a_merged_clumps_nonadapt_perfBox_bridge hRH hC₀ hC₁ hChw hChv hCdisk hCnas hCnab⟩
 
-/-- **Table A Master Bundle (`b22a_perf_box_bridges_master_bundle`):**
-Unites BOTH Referee-4 Seam 2 (`b22a_shifted_harper_perfBox_end_to_end`) and Referee-4 Seam 3
-(`b22a_merged_clumps_perfBox_end_to_end`) into a single pure-Mathlib `Bucket B = 0` capstone export
-for Paper B2-2A (`this-series` / `B22AMain`), with zero trivial decimal/arithmetic clauses. -/
+/-- **Master Perforated-Box Bridge Bundle (`b22a_perf_box_bridges_master_bundle`):**
+Unites both `b22a_shifted_harper_perfBox_end_to_end` (Shifted-Harper / Gevrey) and
+`b22a_merged_clumps_perfBox_end_to_end` (Calderón–Zygmund merged clumps) into a single
+pure-Mathlib capstone export under `RiemannHypothesis`. -/
 theorem b22a_perf_box_bridges_master_bundle (hRH : RiemannHypothesis)
     {δ lam c_α C_α C_h C_w C_na C_r σ δ_b C₀ C₁ C_hw C_hv C_disk C_row C_na_s C_na_b : ℝ}
     (hδ0 : 0 < δ) (hδ_half : δ ≤ 1 / 2) (hlam : 0 < lam)
@@ -510,7 +511,7 @@ theorem b22a_perf_box_bridges_master_bundle (hRH : RiemannHypothesis)
             alpha0 T * Real.exp (czWallShiftExp M₀ C_w) *
               (‖riemannZeta (((1 / 2 + alpha0 T : ℝ) : ℂ) + (B.u_hi : ℂ) * Complex.I)‖⁻¹ +
                ‖riemannZeta (((1 / 2 + alpha0 T : ℝ) : ℂ) + (B.u_lo : ℂ) * Complex.I)‖⁻¹))) ∧
-    -- (2) Separated `785` Thm. 1B regime (`L_T^{-1} e^{-C_sep L_2^{5/6} L_3}`)
+    -- (2) Separated merged-clump regime (`L_T^{-1} e^{-C_sep L_2^{5/6} L_3}`)
     (∃ β c' C' C_sep X₁ : ℝ, 0 < β ∧ 0 < c' ∧ 0 < C' ∧ 0 < C_sep ∧ 16 ≤ X₁ ∧
       (∀ {X : ℝ}, X₁ ≤ X →
         ∃ E_tt : Set ℝ, MeasurableSet E_tt ∧ E_tt ⊆ Set.Icc (Real.sqrt X) X ∧
@@ -548,7 +549,7 @@ theorem b22a_perf_box_bridges_master_bundle (hRH : RiemannHypothesis)
               perfBoxShellEnergySmooth θ (Real.exp (β * L_2 T₀)) T₀ boxes <
                 shellEnergySmooth (Real.exp (β * L_2 T₀)) T₀) ∧
       Tendsto (fun T : ℝ => Real.exp (-(C_sep / 4) * (L_2 T) ^ (2 / 3 : ℝ) * L_3 T)) atTop (𝓝 0)) ∧
-    -- (3) Omniscient clustered `785` Thm. 1B regime (100% pure `M_hor_subset 2`, zero `B_L_cont`)
+    -- (3) Omniscient clustered merged-clump regime (pure `M_hor_subset 2`, zero `B_L_cont`)
     (∃ β c' C' C_omni X₁ : ℝ, 0 < β ∧ 0 < c' ∧ 0 < C' ∧ 0 < C_omni ∧ 16 ≤ X₁ ∧
       (∀ {X : ℝ}, X₁ ≤ X →
         ∃ E_tt : Set ℝ, MeasurableSet E_tt ∧ E_tt ⊆ Set.Icc (Real.sqrt X) X ∧
@@ -587,7 +588,7 @@ theorem b22a_perf_box_bridges_master_bundle (hRH : RiemannHypothesis)
                 perfBoxShellEnergySmooth θ (Real.exp (β * L_2 T₀)) T₀ boxes <
                   shellEnergySmooth (Real.exp (β * L_2 T₀)) T₀)) ∧
       Tendsto (fun T : ℝ => Real.exp (-(C_omni / 8) * (L_2 T) ^ (4 / 5 : ℝ) * (L_3 T) ^ (4 / 5 : ℝ))) atTop (𝓝 0)) ∧
-    -- (4) Non-adaptive `785` Thm. 1B regime (`L_T^{-1/4} e^{-C_na L_2^{2/3} L_3^2}`)
+    -- (4) Non-adaptive merged-clump regime (`L_T^{-1/4} e^{-C_na L_2^{2/3} L_3^2}`)
     (∃ β c' C' C_na X₁ : ℝ, 0 < β ∧ 0 < c' ∧ 0 < C' ∧ 0 < C_na ∧ 16 ≤ X₁ ∧
       (∀ {X : ℝ}, X₁ ≤ X →
         ∃ E_tt : Set ℝ, MeasurableSet E_tt ∧ E_tt ⊆ Set.Icc (Real.sqrt X) X ∧
@@ -635,8 +636,8 @@ end
 
 /-! ## Concrete Non-Vacuity Witness -/
 
-/-- Concrete witness: `b22a_perf_box_bridges_master_bundle` instantiates cleanly across BOTH
-Referee-4 Seam 2 and Referee-4 Seam 3 under `RiemannHypothesis`. -/
+/-- Concrete witness: `b22a_perf_box_bridges_master_bundle` instantiates cleanly across both
+the Shifted-Harper/Gevrey and Calderón–Zygmund merged-clump bridges under `RiemannHypothesis`. -/
 example (hRH : RiemannHypothesis) :
     (∃ β c' C' X_min : ℝ, 0 < β ∧ 0 < c' ∧ 0 < C' ∧ 16 ≤ X_min) ∧
     (∃ β c' C' C_sep X₁ : ℝ, 0 < β ∧ 0 < c' ∧ 0 < C' ∧ 0 < C_sep ∧ 16 ≤ X₁) := by

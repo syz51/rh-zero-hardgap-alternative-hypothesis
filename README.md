@@ -35,10 +35,10 @@ sealing general non-Gevrey Lipschitz phase drifts sharply at exponent $\gamma^{\
 
 ## Companion Preprints in This Series
 
-- **Hard-Gap Negative Moments & Adjoint Conservation (`v1.2.0`):** [Zenodo `10.5281/zenodo.24965521`](https://doi.org/10.5281/zenodo.24965521) · [`PALOMAR-2026-12-10-000026`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000026&version=1)
-- **Critical $k = 1/2$ Negative Moments Under RH (`v1.2.1`):** [Zenodo `10.5281/zenodo.24990953`](https://doi.org/10.5281/zenodo.24990953) · [`PALOMAR-2026-12-09-000044`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000044&version=1)
-- **Optimal $\lambda$ Multiscale Bulk & Shaved Harper Bounds (`v3.0.0`):** [Zenodo `10.5281/zenodo.24996920`](https://doi.org/10.5281/zenodo.24996920)
-- **Discontinuous Adaptive Block-Phase Coherence Length (`v1.0.0`):** [Zenodo `10.5281/zenodo.25076608`](https://doi.org/10.5281/zenodo.25076608) · [`syz51/rh-omniscient-block-phase-ballot-bessel`](https://github.com/syz51/rh-omniscient-block-phase-ballot-bessel)
+- **Hard-Gap Negative Moments & Adjoint Conservation:** [Zenodo `10.5281/zenodo.24965521`](https://doi.org/10.5281/zenodo.24965521) · [`PALOMAR-2026-12-10-000026`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000026&version=1)
+- **Critical $k = 1/2$ Negative Moments Under RH:** [Zenodo `10.5281/zenodo.24990953`](https://doi.org/10.5281/zenodo.24990953) · [`PALOMAR-2026-12-09-000044`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000044&version=1)
+- **Optimal-λ Multiscale Bulk & Shaved Harper Bounds:** [Zenodo `10.5281/zenodo.24996920`](https://doi.org/10.5281/zenodo.24996920)
+- **Discontinuous Adaptive Block-Phase Coherence Length:** [Zenodo `10.5281/zenodo.25076608`](https://doi.org/10.5281/zenodo.25076608) · [`syz51/rh-omniscient-block-phase-ballot-bessel`](https://github.com/syz51/rh-omniscient-block-phase-ballot-bessel)
 
 ---
 
@@ -55,7 +55,7 @@ sealing general non-Gevrey Lipschitz phase drifts sharply at exponent $\gamma^{\
 
 ## Third-Party Licensing & Attributions
 
-Original code is licensed under MIT ([`LICENSE`](LICENSE)); the manuscript PDF/LaTeX is licensed under CC-BY-4.0. Minimal transitive Lean 4 prerequisites under `lean/FormalMath/`, `lean/OpenAI/`, and `lean/PaperLib/` are distributed under Apache-2.0 ([`lean/LICENSE-APACHE`](lean/LICENSE-APACHE), [`lean/NOTICE`](lean/NOTICE)) with full attribution to `anthropics/formal-math`, `PrimeNumberTheoremAnd`, `openai/math` (`3344da59`, Apache-2.0), `teorth/expdb`, `google-deepmind/formal-papers`, and `AxiomMath/RiemannJensen`.
+Original code is licensed under MIT ([`LICENSE`](LICENSE)); the manuscript PDF/LaTeX is licensed under CC-BY-4.0. Minimal transitive Lean 4 prerequisites under `lean/FormalMath/`, `lean/OpenAI/`, and `lean/PaperLib/` are distributed under Apache-2.0 ([`lean/LICENSE-APACHE`](lean/LICENSE-APACHE), [`lean/NOTICE`](lean/NOTICE)) with full attribution to `anthropics/formal-math`, `PrimeNumberTheoremAnd`, `openai/math` (`3344da59`, Apache-2.0), `teorth/expdb`, `google-deepmind/formal-papers`, and `AxiomMath/RiemannJensen`. For single-SPDX compatibility across Zenodo deposit metadata (`.zenodo.json` accepts a single top-level license identifier) and citation records, [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json) declare the primary code license `MIT`, while [`LICENSE`](LICENSE) records the complete MIT / CC-BY-4.0 / Apache-2.0 breakdown.
 
 ## Acknowledgments and Transparency Disclosure
 

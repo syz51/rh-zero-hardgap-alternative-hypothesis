@@ -12,17 +12,18 @@ import ZeroHardGapAH.ParityLipschitz.ACUECompression
 import ZeroHardGapAH.ParityLipschitz.ACUEDiscreteCompression
 
 /-!
-# Paper B2-2 Unified — Wave 1 Track B Master Barrel (`B22ParityAndLipschitz`)
+# Chowla-Free Parity Refutation and Universal $W^{1,1}$ Lipschitz Seal (`ZeroHardGapAH.ParityLipschitz.Main`)
 
-Pure-Mathlib (`Bucket B = 0`, zero `sorry`, zero `admit`, zero `native_decide`, zero custom
-axioms, zero external-input `structure`s, 100% `Tao15`-free & `TT25`-free for Part II-A) formalization
-of **Part II(A)** and **Part III** of Paper B2-2 Unified (`this-series` / `this-series`):
+Pure-Mathlib (zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, zero
+external-input `structure`s, completely Chowla-free and `TT25`-free) formalization of the
+Mirsky parity refutation (Theorem 1.2(1)) and the universal $W^{1,1}$ Lipschitz regularity seal
+(Theorem 1.3):
 
-## Part II(A) — 100% Chowla-Free, Zero-Hard-Gap Strict Pure `AH` Refutation (`companion` Thm. 2(1))
-1. **Mirsky (1949) Elementary Squarefree 2-Point Correlation:**
+## Part I — Chowla-Free Zero-Hard-Gap Strict Pure `AH` Refutation (Theorem 1.2(1))
+1. **Mirsky (1948/1949) Elementary Squarefree 2-Point Correlation:**
    - `mirsky_sqf_pair_explicit_cube_root_bound`: for every squarefree `h ≥ 1` and `X ≥ max 8 h`,
      `|X⁻¹ ∑_{n=1}^X μ²(n) μ²(n+h) - ∏_p (1 - 2/p²)| ≤ (39 + 12 log X) X^{-1/3}` (pure elementary
-     Möbius-square sieve + `L²` square-divisor tail bound, zero `Tao15`, zero `TT25`);
+     Möbius-square sieve + `L²` square-divisor tail bound, zero Chowla input);
    - `M_sqf_gt_285_div_1000`: exact certified lower bound
      `M_sqf = 6 / π² - ∏_p (1 - 2 / p²) > 285 / 1000` (exact value `≈ 0.285293`).
 2. **Adjacent-Step Squarefree Pairing & Narrow-Band Toeplitz `c_L = 2` Refutation:**
@@ -30,10 +31,10 @@ of **Part II(A)** and **Part III** of Paper B2-2 Unified (`this-series` / `this-
    - `C_toep_cL2_lt_M_sqf` & `C_mv_cL4_lt_M_sqf`: `0 < C_toep(2) < 273/1000 < M_sqf` and
      `C_MV(4) < 276/1000 < M_sqf` using Mathlib `riemannZeta`;
    - `chowla_free_zero_hardgap_strict_pure_ah_refutation` & `b22_parity_discharge_for_f152`:
-     unconditional 100% Chowla-free, Zero-Hard-Gap refutation of Strict Pure `AH`, cleanly
-     parameterized for Wave 3 (`B22UnifiedMain`) to compose with `B22PureAHBase`.
+     unconditional Chowla-free, zero-hard-gap refutation of Strict Pure `AH`, cleanly composed
+     with `ZeroHardGapAH.ParityPerron` and `ZeroHardGapAH.PureAHBase`.
 
-## Part III — Universal $W^{1,1}$ Fourier–CP Optimality Seal at $\gamma^* = \frac{1}{2}$ (`companion` Thm. 3 + `companion` Thm. 2(2))
+## Part II — Universal $W^{1,1}$ Fourier–CP Regularity Seal at $\gamma^* = \frac{1}{2}$ (Theorem 1.3)
 1. **Genuine `MeasureTheory` $W^{1,1}$ (`AbsolutelyContinuousOnInterval` + a.e. `HasDerivAt`) Fourier–CP Identity:**
    - `ac_complex_integral_eq_sub`, `w11_fourier_cauchy_pompeiu_identity`, & `w11_fourier_cp_energy_lower_bound`:
      exact AC FTC + Fubini identity at `-Ω < -ω` and weighted `L²` `∂̄`-energy lower bound.
@@ -55,11 +56,12 @@ namespace ZeroHardGapAH.ParityLipschitz
 
 open Filter Topology MeasureTheory
 
-/-- **Wave-1B Master Barrel (`b22_parity_and_lipschitz_master_bundle`):**
-Unifies every headline theorem of Part II(A) and Part III of Paper B2-2 Unified (`this-series`)
-into a single pure-Mathlib (`Bucket B = 0`) theorem ready for Wave 3 (`B22UnifiedMain`):
+/-- **Parity and Lipschitz Seal Master Barrel (`b22_parity_and_lipschitz_master_bundle`):**
+Unifies the Chowla-free parity refutation (Theorem 1.2(1)), universal $W^{1,1}$ Lipschitz seal
+(Theorem 1.3), ramp transition, and $\widetilde{\mathrm{ACUE}}(N)$ compression into a single
+pure-Mathlib theorem:
 1. **Mirsky quantitative $O(X^{-1/3} \log X)$ & $M_{\mathrm{sqf}} > \frac{285}{1000}$**;
-2. **100% Chowla-free Zero-Hard-Gap $c_L = 2$ Strict Pure `AH` refutation & Wave-3 parity bridge**;
+2. **Chowla-free zero-hard-gap $c_L = 2$ Strict Pure `AH` refutation & parity bridge**;
 3. **Genuine $W^{1,1}$ (`AbsolutelyContinuousOnInterval` + a.e. `HasDerivAt`) Fourier–CP identity,
    weighted $L^2$ energy seal, micro-sawtooth exact $c_{-1}(a)$ & universal $\gamma^* = \frac{1}{2}$
    seal, sawtooth $c_{-2} = \frac{1}{2}$, and sub-$\frac{1}{2}$ Paley–Wiener seal**;
@@ -74,7 +76,7 @@ theorem b22_parity_and_lipschitz_master_bundle :
         |sqfPairSum X h / (X : ℝ) - mirskyP2| ≤
           (39 + 12 * Real.log (X : ℝ)) * ((X : ℝ) ^ (-(1 / 3 : ℝ))))
       ∧ (285 / 1000 : ℝ) < M_sqf)
-    -- (2) 100% Chowla-free Zero-Hard-Gap c_L = 2 Strict Pure AH Refutation & Wave-3 bridge
+    -- (2) Chowla-free zero-hard-gap c_L = 2 Strict Pure AH refutation & parity bridge
     ∧ (0 < C_toep_cL2 ∧ C_toep_cL2 < M_sqf
       ∧ (∀ {H : ℕ}, Squarefree H → 1 ≤ H →
           (∀ ε : ℝ, 0 < ε → ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →
@@ -174,7 +176,7 @@ theorem b22_parity_and_lipschitz_master_bundle :
 
 /-! ## Concrete Non-Vacuity Witnesses -/
 
-/-- Concrete Wave-1B master witness: instantiates all five pillars at concrete parameters
+/-- Concrete non-vacuity witness: instantiates all five pillars at concrete parameters
 (`h = 1, X = 64`; `H = 2`; `ω = 16, ψ = 1`; `c = 1, Δ = 4`; `N = 2, r = 1/2`), including
 `allLatticeD (omega2NSet 2) 2 = 3/4`. -/
 example :

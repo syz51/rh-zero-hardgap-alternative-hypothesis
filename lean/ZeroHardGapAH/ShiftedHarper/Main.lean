@@ -1,6 +1,7 @@
 /-
 Copyright (c) 2026 Yizhe Sun. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Released under MIT license as described in the file LICENSE.
+SPDX-License-Identifier: MIT
 -/
 import ZeroHardGapAH.ShiftedHarper.ShiftedWeightTV
 import ZeroHardGapAH.ShiftedHarper.ShiftedPrimeOsc
@@ -18,35 +19,33 @@ import ZeroHardGapAH.ShiftedHarper.GevreyExtension
 import ZeroHardGapAH.ShiftedHarper.GevreyDriftLift
 
 /-!
-# Paper B2-2 Unified (`W2A`) — Master `B22ShiftedHarper` Barrel (`Main`)
+# Shifted-Harper Two-Point Engine and Gevrey Drift Barrel (`ZeroHardGapAH.ShiftedHarper.Main`)
 
-100% pure-Mathlib (`Bucket B = 0`, zero `sorry`, zero `admit`, zero `native_decide`, zero custom
-axioms, zero external-input `structure`s, zero proxy abstractions) top-level entry point for Wave 2A
-(`this-series`) of Paper B2-2 Unified (`this-series`), wired **100% end-to-end** to
-`B22TT25Chowla.Main` (at `ω_m = β L_2`, zero unformalized `TT25` assumptions!), `B22PureAHBase`,
-`B22MergedClumps`, `B25MultiscaleBulk`, `B25OptLambdaHarper`, and `F141Main` under `RiemannHypothesis`,
-ready for direct Table A consumption by `W3` `B22UnifiedMain` (`this-series`) and downstream
-`785-2B2` (`this-series`):
+Pure-Mathlib (zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, zero
+external-input `structure`s) top-level entry point for the continuous Shifted-Harper two-point
+negative-moment engine and smooth-drift closures, wired end-to-end to `ZeroHardGapAH.ChowlaShell`
+(at `ω_m = β L_2`), `ZeroHardGapAH.PureAHBase`, `ZeroHardGapAH.MergedClumps`, `MultiscaleBulk`,
+and `MicroWindow` under `RiemannHypothesis`:
 
 1. **Pillar 1 (`ShiftedWeightTV`, `ShiftedPrimeOsc`, `ShiftedHarperSetup`..`ShiftedHarperEngine`):**
    Unconditional bounded-TV oscillatory prime variance + 4-region continuous shifted-Harper
    two-point correlation engine proving
    `I_neg_two_point p α Δ T₀ G ≤ C_p * α^{-p²/2} * (min α⁻¹ |Δ|⁻¹)^{p²/2}`
    on `G_bulk`, `G_bulk ∩ E_good_gap` (down to `α = 0`), and multi-scale `B_L_cont` matching
-   `B25MultiscaleBulk.{H_shift, B_L}`.
+   `MultiscaleBulk.Bulk.{H_shift, B_L}`.
 2. **Pillar 2 (`DecoherenceAndSignParity`, `ShiftedHarperRefutations`):**
-   All three Zero-Hard-Gap `Bal16` & `Strong AH-Pairs` refutations wired end-to-end to
-   `B22TT25Chowla` (`ω_m = β L_2`):
-   - Non-adaptive `η_e = o((ω_m / L_T)^{1/4}) = o((L_2 / L_T)^{1/4})` + Goldilocks seal;
-   - Omniscient clustered `η_e = o(L_T^{-2} L_2^{-2})` unified with `B22MergedClumps` (`785` Thms. 1A–1B);
+   Zero-hard-gap smooth-drift and clustering closures wired end-to-end to
+   `ZeroHardGapAH.ChowlaShell` (`ω_m = β L_2`):
+   - Non-adaptive `η_e = o((ω_m / L_T)^{1/4}) = o((L_2 / L_T)^{1/4})`;
+   - Omniscient clustered `η_e = o(L_T^{-2} L_2^{-2})` unified with `ZeroHardGapAH.MergedClumps`;
    - Cross-box decoherence `r_e ≪ √(β L_2 / L_T) ⇒` full density-1 `η_e = o(1)` + analytic `Z''`
      sign-parity law.
 3. **Pillar 3 (`IsolatedZeroBLDClumps`):**
-   All isolated `0`-`BLD` `m ≥ 1` clumps closed down to `L_T^{-2} exp(-C L_2 / L_3)` via `F141Main`
-   + `B25MultiscaleBulk` `CCM` + Hadamard micro-clump excess, composed cleanly with `B22MergedClumps`.
+   Isolated `0`-`BLD` `m ≥ 1` clumps closed down to `L_T^{-2} exp(-C L_2 / L_3)` via `MicroWindow`
+   + `MultiscaleBulk` `CCM` + Hadamard micro-clump excess, composed with `ZeroHardGapAH.MergedClumps`.
 4. **Pillar 4 (`GevreyDriftLift`):**
-   Zero-Hard-Gap Gevrey-`G^σ` (`σ > 1`) drift lift `ψ = o(L_2 / (log L_2)^σ)` wired end-to-end to
-   `B22TT25Chowla` (`ω_m = β L_2`) and `B22PureAHBase`.
+   Zero-hard-gap Gevrey-`G^σ` (`σ > 1`) drift lift `ψ = o(L_2 / (log L_2)^σ)` wired end-to-end to
+   `ZeroHardGapAH.ChowlaShell` (`ω_m = β L_2`) and `ZeroHardGapAH.PureAHBase`.
 -/
 
 set_option autoImplicit false
@@ -63,11 +62,10 @@ namespace ZeroHardGapAH.ShiftedHarper
 
 noncomputable section
 
-/-- **Master `B22ShiftedHarper` Wave-2A Capstone Bundle (`b22_shifted_harper_master_bundle`):**
-Exports all four pure-Mathlib pillars of `this-series` under `RiemannHypothesis`, wired
-100% end-to-end to `B22TT25Chowla` (`ω_m = β L_2`), `B22PureAHBase`, `B22MergedClumps`,
-`B25MultiscaleBulk`, `B25OptLambdaHarper`, and `F141Main` for direct consumption by `W3`
-`B22UnifiedMain` (`this-series`) and `785-2B2` (`this-series`). -/
+/-- **Shifted-Harper Master Bundle (`b22_shifted_harper_master_bundle`):**
+Exports all four pure-Mathlib Shifted-Harper and Gevrey pillars under `RiemannHypothesis`, wired
+end-to-end to `ZeroHardGapAH.ChowlaShell` (`ω_m = β L_2`), `ZeroHardGapAH.PureAHBase`,
+`ZeroHardGapAH.MergedClumps`, `MultiscaleBulk`, and `MicroWindow`. -/
 theorem b22_shifted_harper_master_bundle (hRH : RiemannHypothesis)
     {δ lam c_α C₀ C₁ C_W σ δ_b : ℝ}
     (hδ0 : 0 < δ) (hδ_half : δ ≤ 1 / 2) (hlam : 0 < lam) (hcα : 0 < c_α)
@@ -112,7 +110,7 @@ theorem b22_shifted_harper_master_bundle (hRH : RiemannHypothesis)
         (1 - (β * L_2 T₀) * Δ_c) ^ 2 * (K : ℝ) ^ 2 ≤
           ‖∑ r : Fin K, Complex.exp (((β * L_2 T₀ * γ r : ℝ) : ℂ) * Complex.I)‖ ^ 2 ∧
         (c₀ * ((β * L_2 T₀) / L_T T₀) ^ (1 / 4 : ℝ)) ^ 2 * Real.sqrt (L_T T₀ / (β * L_2 T₀)) = c₀ ^ 2)) ∧
-    -- Pillar 2B: Omniscient clustered o(L_T^{-2} L_2^{-2}) refutation unified with B22MergedClumps
+    -- Pillar 2B: Omniscient clustered o(L_T^{-2} L_2^{-2}) refutation unified with ZeroHardGapAH.MergedClumps
     (∃ β c' C' C_2 X_min : ℝ, 0 < β ∧ 0 < c' ∧ 0 < C' ∧ 0 < C_2 ∧ 16 ≤ X_min ∧
       ∀ {η_e : ℝ → ℝ}, (∀ T, 0 ≤ η_e T) →
         Tendsto (fun T : ℝ => η_e T * (L_T T) ^ 2 * (L_2 T) ^ 2) atTop (𝓝 0) →
@@ -173,7 +171,7 @@ theorem b22_shifted_harper_master_bundle (hRH : RiemannHypothesis)
                 (T * (L_T T) ^ (3 : ℝ))) * η_e ≤
               Real.exp (-(C_omni / 2) * (L_2 T) ^ (4 / 5 : ℝ) * (L_3 T) ^ (4 / 5 : ℝ))) ∧
         Tendsto (fun T : ℝ => Real.exp (-(C_omni / 2) * (L_2 T) ^ (4 / 5 : ℝ) * (L_3 T) ^ (4 / 5 : ℝ))) atTop (𝓝 0))) ∧
-    -- Pillar 4: Zero-Hard-Gap Gevrey-G^σ drift lift ψ = o(L_2 / (log L_2)^σ) wired to B22TT25Chowla
+    -- Pillar 4: Zero-Hard-Gap Gevrey-G^σ drift lift ψ = o(L_2 / (log L_2)^σ) wired to ZeroHardGapAH.ChowlaShell
     (∀ {ψ : ℝ → ℝ}, (∀ T : ℝ, 16 ≤ T → 0 < ψ T) →
       Tendsto (fun T : ℝ => ψ T * (L_3 T) ^ σ / L_2 T) atTop (𝓝 0) →
       ∃ β c' C' C_sub X₀ : ℝ, 0 < β ∧ 0 < c' ∧ 0 < C' ∧ 0 < C_sub ∧ 16 ≤ X₀ ∧
