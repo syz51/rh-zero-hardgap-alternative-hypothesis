@@ -368,7 +368,7 @@ lemma ratLGErrRatio_eq (hRH : RiemannHypothesis) :
     (f141_micro_window_layerB_discharge hRH).ratLGErrRatio = f141RatLGErrRatio := rfl
 
 /-- **Unconditional `companion` Master Theorem (`Bucket B = 0`):**
-Instantiates `F141MicroWindow.f141_micro_window_master` directly on
+Instantiates `MicroWindow.f141_micro_window_master` directly on
 `f141_micro_window_layerB_discharge hRH` with zero remaining external-input hypotheses. -/
 theorem f141_micro_window_master_unconditional (hRH : RiemannHypothesis) :
     let B := f141_micro_window_layerB_discharge hRH
@@ -386,7 +386,7 @@ theorem f141_micro_window_master_unconditional (hRH : RiemannHypothesis) :
       0 < B.C_mv ∧ 0 < B.C_lg
       ∧ 0 ≤ f141RatMVErrRatio X₁ X₂ T ∧ f141RatMVErrRatio X₁ X₂ T ≤ B.C_mv
       ∧ 0 ≤ f141RatLGErrRatio X₁ X₂ T ∧ f141RatLGErrRatio X₁ X₂ T ≤ B.C_lg) :=
-  F141MicroWindow.f141_micro_window_master (f141_micro_window_layerB_discharge hRH)
+  MicroWindow.f141_micro_window_master (f141_micro_window_layerB_discharge hRH)
 
 end
 

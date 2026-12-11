@@ -7,7 +7,7 @@ import ZeroHardGapAH.PaperDefs
 import ZeroHardGapAH.PureAHBase.Main
 import ZeroHardGapAH.PerfBoxBridges.Main
 import ZeroHardGapAH.MergedClumps.Main
-import Mathlib.Tactic
+import Mathlib
 
 /-!
 # Verified Proof — Shard 1: Zero-Hard-Gap Tiny-Box CP & Merged Clumps (`SolutionTinyBoxClumps`)

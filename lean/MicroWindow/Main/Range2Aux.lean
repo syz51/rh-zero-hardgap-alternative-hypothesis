@@ -18,7 +18,7 @@ import Mathlib.Tactic
    `exp(-4000 L_2 T)`) into `(L_delta δ)^(-1/2) * exp(-V² / L_delta δ)` for `0 ≤ V ≤ (1/2) L_δ`.
 3. `gaussian_shifted_interval_integral_le`: exact Fubini-completion Gaussian `V`-integral
    `∫_A^B e^V L_δ^(-1/2) exp(-(V - W)²/L_δ - W) dV ≤ 2 δ^(-1/4)` via
-   `F141MicroWindow.range2_fubini_and_endpoint_algebra.1` and `integral_gaussian`.
+   `MicroWindow.range2_fubini_and_endpoint_algebra.1` and `integral_gaussian`.
 4. `range2_partition_upper_bound`: unified measure upper bound converting
    `bfh_range2_set_partition_tight` + Prop. 3.4 into a single sum over `ℓ ∈ Icc 1 K`,
    `j ∈ Icc ℓ K`, `m ∈ range (M_bin ℓ)`.
@@ -93,7 +93,7 @@ lemma gaussian_shifted_interval_integral_le {A B Lδ δ W : ℝ}
       Real.exp V * (Lδ ^ (-(1 / 2 : ℝ)) * Real.exp (-((V - W) ^ 2 / Lδ) - W)) =
         (δ ^ (-(1 / 4 : ℝ)) * Lδ ^ (-(1 / 2 : ℝ))) *
           Real.exp (-(1 / Lδ) * (V - (W + Lδ / 2)) ^ 2) := fun V => by
-    have halg := (F141MicroWindow.range2_fubini_and_endpoint_algebra.1 V (V - W) Lδ hLδ_pos).1
+    have halg := (MicroWindow.range2_fubini_and_endpoint_algebra.1 V (V - W) Lδ hLδ_pos).1
     have hVsub : V - (V - W) = W := by ring
     rw [hVsub] at halg
     rw [← hexp_Lδ4]

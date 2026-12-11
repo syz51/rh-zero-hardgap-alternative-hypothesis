@@ -13,7 +13,7 @@ import MicroWindow.Core
 - `seam_c_tilted_Q0_prob_le`: middle block `Q_0_mid_base` on `(x₀(T), X_tilt^{1/W}]`
   (`≤ 4 * C_t * exp(1 - u) * exp(σ_P² / 4) * e² * exp(-2 W)`).
 - `seam_c_tilted_Qr_prob_le`: upper blocks `Q_r_base` on `(X_tilt^{r/W}, X_tilt^{(r+1)/W}]`
-  (`1 ≤ r < J`, via `sigma_r_sq_le` and `F141MicroWindow.multiscale_h_min_and_rj_bound.2.2.2`,
+  (`1 ≤ r < J`, via `sigma_r_sq_le` and `MicroWindow.multiscale_h_min_and_rj_bound.2.2.2`,
   giving `≤ 4 * C_t * exp(1 - u) * exp(σ_P² / 4) * exp(-W - 2 W / J)`).
 -/
 
@@ -156,7 +156,7 @@ lemma seam_c_tilted_Q0_prob_le {T δ C_t V u W X_tilt X_max : ℝ} {J : ℕ}
       Real.exp 2 * Real.exp (-2 * W) by ring]
 
 /-- Tilted block 2 (`Q_r_base` for `1 ≤ r < J`): uses `sigma_r_sq_le` and
-`F141MicroWindow.multiscale_h_min_and_rj_bound.2.2.2` to give
+`MicroWindow.multiscale_h_min_and_rj_bound.2.2.2` to give
 `≤ 4 * C_t * exp(1 - u) * exp(σ_P² / 4) * exp(-W - 2 W / J)`. -/
 lemma seam_c_tilted_Qr_prob_le {T δ C_t V u W X_tilt X_max : ℝ} {J r : ℕ}
     {P : Set ℝ → ℝ} {E : (ℝ → ℝ) → ℝ}
@@ -247,7 +247,7 @@ lemma seam_c_tilted_Qr_prob_le {T δ C_t V u W X_tilt X_max : ℝ} {J r : ℕ}
   have hbase : (q_r : ℝ) * (∑ p ∈ Q, ‖c_prime x δ p‖ ^ 2 / (p : ℝ)) / (w / (8 * (m : ℝ) ^ 2)) ^ 2 ≤
       Real.exp (-(((r + 1 : ℕ) : ℝ) + 4)) := by
     have hJ_rj : (J : ℝ) ≤ ((r + 1 : ℕ) : ℝ) * (m : ℝ) := by
-      exact_mod_cast (F141MicroWindow.multiscale_h_min_and_rj_bound.2.2.2 r J hr1 hrJ).2
+      exact_mod_cast (MicroWindow.multiscale_h_min_and_rj_bound.2.2.2 r J hr1 hrJ).2
     have hJ_div : (J : ℝ) / ((r + 1 : ℕ) : ℝ) ≤ (m : ℝ) := (div_le_iff₀ hr1_pos).mpr (by linarith only [hJ_rj])
     have hm8 : (m : ℝ) ^ 8 ≤ (8 : ℝ) ^ 8 * Real.exp (m : ℝ) := by
       have h1 : (m : ℝ) / 8 ≤ Real.exp ((m : ℝ) / 8) := by linarith only [Real.add_one_le_exp ((m : ℝ) / 8)]
@@ -328,6 +328,6 @@ end
 
 /-- Non-vacuity witness: `multiscale_h_min_and_rj_bound` at `r = 2, J = 5` gives `5 ≤ 3 * 3`. -/
 example : (2 + 1) * (5 - 2) = 5 + 2 * (5 - 1 - 2) ∧ 5 ≤ (2 + 1) * (5 - 2) :=
-  F141MicroWindow.multiscale_h_min_and_rj_bound.2.2.2 2 5 (by norm_num) (by norm_num)
+  MicroWindow.multiscale_h_min_and_rj_bound.2.2.2 2 5 (by norm_num) (by norm_num)
 
 end MicroWindow.SeamC

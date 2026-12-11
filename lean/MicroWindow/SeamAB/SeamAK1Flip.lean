@@ -12,7 +12,7 @@ import Mathlib.Tactic
 
 100% pure-Mathlib discrete RH `ratShift` bound for **Proposition 3.3 / Seam (a)** (`S01` §2
 step 2, `(2.9)`, `this-series`, Wave 2A-2), consuming
-`F141MicroWindow.moment_to_exp_and_split_identity` (parts 1–3) and `primeBlock_flip_diff_bound`:
+`MicroWindow.moment_to_exp_and_split_identity` (parts 1–3) and `primeBlock_flip_diff_bound`:
 1. `abs_pow_sub_pow_le`: algebraic `|(y + h)^{2q} - (y - h)^{2q}| ≤ 4 q |h| (|y| + |h|)^{2q - 1}`.
 2. `seam_a_ratDiag_le_exp_sum`: `ratDiag ≤ (2q / (e μ))^{2q} (∏ Eb_+ + ∏ Eb_-)`.
 3. `seam_a_corr_k1_block_le`: single-prime `k = 1` symmetrized product-split bound yielding the

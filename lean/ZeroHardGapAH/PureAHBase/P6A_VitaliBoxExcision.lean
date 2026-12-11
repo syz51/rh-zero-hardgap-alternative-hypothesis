@@ -536,7 +536,7 @@ theorem hl_vitali_disjoint_excision (E : Finset ℝ) (m : ℝ → ℕ)
 /-- **Surviving Bulk Excision Budget on `[T, 2 T]` (`companion` Thm. 1(1)):**
 When `totalBadMass E m ≤ η_e * (T * L_T T / (2π))` (`T > 2π`, `lam > 0`), the excised Vitali cover
 of `hlBadSet E m T lam` (at `gap = 0`) has total length `≤ (3 * η_e / lam) * T`, matching
-`F151ZeroHardGapAH.vitali_excision_measure_bound`. -/
+`ZeroHardGapAH.Core.BoxExcisionCore.vitali_excision_measure_bound`. -/
 theorem hl_vitali_excision_T_budget (E : Finset ℝ) (m : ℝ → ℕ)
     (hm : ∀ γ ∈ E, 1 ≤ m γ) {T lam η_e : ℝ}
     (hT : 2 * Real.pi < T) (hlam : 0 < lam)
@@ -580,7 +580,7 @@ example :
       (comps.map (fun I => I.2 - I.1)).sum ≤ 6 ∧
       MeasureTheory.volume (⋃ I ∈ comps, Set.Icc I.1 I.2) ≤ ENNReal.ofReal 6) ∧
     (0 ≤ (3 * (1 / 10 : ℝ) / (1 / 2 : ℝ)) * 1000) := by
-  refine ⟨?_, (F151ZeroHardGapAH.vitali_excision_measure_bound (1 / 10) (1 / 2) 1000 5 1
+  refine ⟨?_, (ZeroHardGapAH.Core.BoxExcisionCore.vitali_excision_measure_bound (1 / 10) (1 / 2) 1000 5 1
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)).1⟩
   obtain ⟨comps, h1, h2, h3, h4, h5, h6⟩ :=
     hl_vitali_disjoint_excision ({100} : Finset ℝ) (fun _ => 2) (fun _ _ => by norm_num)

@@ -18,7 +18,7 @@ import Mathlib.Tactic
    into `S_good` (simple), `E` (arbitrary multiplicity `zeroMultAt`), and far zeros.
 3. `zero_hardgap_vertical_shift_E_good_gap` & `zero_hardgap_vertical_shift_shifted`: proves the
    exact bulk Hadamard shift slope `(κ δ + lam / 2) = (1 / δ - 1 + lam) / 2` on `G_bulk E T₀ lam`
-   (matching `F151ZeroHardGapAH.bulk_h_split_slope_bound`).
+   (matching `ZeroHardGapAH.Core.BoxExcisionCore.bulk_h_split_slope_bound`).
 -/
 
 set_option autoImplicit false

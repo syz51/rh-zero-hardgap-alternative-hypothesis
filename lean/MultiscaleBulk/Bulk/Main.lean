@@ -109,7 +109,7 @@ theorem b25_multiscale_bulk_track_a_bundle {M₀ C_H C₀ c_δ : ℝ}
 `C2OptLam` unification, `M_hor_total_half_eq_F141`, and the exact two-tail split simultaneously. -/
 example :
     C2OptLam 10 lamUnit = C2Lin 10 ∧
-    (∀ T δ : ℝ, M_hor_total (1 / 2) T δ = F141MicroWindow.SeamC.M_neg_half_hor T δ) ∧
+    (∀ T δ : ℝ, M_hor_total (1 / 2) T δ = MicroWindow.SeamC.M_neg_half_hor T δ) ∧
     (J_neg_total 1 1000 =
       J_neg_subset 1 1000 (B_L 1000 200 1) +
       J_neg_subset 1 1000 (tail1_loc 1000 200) +

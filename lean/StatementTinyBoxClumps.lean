@@ -4,7 +4,7 @@ Released under MIT license as described in the file LICENSE.
 SPDX-License-Identifier: MIT
 -/
 import ZeroHardGapAH.PaperDefs
-import Mathlib.Tactic
+import Mathlib
 
 /-!
 # Proof-Free Specification — Shard 1: Zero-Hard-Gap Tiny-Box CP & Merged Clumps (`StatementTinyBoxClumps`)

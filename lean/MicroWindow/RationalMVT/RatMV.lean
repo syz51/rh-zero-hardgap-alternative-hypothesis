@@ -12,7 +12,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # companion Theorem 3(1) — Unconditional Rational Montgomery–Vaughan Mean-Value Theorem
 
 100% pure-Mathlib proof of Proposition 1.1 / Theorem 3(1) of `companion` (`this-series`),
-combining `F141MicroWindow.rational_mv_frequency_gap_lb` (`1 / (X₁ X₂) ≤ |log r₁ - log r₂|`)
+combining `MicroWindow.rational_mv_frequency_gap_lb` (`1 / (X₁ X₂) ≤ |log r₁ - log r₂|`)
 with `Zeta23.MV.mvDiag_thirteen` (`MVDiag 13`):
 - `rational_mv_integral_bound`:
   `|(∫ t in T..(2 * T), ‖ratPoly X₁ X₂ c t‖²) - T * ratDiag X₁ X₂ c| ≤ 26 * (X₁ * X₂) * ratDiag X₁ X₂ c`.
@@ -94,7 +94,7 @@ theorem rational_mv_integral_bound {X₁ X₂ : ℕ} (hX₁ : 1 ≤ X₁) (hX₂
     have hne_val : r₁.1 ≠ r₂.1 := fun h => hne (Subtype.ext h)
     have hcross : r₁.1.1 * r₂.1.2 ≠ r₂.1.1 * r₁.1.2 := fun h =>
       hne_val ((coprime_cross_mul_eq_iff (ratSet_coprime r₁.2) (ratSet_coprime r₂.2)).mp h)
-    exact F141MicroWindow.rational_mv_frequency_gap_lb
+    exact MicroWindow.rational_mv_frequency_gap_lb
       r₁.1.1 r₂.1.1 r₁.1.2 r₂.1.2 X₁ X₂
       (ratSet_pos_fst r₁.2) (ratSet_pos_fst r₂.2)
       (ratSet_pos_snd r₁.2) (ratSet_pos_snd r₂.2)

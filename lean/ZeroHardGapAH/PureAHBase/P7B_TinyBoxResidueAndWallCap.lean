@@ -28,7 +28,7 @@ for Paper B2-2 Unified Part I (`companion` Theorem 2):
    a coalescing pair `ρ_* ± i d`, BOTH the vertical-wall and horizontal-wall `O(d)` terms cancel
    identically by evenness in `d`, leaving `‖pairBoxContour g ρ_* α h d - pairBoxContour g ρ_* α h 0‖ ≤ C_box * d²`
    continuously through `d = 0` (`η = 0`)!
-4. `perforated_wall_boundary_cap_289_256`: reuses `F151ZeroHardGapAH.{tiny_box_pair_wall_cap,
+4. `perforated_wall_boundary_cap_289_256`: reuses `ZeroHardGapAH.Core.BoxExcisionCore.{tiny_box_pair_wall_cap,
    tiny_box_wall_cap_eta_half}` to prove the explicit uniform wall boundary cap `≤ 289 / 256` on
    BOTH vertical walls (`Re s = 1/2 ± α`, `α = 2π δ_b / L_T`, `d = π η / L_T`, `0 ≤ η ≤ 1/2`, `δ_b ≥ 1`)
    and BOTH horizontal walls (`Im s = γ_* ± h`, `2 α ≤ h`)!
@@ -543,7 +543,7 @@ lemma norm_sq_pair_factor_eq (s ρ₀ : ℂ) (d : ℝ) :
 
 /-- **Headline `companion` Thm. 2B — Explicit Perforated-Wall Boundary Cap `≤ 289 / 256`:**
 For any scale `L_T > 0`, pair half-split `d = π η / L_T`, box half-width `α = 2π δ_b / L_T`
-with `0 ≤ η ≤ 1 / 2` and `1 ≤ δ_b` (reusing `F151ZeroHardGapAH.{tiny_box_pair_wall_cap,
+with `0 ≤ η ≤ 1 / 2` and `1 ≤ δ_b` (reusing `ZeroHardGapAH.Core.BoxExcisionCore.{tiny_box_pair_wall_cap,
 tiny_box_wall_cap_eta_half}`):
 1. On BOTH vertical walls `|s.re - ρ₀.re| = α` (uniformly over ALL `s.im ∈ ℝ`):
    `‖(s - ρ₀)²‖² ≤ (1 + η² / (16 δ_b²)) * ‖(s - ρ₀)² + d²‖² ≤ (1 + η² / (4 δ_b²))² * ‖(s - ρ₀)² + d²‖² ≤ (289 / 256) * ‖(s - ρ₀)² + d²‖²`;

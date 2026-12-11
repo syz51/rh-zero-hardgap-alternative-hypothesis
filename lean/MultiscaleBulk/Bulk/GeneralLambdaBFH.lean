@@ -15,7 +15,7 @@ Combines `HadamardBridge.W_delta_shift_le_H_shift` with `F141SeamC.BFHLemma21Uni
 (zero `lam_min` floor!) to prove the general-`λ` `BFH` Lemma 2.1 majorant on `B_L(C₀, C₁)`
 and the stopped-shift Whitney-jump bulk `B_Whit(C₀, C₁^base, B_*)` under `RiemannHypothesis`:
 1. `C2OptLam_eq_Z_lam` & `C2OptLam_golden_eq_C2Lin`: exact algebraic identities connecting
-   `F153M2Tail2Harper.C2OptLam C₁ λ`, `F141SeamC.Z_lam λ`, and `F146RHMultiscaleBulk.C2Lin C₁`
+   `F153M2Tail2Harper.C2OptLam C₁ λ`, `F141SeamC.Z_lam λ`, and `MultiscaleBulk.BulkCore.C2Lin C₁`
    at `λ_unit = 2 log φ`.
 2. `bfh_general_lambda_on_B_Whit` & `bfh_general_lambda_prime_sq_on_B_Whit`:
    for ANY `λ > 0`, `B_* ≥ 1`, and `ρ₀ ∈ B_Whit T C₀ C₁ B_*`, shifting `s₀ → s₁ = s₀ + 2π b / L_T`
@@ -54,7 +54,7 @@ lemma C2OptLam_eq_Z_lam (C₁ : ℝ) {lam : ℝ} (_hlam : 0 < lam) :
   ring
 
 /-- Unit golden-ratio parameter `λ_unit = 2 log φ`. -/
-def lamUnit : ℝ := 2 * Real.log F146RHMultiscaleBulk.goldenRatio
+def lamUnit : ℝ := 2 * Real.log MultiscaleBulk.BulkCore.goldenRatio
 
 lemma lamUnit_pos : 0 < lamUnit := by
   unfold lamUnit; linarith [log_goldenRatio_pos]
@@ -63,23 +63,23 @@ lemma lamUnit_pos : 0 < lamUnit := by
 theorem C2OptLam_golden_eq_C2Lin (C₁ : ℝ) :
     C2OptLam C₁ lamUnit = C2Lin C₁ := by
   unfold C2OptLam lamUnit C2Lin
-  have hφ_pos : 0 < F146RHMultiscaleBulk.goldenRatio :=
-    lt_trans zero_lt_one F146RHMultiscaleBulk.one_lt_goldenRatio
-  have hφ_sq : F146RHMultiscaleBulk.goldenRatio ^ 2 = F146RHMultiscaleBulk.goldenRatio + 1 := by
-    unfold F146RHMultiscaleBulk.goldenRatio
+  have hφ_pos : 0 < MultiscaleBulk.BulkCore.goldenRatio :=
+    lt_trans zero_lt_one MultiscaleBulk.BulkCore.one_lt_goldenRatio
+  have hφ_sq : MultiscaleBulk.BulkCore.goldenRatio ^ 2 = MultiscaleBulk.BulkCore.goldenRatio + 1 := by
+    unfold MultiscaleBulk.BulkCore.goldenRatio
     have h5 : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
     nlinarith
-  have hexp : Real.exp (-(2 * Real.log F146RHMultiscaleBulk.goldenRatio)) =
-      F146RHMultiscaleBulk.goldenRatio⁻¹ ^ 2 := by
-    rw [Real.exp_neg, show (2 : ℝ) * Real.log F146RHMultiscaleBulk.goldenRatio =
-        Real.log F146RHMultiscaleBulk.goldenRatio * 2 by ring, Real.exp_mul, Real.exp_log hφ_pos]
+  have hexp : Real.exp (-(2 * Real.log MultiscaleBulk.BulkCore.goldenRatio)) =
+      MultiscaleBulk.BulkCore.goldenRatio⁻¹ ^ 2 := by
+    rw [Real.exp_neg, show (2 : ℝ) * Real.log MultiscaleBulk.BulkCore.goldenRatio =
+        Real.log MultiscaleBulk.BulkCore.goldenRatio * 2 by ring, Real.exp_mul, Real.exp_log hφ_pos]
     norm_cast
     rw [inv_pow]
-  have h1m : 1 - Real.exp (-(2 * Real.log F146RHMultiscaleBulk.goldenRatio)) =
-      F146RHMultiscaleBulk.goldenRatio⁻¹ := by
+  have h1m : 1 - Real.exp (-(2 * Real.log MultiscaleBulk.BulkCore.goldenRatio)) =
+      MultiscaleBulk.BulkCore.goldenRatio⁻¹ := by
     rw [hexp]
-    have hφ2_ne : F146RHMultiscaleBulk.goldenRatio ^ 2 ≠ 0 := pow_ne_zero 2 hφ_pos.ne'
-    have hφ_ne : F146RHMultiscaleBulk.goldenRatio ≠ 0 := hφ_pos.ne'
+    have hφ2_ne : MultiscaleBulk.BulkCore.goldenRatio ^ 2 ≠ 0 := pow_ne_zero 2 hφ_pos.ne'
+    have hφ_ne : MultiscaleBulk.BulkCore.goldenRatio ≠ 0 := hφ_pos.ne'
     field_simp [hφ2_ne, hφ_ne]
     nlinarith [hφ_sq]
   rw [h1m, Real.log_inv]

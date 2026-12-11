@@ -51,11 +51,11 @@ across the full uniform micro-window range `c / L_T T ≤ δ`, `δ * L_T T ≤ (
    `P_*(G_ℓ^{(j)}(u) ∩ {S_ℓ^{(x)} - S_ℓ^{(j)} > w₀}) ≤ C * σ⁻¹ * exp(-u²/(2σ²) - 10 W)`
    for both `P_cont` (unconditional) and `P_disc` (under `RiemannHypothesis`) via joint
    two-exponential tilting (`lam * Y + (±μ) * F`), exact `F^q` half-period shift splitting, and
-   `F141MicroWindow.moment_to_exp_and_split_identity`.
+   `MicroWindow.moment_to_exp_and_split_identity`.
 3. **Proposition 3.4 / Seam (b) Upgraded BFH Lemmas 6.3–6.4** (`SeamBProp34`):
    `P_*({V < W_δ} ∩ G_ℓ^{(j)}(u)) ≤ C * (L_δ)^{-1/2} * exp(-u²/L_δ - W - W/(2 log W) + C' * z_ℓ²)`
    for both `P_cont` and `P_disc` under `RiemannHypothesis`, consuming `F141SeamC.W_delta_le_prime_sq_uniform`,
-   `F141SeamC.sigma_r_sq_le`, and `F141MicroWindow.multiscale_h_min_and_rj_bound`.
+   `F141SeamC.sigma_r_sq_le`, and `MicroWindow.multiscale_h_min_and_rj_bound`.
 -/
 
 set_option autoImplicit false

@@ -43,7 +43,7 @@ noncomputable section
 
 /-- Exact equality `B25MultiscaleBulk.lamUnit = HardGapBarrier1.lambda_unit = 2 log φ`. -/
 lemma lamUnit_eq_lambda_unit : lamUnit = lambda_unit := by
-  unfold lamUnit lambda_unit F146RHMultiscaleBulk.goldenRatio Real.goldenRatio
+  unfold lamUnit lambda_unit MultiscaleBulk.BulkCore.goldenRatio Real.goldenRatio
   rfl
 
 /-- Elementary bound `lamUnit = 2 log φ ≤ 1` (since `φ² = (3 + √5)/2 < 2.65 < e`). -/

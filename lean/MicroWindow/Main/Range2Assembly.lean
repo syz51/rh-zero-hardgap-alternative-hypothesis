@@ -14,7 +14,7 @@ intermediate Range-2 bounds on `c / L_T T ≤ δ`, `δ * L_T T ≤ (L_2 T) ^ 13`
 1. **Pointwise Corollary 2 Range-2 (`range2_assembly_cont`, `range2_assembly_disc`):**
    combines `range2_partition_upper_bound`, `bfh_max_S1_tail_{cont,disc}`,
    `bfh_lemma65_{cont,disc}`, `bfh_lemma62_{cont,disc}`, `bfh_lemma61_{cont,disc}`,
-   `prop34_on_LargeLambda_G_ell_j`, `F141MicroWindow.range2_fubini_and_endpoint_algebra.2.1`,
+   `prop34_on_LargeLambda_G_ell_j`, `MicroWindow.range2_fubini_and_endpoint_algebra.2.1`,
    and `prop34_double_sum_bound` to prove
    `P_* T {t | V < W_delta δ t} ≤ C(c, κ₀) * (L_delta δ)^(-1/2) * exp(-V² / L_delta δ)`
    for `κ₀ * L_delta δ ≤ V ≤ (1/2) * L_delta δ` with **`T₀(c)` strictly independent of `κ₀`**.
@@ -244,7 +244,7 @@ private lemma range2_unified_engine {c : ℝ} (hc : 0 < c)
           have hW_pos : 0 < W := by
             have := (LargeLambda.c_bfh_pos_and_anti (i := ℓ) le_rfl hT200).1
             dsimp only [W]; linarith [Nat.cast_nonneg (α := ℝ) m]
-          have hend := (F141MicroWindow.range2_fubini_and_endpoint_algebra.2.1 (V / L_delta δ) (V - W)
+          have hend := (MicroWindow.range2_fubini_and_endpoint_algebra.2.1 (V / L_delta δ) (V - W)
             (L_delta δ) hLδ_pos hκ_le (by rw [hV_eq]; linarith only [hW_pos])).2
           rw [hV_eq, show V - (V - W) = W by ring] at hend
           have hsplit : Real.exp (-((V - W) ^ 2 / L_delta δ) - W - W / (2 * Real.log W) +

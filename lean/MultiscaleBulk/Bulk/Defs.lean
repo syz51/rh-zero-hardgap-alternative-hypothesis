@@ -415,7 +415,7 @@ lemma M_hor_subset_union_le (k T δ : ℝ) (S₁ S₂ : Set ℂ) :
   convert h1.trans h2 using 1
   exact Finset.sum_congr (by ext; simp) fun _ _ => rfl
 
-/-- Bridge to `F141MicroWindow.SeamC.M_neg_half_hor`: at `k = 1/2`, `M_hor_total (1/2) T δ`
+/-- Bridge to `MicroWindow.SeamC.M_neg_half_hor`: at `k = 1/2`, `M_hor_total (1/2) T δ`
 equals `M_neg_half_hor T δ` identically. -/
 lemma M_hor_total_half_eq_F141 (T δ : ℝ) :
     M_hor_total (1 / 2) T δ = MicroWindow.SeamC.M_neg_half_hor T δ := by
@@ -429,7 +429,7 @@ end
 /-! ## Concrete Non-Vacuity Witness -/
 
 /-- Non-vacuity witness: `B_L ⊆ B_Whit` monotonicity, `1 ≤ C1`, and `M_hor_total (1/2)`
-exact identity with `F141MicroWindow.SeamC.M_neg_half_hor` at `T = 100`. -/
+exact identity with `MicroWindow.SeamC.M_neg_half_hor` at `T = 100`. -/
 example :
     0 < L_T 100 ∧ 0 < alpha0 100 ∧ 0 < b_max 100 ∧
     B_L 100 10 1 ⊆ B_Whit 100 10 1 4 ∧

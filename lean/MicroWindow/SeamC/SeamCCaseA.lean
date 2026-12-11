@@ -12,7 +12,7 @@ import MicroWindow.SeamC.BFHLemma71
 100% pure-Mathlib proof of Case A in Proposition 4.1 (`companion` §4):
 for `V ∈ [60 L₂, V₀(C0', T)]`, setting `q = ⌊V² / (4.04 e L₂)⌋₊` gives
 `x₀^q ≤ T / L_T^4` and `P_*(|P₁| > V/2) ≤ C_M * e * exp (-5 V)` via
-`bfh_lemma23_variance_P1`, `F141MicroWindow.seam_c_case_a_slope_and_taylor.1`,
+`bfh_lemma23_variance_P1`, `MicroWindow.seam_c_case_a_slope_and_taylor.1`,
 and `bfh_lemma24_cont_moment` / `bfh_lemma24_disc_moment`, integrating against `e^V`
 over `[60 L₂, V₀]` to `≤ ε` (hence `≤ ε * δ^{-1/4}`).
 -/

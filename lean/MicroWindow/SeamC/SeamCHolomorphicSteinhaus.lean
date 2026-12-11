@@ -11,7 +11,7 @@ import MicroWindow.SeamC.BFHVarianceAndMoments
 
 100% pure-Mathlib holomorphic tilt machinery for Proposition 4.1 (`companion` §4):
 - `E1_hol N T δ s := truncExp N ((1 / 2 : ℂ) * P_1 T δ s)`
-- `truncExp_sub_exp_norm_le` & `seam_c_holomorphic_indicator_le` (companion `(4.1)` via `F141MicroWindow.seam_c_case_a_slope_and_taylor.2`)
+- `truncExp_sub_exp_norm_le` & `seam_c_holomorphic_indicator_le` (companion `(4.1)` via `MicroWindow.seam_c_case_a_slope_and_taylor.2`)
 - Exact derivative `hasDerivAt_truncExp`: `(truncExp (k + 1))' = truncExp k`
 - Exact binomial shift `truncExp_add_eq`
 - Steinhaus `L²` bound `steinhaus_truncExp_l2_le` (`≤ exp (∑ ‖a p‖²)`)

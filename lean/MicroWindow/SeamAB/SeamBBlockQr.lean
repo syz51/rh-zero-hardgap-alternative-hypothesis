@@ -15,7 +15,7 @@ import Mathlib.Tactic
 - `Prop32MarkovCorollaries.prop32_G_ell_j_prime_block_prob_of_bound`
 - `F141SeamC.sigma_r_sq_le`
 - `SeamBSplit.factorial_le_exp_mul_self_pow`
-- `F141MicroWindow.multiscale_h_min_and_rj_bound` (`h_8(m) = m - 1 - 8 log m ≥ 7 - 8 log 8` and `J ≤ (r + 1)(J - r)`)
+- `MicroWindow.multiscale_h_min_and_rj_bound` (`h_8(m) = m - 1 - 8 log m ≥ 7 - 8 log 8` and `J ≤ (r + 1)(J - r)`)
 to prove for every `1 ≤ r < J`:
 `P_*(G_ℓ^{(j)}(u) ∩ {w₀ / (4 (J - r)²) < ‖Q_r‖}) ≤ C * (1 / J) * σ⁻¹ * exp(-u²/(2σ²) - W - W/(2 log W))`.
 -/

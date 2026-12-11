@@ -7,7 +7,7 @@ import ZeroHardGapAH.PaperDefs
 import ZeroHardGapAH.ParityPerron.Main
 import ZeroHardGapAH.PerfBoxBridges.Main
 import ZeroHardGapAH.ShiftedHarper.Main
-import Mathlib.Tactic
+import Mathlib
 
 /-!
 # Verified Proof — Shard 2: Chowla-Free Strict Pure AH & Shifted-Harper Smooth Drifts (`SolutionParityShiftedHarper`)

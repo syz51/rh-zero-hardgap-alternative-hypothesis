@@ -12,7 +12,7 @@ import MicroWindow.SeamC.SeamCCaseBSetup
 Proposition 4.1 (`companion` §4, `‖P₁‖ ≤ V / 2`):
 - Slices `S₁ ∈ [-V/2, V/2]` into integer bins `u ∈ [-⌈V/2⌉, ⌈V/2⌉]` (`≤ (L_2 T)²` bins),
 - Applies `seam_c_case_b_bin_pointwise` + the 3 untilted remainders + the 2 tilted blocks +
-  `bfh_lemma23_variance_P1` + exact `u`-cancellation (`F141MicroWindow.range2_fubini_and_endpoint_algebra.2.2`),
+  `bfh_lemma23_variance_P1` + exact `u`-cancellation (`MicroWindow.range2_fubini_and_endpoint_algebra.2.2`),
 - Outputs `exp(V) * P {t ∈ [T, 2T] | V < W_delta δ t ∧ ‖P_1‖ ≤ V / 2} ≤ (3 C_M + 8 C_t) e² δ^{-1/4} / (L_2 T)^8`.
 -/
 

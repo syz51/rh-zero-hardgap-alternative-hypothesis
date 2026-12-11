@@ -6,7 +6,7 @@ SPDX-License-Identifier: MIT
 import ZeroHardGapAH.PaperDefs
 import ZeroHardGapAH.ParityLipschitz.Main
 import ZeroHardGapAH.ParityPerron.Main
-import Mathlib.Tactic
+import Mathlib
 
 /-!
 # Verified Proof — Shard 3: Universal `W^{1,1}` `γ* = 1/2` Regularity Seal (`SolutionLipschitzSeal`)

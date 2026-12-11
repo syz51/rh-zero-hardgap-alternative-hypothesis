@@ -4,7 +4,7 @@ Released under MIT license as described in the file LICENSE.
 SPDX-License-Identifier: MIT
 -/
 import ZeroHardGapAH.PaperDefs
-import Mathlib.Tactic
+import Mathlib
 
 /-!
 # Proof-Free Specification — Shard 3: Universal `W^{1,1}` `γ* = 1/2` Regularity Seal (`StatementLipschitzSeal`)

@@ -47,8 +47,8 @@ lemma C2Lin_div_beta_whit_eq (C₁_base B_star : ℝ) :
       (C₁_base + Real.pi) * B_star := by
   rw [C2OptLam_golden_eq_C2Lin]
   unfold C2Lin lamUnit
-  have hlog_ne : Real.log F146RHMultiscaleBulk.goldenRatio ≠ 0 :=
-    F146RHMultiscaleBulk.log_goldenRatio_pos.ne'
+  have hlog_ne : Real.log MultiscaleBulk.BulkCore.goldenRatio ≠ 0 :=
+    MultiscaleBulk.BulkCore.log_goldenRatio_pos.ne'
   have hpi_ne : Real.pi ≠ 0 := Real.pi_pos.ne'
   by_cases hB : B_star = 0
   · simp [hB]

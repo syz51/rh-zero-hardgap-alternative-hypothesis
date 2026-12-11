@@ -19,7 +19,7 @@ import Mathlib.Tactic
 3. `seam_a_joint_cumulant_le`: per-prime tilted cumulant bound `(2.8)`:
    `E_r[exp(λ Ŝ + μ_s F̂)] ≤ exp((λ²/2) σ² + |λ|³ ∑ a_p³ + |μ_s| |λ| e^{4|λ|} ∑ a_p b_p + μ_s² ∑ b_p²)`.
 4. `seam_a_moment_prefactor_le` & `seam_a_exponent_slack_le`: exact `(2q / (e μ w₀))^{2q} ≤ e^{-μ w₀ + 2}`
-   and `10 W` decay slack consuming `F141MicroWindow.moment_to_exp_and_split_identity`.
+   and `10 W` decay slack consuming `MicroWindow.moment_to_exp_and_split_identity`.
 -/
 
 set_option autoImplicit false
@@ -632,7 +632,7 @@ lemma seam_a_moment_prefactor_le {μ w₀ : ℝ} {q : ℕ} (hμ : 0 < μ) (hw₀
     _ ≤ Real.exp (-μ * w₀ + 2) := Real.exp_le_exp.mpr (by linarith only [h2q_ge])
 
 /-- **Seam (a) `10 W` Exponent Slack:**
-Consuming `F141MicroWindow.moment_to_exp_and_split_identity.2.2.2`, proves that if `C₁ > 0`,
+Consuming `MicroWindow.moment_to_exp_and_split_identity.2.2.2`, proves that if `C₁ > 0`,
 `z_ℓ ≥ 1`, `W ≥ 1`, `w₀ > 0`, and `80 * C₁ * W * z_ℓ ^ 2 + 4 * C₁ ^ 2 * z_ℓ ^ 4 ≤ w₀ ^ 2`, then
 at `μ = w₀ / (2 C₁ z_ℓ²)`: `-μ w₀ + C₁ z_ℓ² (μ + μ²) ≤ -10 W`. -/
 lemma seam_a_exponent_slack_le {w₀ W C₁ z_l : ℝ} (hC₁ : 0 < C₁) (hz : 0 < z_l)

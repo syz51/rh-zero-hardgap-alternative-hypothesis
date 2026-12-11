@@ -4,7 +4,7 @@ Released under MIT license as described in the file LICENSE.
 SPDX-License-Identifier: MIT
 -/
 import ZeroHardGapAH.PaperDefs
-import Mathlib.Tactic
+import Mathlib
 
 /-!
 # Proof-Free Specification — Shard 2: Chowla-Free Strict Pure AH & Shifted-Harper Smooth Drifts (`StatementParityShiftedHarper`)

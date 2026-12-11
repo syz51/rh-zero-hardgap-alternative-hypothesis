@@ -531,7 +531,7 @@ lemma seam_c_case_b_single_bin_le
           _ = Real.exp (-W - W / (J : ℝ)) := by rw [← Real.exp_add]; congr 1; ring
       linarith only [ha, hb]
     set R_val : ℝ := W / (J : ℝ) - (1 / 4 : ℝ) * (C_v * (1 + (L_3 T) ^ 2))
-    have hcancel := F141MicroWindow.range2_fubini_and_endpoint_algebra.2.2 V u (L_delta δ) R_val
+    have hcancel := MicroWindow.range2_fubini_and_endpoint_algebra.2.2 V u (L_delta δ) R_val
     have hexp_Ldelta : Real.exp ((1 / 4 : ℝ) * L_delta δ) = δ ^ (-(1 / 4 : ℝ)) := by
       unfold L_delta; rw [Real.log_div one_ne_zero hc_pos.ne', Real.log_one, zero_sub, Real.rpow_def_of_pos hc_pos]
       congr 1; ring

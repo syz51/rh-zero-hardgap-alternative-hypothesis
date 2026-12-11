@@ -16,7 +16,7 @@ Pure-Mathlib formalization of `companion` Theorem 2(2) and Theorem 3 (`CCMAndWin
    lying in the shrinking local-`BLD` window bulk `B_W(M₀, C₀, C_H / L_2 T)` lies in `B_L(C₀, C₁')`.
    Combines `CCMShortInterval.rh_ccm_short_interval_upper`, `ShiftKernelIBP.{stieltjes_ibp_right,
    stieltjes_ibp_left}`, `WindowShellBounds.{near_window_sum_le, medium_shell_sum_le}`,
-   `T2A_FarZeros.far_zeros_log_sum_le`, and `F146RHMultiscaleBulk.stieltjes_window_excess_bound`.
+   `T2A_FarZeros.far_zeros_log_sum_le`, and `MultiscaleBulk.BulkCore.stieltjes_window_excess_bound`.
 2. `J_neg_B_W_le_J_neg_B_L`: monotone negative-moment embedding `J_{-k}(B_W) ≤ J_{-k}(B_L)`.
 3. `exact_two_tail_split_J_neg_eq`, `exact_two_tail_split_J_neg`, and `exact_two_tail_split_M_hor_eq`:
    exact partition of `J_{-k}(T)` and `M_{-k}^{hor}(T; δ)` on `zerosFinset T` into `B_L(C₀, C₁)`
@@ -46,7 +46,7 @@ private lemma log_one_add_le_linear {ε b : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 
   rw [one_div, Real.log_inv]
   linarith
 
-/-- Pure algebraic combination of the four shell estimates with `F146RHMultiscaleBulk.stieltjes_window_excess_bound`. -/
+/-- Pure algebraic combination of the four shell estimates with `MultiscaleBulk.BulkCore.stieltjes_window_excess_bound`. -/
 private lemma b_w_stieltjes_combine {T M₀ C_H C_CCM c_near R M_max b : ℝ}
     (hCH : 0 < C_H) (hR_pos : 0 < R) (hM_max_nn : 0 ≤ M_max) (hc_near_nn : 0 ≤ c_near)
     (hbmax_ge1 : 1 ≤ b_max T) (hb1 : 1 ≤ b) (hbm : b ≤ b_max T)
@@ -58,7 +58,7 @@ private lemma b_w_stieltjes_combine {T M₀ C_H C_CCM c_near R M_max b : ℝ}
     H_shift T b ρ₀ / b ≤
       (M₀ - 1) * Real.pi + 3 / 2 + c_near + 3 / C_H +
         12 * Real.pi * C_CCM / C_H ^ 2 := by
-  have hstielt := F146RHMultiscaleBulk.stieltjes_window_excess_bound
+  have hstielt := MultiscaleBulk.BulkCore.stieltjes_window_excess_bound
     hc_near_nn hR_pos hM_max_nn hb1 hbm hH_le
   have hbmax_ne : b_max T ≠ 0 := (by linarith only [hbmax_ge1] : 0 < b_max T).ne'
   have hterm1 : (2 + b_max T) / R ≤ 3 / C_H := by
@@ -345,7 +345,7 @@ theorem B_W_subset_B_L {M₀ C_H : ℝ} (hM₀ : 1 ≤ M₀) (hCH : 0 < C_H) :
     calc ∑ ρ ∈ S_med, f ρ ≤ C_med * (b / L_2 T) := h1
       _ = (C_med / L_2 T) * b := by ring
       _ ≤ (1 / 2) * b := mul_le_mul_of_nonneg_right hdiv (by linarith)
-  -- Combine all 5 shells into `H_shift T b ρ₀` and apply `F146RHMultiscaleBulk.stieltjes_window_excess_bound`
+  -- Combine all 5 shells into `H_shift T b ρ₀` and apply `MultiscaleBulk.BulkCore.stieltjes_window_excess_bound`
   have htsum_tot : (∑' ρ : Zeta23.zetaZeroConfig.carrier,
       (Zeta23.zeroMult (ρ : ℂ) : ℝ) * shiftKernel b (unfoldedGap T γ₀ (ρ : ℂ).im)) =
       (∑' ρ, g_in ρ) + ∑' ρ, g_far ρ := by
@@ -443,7 +443,7 @@ theorem exact_two_tail_split_J_neg_eq (k T C₀ C₁ : ℝ) :
       J_neg_subset k T (tail2_shift T C₀ C₁) := by
   simpa [J_neg_total] using exact_two_tail_split_J_neg_subset_eq k T C₀ C₁ Set.univ
 
-/-- Inequality form of the two-tail split directly matching `F146RHMultiscaleBulk.two_tail_split_bound`. -/
+/-- Inequality form of the two-tail split directly matching `MultiscaleBulk.BulkCore.two_tail_split_bound`. -/
 theorem exact_two_tail_split_J_neg (k T C₀ C₁ : ℝ) :
     J_neg_total k T ≤
       J_neg_subset k T (B_L T C₀ C₁) +
