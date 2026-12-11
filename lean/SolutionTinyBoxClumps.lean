@@ -73,7 +73,7 @@ private lemma perforatedConfig_iff (M_sl : ℝ) (θ : ℝ → ℝ) :
       PerforatedConfig M_sl θ T₁ T₂ boxes ↔
         ZeroHardGapAH.PureAHBase.PerforatedConfig M_sl θ T₁ T₂ boxes
   | [], _, _ => Iff.rfl
-  | B :: rest, T₁, T₂ =>
+  | B :: rest, _, T₂ =>
       and_congr Iff.rfl <| and_congr Iff.rfl <| and_congr Iff.rfl <|
         and_congr Iff.rfl <| and_congr Iff.rfl <| perforatedConfig_iff M_sl θ rest B.u_hi T₂
 
@@ -330,10 +330,13 @@ theorem thm1_zero_hardgap_tinybox_cp_and_merged_clumps (hRH : RiemannHypothesis)
       h1b2.2.2.2.1, h1b2.2.2.2.2.1⟩⟩, ⟨⟨?_, ?_⟩, ?_, ?_, ?_⟩⟩
   · obtain ⟨T_ccm, C_CCM, hT, hC, hbd⟩ := hccm
     refine ⟨T_ccm, C_CCM, hT, hC, fun hT' hM huL huLR huR hρ => ?_⟩
-    simpa only [finsum_Ncount_eq_cast] using hbd hT' hM huL huLR huR (by simpa only [finsum_Ncount_eq_cast] using hρ)
+    simp only [finsum_Ncount_eq_cast] at hρ ⊢
+    exact hbd hT' hM huL huLR huR hρ
   · obtain ⟨C_rf, hCrf, hbd⟩ := hroof
     refine ⟨C_rf, hCrf, fun hT hM ha hb hu1 hu2 hab hcnt => hbd hT hM ha hb hu1 hu2 hab fun x hx1 hx2 => ?_⟩
-    simpa only [finsum_Ncount_eq_cast] using hcnt x hx1 hx2
+    have h := hcnt x hx1 hx2
+    rw [finsum_Ncount_eq_cast] at h
+    exact h
   · obtain ⟨β, c', C', C_sep, X₁, hβ, hc', hC', hCs, hX₁, hX, htend⟩ := hsep
     refine ⟨β, c', C', C_sep, X₁, hβ, hc', hC', hCs, hX₁, fun hXge => ?_, htend⟩
     obtain ⟨E_tt, hEm, hEs, hEd, hT⟩ := hX hXge
@@ -345,7 +348,10 @@ theorem thm1_zero_hardgap_tinybox_cp_and_merged_clumps (hRH : RiemannHypothesis)
           let hb := hbox' B hB
           ⟨hb.1, hb.2.1, hb.2.2.1, hb.2.2.2.1, hb.2.2.2.2.1, hb.2.2.2.2.2.1, hb.2.2.2.2.2.2.1,
             fun u hmem => ⟨(zero_sep_iff_raw _ _ u).mpr (hb.2.2.2.2.2.2.2 u hmem).1,
-              fun r hr1 hr2 => by simpa only [finsum_Ncount_eq_cast] using (hb.2.2.2.2.2.2.2 u hmem).2 r hr1 hr2⟩⟩)
+              fun r hr1 hr2 => by
+                have h := (hb.2.2.2.2.2.2.2 u hmem).2 r hr1 hr2
+                rw [finsum_Ncount_eq_cast] at h
+                exact h⟩⟩)
         (fun j => let hj := hlo j; ⟨(mem_zerosFinset_filter_iff_raw _ _ _).mpr ⟨hj.1, hj.2.1, hj.2.2.1, hj.2.2.2.1, hj.2.2.2.2.1, hj.2.2.2.2.2.1⟩, hj.2.2.2.2.2.2.1, hj.2.2.2.2.2.2.2⟩)
         (fun j => let hj := hhi j; ⟨(mem_zerosFinset_filter_iff_raw _ _ _).mpr ⟨hj.1, hj.2.1, hj.2.2.1, hj.2.2.2.1, hj.2.2.2.2.1, hj.2.2.2.2.2.1⟩, hj.2.2.2.2.2.2.1, hj.2.2.2.2.2.2.2⟩)⟩
   · obtain ⟨β, c', C', C_omni, X₁, hβ, hc', hC', hCo, hX₁, hX, htend⟩ := homni
@@ -359,14 +365,20 @@ theorem thm1_zero_hardgap_tinybox_cp_and_merged_clumps (hRH : RiemannHypothesis)
           let hb := hbox' B hB
           ⟨hb.1, hb.2.1, hb.2.2.1, hb.2.2.2.1, hb.2.2.2.2.1, hb.2.2.2.2.2.1, hb.2.2.2.2.2.2.1,
             fun u hmem => ⟨(zero_sep_iff_raw _ _ u).mpr (hb.2.2.2.2.2.2.2 u hmem).1,
-              fun r hr1 hr2 => by simpa only [finsum_Ncount_eq_cast] using (hb.2.2.2.2.2.2.2 u hmem).2 r hr1 hr2⟩⟩)
+              fun r hr1 hr2 => by
+                have h := (hb.2.2.2.2.2.2.2 u hmem).2 r hr1 hr2
+                rw [finsum_Ncount_eq_cast] at h
+                exact h⟩⟩)
         (fun j => let hj := hlo j; ⟨(mem_zerosFinset_filter_iff_raw _ _ _).mpr ⟨hj.1, hj.2.1, hj.2.2.1, hj.2.2.2.1, hj.2.2.2.2.1, hj.2.2.2.2.2.1⟩, hj.2.2.2.2.2.2.1, hj.2.2.2.2.2.2.2⟩)
         (fun j => let hj := hhi j; ⟨(mem_zerosFinset_filter_iff_raw _ _ _).mpr ⟨hj.1, hj.2.1, hj.2.2.1, hj.2.2.2.1, hj.2.2.2.2.1, hj.2.2.2.2.2.1⟩, hj.2.2.2.2.2.2.1, hj.2.2.2.2.2.2.2⟩)⟩
   · refine ⟨Classical.choose hhor, (Classical.choose_spec hhor).1, ?_, ?_⟩
     · intro T M₀ B hT hM hBv hBα hlo hhi hu
       exact (Classical.choose_spec hhor).2 hT hM hBv hBα hlo hhi fun u hmem =>
         ⟨(zero_sep_iff_raw _ _ u).mpr (hu u hmem).1,
-         fun r hr1 hr2 => by simpa only [finsum_Ncount_eq_cast] using (hu u hmem).2 r hr1 hr2⟩
+         fun r hr1 hr2 => by
+           have h := (hu u hmem).2 r hr1 hr2
+           rw [finsum_Ncount_eq_cast] at h
+           exact h⟩
     · obtain ⟨β, c', C', C_na, X₁, hβ, hc', hC', hCna, hX₁, hX, htend⟩ := hna
       refine ⟨β, c', C', C_na, X₁, hβ, hc', hC', hCna, hX₁, fun hXge => ?_, htend⟩
       obtain ⟨E_tt, hEm, hEs, hEd, hT⟩ := hX hXge
@@ -379,11 +391,15 @@ theorem thm1_zero_hardgap_tinybox_cp_and_merged_clumps (hRH : RiemannHypothesis)
           ⟨hb.1, hb.2.1, hb.2.2.1, hb.2.2.2.1, hb.2.2.2.2.1, hb.2.2.2.2.2.1, hb.2.2.2.2.2.2.1,
             hb.2.2.2.2.2.2.2.1, hb.2.2.2.2.2.2.2.2.1,
             fun u hmem => ⟨(zero_sep_iff_raw _ _ u).mpr (hb.2.2.2.2.2.2.2.2.2 u hmem).1,
-              fun r hr1 hr2 => by simpa only [finsum_Ncount_eq_cast] using (hb.2.2.2.2.2.2.2.2.2 u hmem).2 r hr1 hr2⟩⟩)
+              fun r hr1 hr2 => by
+                have h := (hb.2.2.2.2.2.2.2.2.2 u hmem).2 r hr1 hr2
+                rw [finsum_Ncount_eq_cast] at h
+                exact h⟩⟩)
         (fun j => let hj := hlo j; ⟨(mem_zerosFinset_filter_iff_raw _ _ _).mpr ⟨hj.1, hj.2.1, hj.2.2.1, hj.2.2.2.1, hj.2.2.2.2.1, hj.2.2.2.2.2.1⟩, hj.2.2.2.2.2.2.1, hj.2.2.2.2.2.2.2⟩)
         (fun j => let hj := hhi j; ⟨(mem_zerosFinset_filter_iff_raw _ _ _).mpr ⟨hj.1, hj.2.1, hj.2.2.1, hj.2.2.2.1, hj.2.2.2.2.1, hj.2.2.2.2.2.1⟩, hj.2.2.2.2.2.2.1, hj.2.2.2.2.2.2.2⟩)
         ?_ htwo
-      simpa only [show -(2 : ℝ) = -(2 * (1 : ℝ)) by norm_num, finsum_M_hor_subset_eq 1 _ (alpha0 _)] using hMhor
+      simp only [show -(2 : ℝ) = -(2 * (1 : ℝ)) by norm_num, finsum_M_hor_subset_eq 1 _ (alpha0 _)] at hMhor
+      exact hMhor
 
 end
 

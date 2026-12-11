@@ -30,7 +30,7 @@ private lemma perforatedConfig_iff (M_sl : ℝ) (θ : ℝ → ℝ) :
       PerforatedConfig M_sl θ T₁ T₂ boxes ↔
         ZeroHardGapAH.PureAHBase.PerforatedConfig M_sl θ T₁ T₂ boxes
   | [], _, _ => Iff.rfl
-  | B :: rest, T₁, T₂ =>
+  | B :: rest, _, T₂ =>
       and_congr Iff.rfl <| and_congr Iff.rfl <| and_congr Iff.rfl <|
         and_congr Iff.rfl <| and_congr Iff.rfl <| perforatedConfig_iff M_sl θ rest B.u_hi T₂
 
