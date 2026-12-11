@@ -1,6 +1,6 @@
 # Refutation of Rigid Alternative-Hypothesis Zero Lattices and Smooth-Drift Shell Closures Under the Riemann Hypothesis
 
-[![Verification](https://github.com/syz51/rh-zero-hardgap-alternative-hypothesis/actions/workflows/verify.yml/badge.svg)](https://github.com/syz51/rh-zero-hardgap-alternative-hypothesis/actions/workflows/verify.yml) [![FLINT & PDF](https://github.com/syz51/rh-zero-hardgap-alternative-hypothesis/actions/workflows/verify-paper-flint.yml/badge.svg)](https://github.com/syz51/rh-zero-hardgap-alternative-hypothesis/actions/workflows/verify-paper-flint.yml) [![License: MIT / Apache-2.0](https://img.shields.io/badge/License-MIT%20%2F%20Apache--2.0-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25079658.svg)](https://doi.org/10.5281/zenodo.25079658) [![Verification](https://github.com/syz51/rh-zero-hardgap-alternative-hypothesis/actions/workflows/verify.yml/badge.svg)](https://github.com/syz51/rh-zero-hardgap-alternative-hypothesis/actions/workflows/verify.yml) [![FLINT & PDF](https://github.com/syz51/rh-zero-hardgap-alternative-hypothesis/actions/workflows/verify-paper-flint.yml/badge.svg)](https://github.com/syz51/rh-zero-hardgap-alternative-hypothesis/actions/workflows/verify-paper-flint.yml) [![License: MIT / Apache-2.0](https://img.shields.io/badge/License-MIT%20%2F%20Apache--2.0-blue.svg)](LICENSE)
 
 **[Read the Paper (PDF)](paper/rh-zero-hardgap-alternative-hypothesis.pdf)** · [Lean 4 Headline Showcase (`lean/Headline.lean`)](lean/Headline.lean) · [Yizhe Sun](https://orcid.org/0009-0005-6505-5461) (2026)
 
