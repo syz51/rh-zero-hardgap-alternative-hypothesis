@@ -14,7 +14,7 @@ import Mathlib.Tactic
 # companion Wave 2B-1 — Large-Λ Regime & Micro-to-Intermediate BFH Lemmas 6.1, 6.2, 6.5 (`Main`)
 
 Master barrel for **`this-series`** (Paper B2-3 / `companion` `Bucket B = 0` Campaign),
-re-exporting all 33 pure-Mathlib modules under `lean/HilbertPolya/F141LargeLambda/` in
+re-exporting all 33 pure-Mathlib modules under `lean/MicroWindow/LargeLambda/` in
 `namespace MicroWindow.LargeLambda` and bundling every Pillar A1, Pillar A2,
 and Pillar B headline theorem in `f141_large_lambda_and_bfh_lemmas_master`:
 - **Pillar A1 (`LargeLambdaThm1`):** `large_lambda_thm1_cont`, `large_lambda_thm1_disc_avg`,

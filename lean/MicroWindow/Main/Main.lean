@@ -47,7 +47,7 @@ set_option autoImplicit false
 open scoped BigOperators Classical
 open Complex Real Finset MeasureTheory Set Filter
 open HardGapBarrier1
-open MicroWindow.Core
+open MicroWindow
 open MicroWindow.RationalMVT
 open MicroWindow.SeamC
 open MicroWindow.LargeLambda

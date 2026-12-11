@@ -59,7 +59,7 @@ cores of Decisions `prior-barrier` and `prior-barrier`:
      Bragg width `η ≥ c ψ / L`, ruling out `O(1/L)`-rigid `AH-Pairs`.
 -/
 
-namespace HilbertPolya
+namespace ZeroHardGapAH
 
 /-! ## Part 1: `prior-barrier` Scale-Duality Inversion (`B1.1`) -/
 
@@ -594,4 +594,4 @@ example : (1 : ℝ) * 6 / 60 ≤ 1 / 10 :=
   graded_bridge_a_bragg_width_lower_bound (c := 1) (L := 60) (η := 1 / 10) (ψ := 6) (V_norm := 1 / 6)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-end HilbertPolya
+end ZeroHardGapAH

@@ -38,7 +38,7 @@ Certifies the Layer-A algebraic, combinatorial, and transcendental core of `comp
 5. **Part 5 — Typed external-input Interface `F141MicroWindowLayerB`, Master Theorem & Concrete Witnesses.**
 -/
 
-namespace MicroWindow.Core
+namespace MicroWindow
 
 /-! ## Part 1: Seam (b) Rational MV Frequency Separation & Rational LG Slack -/
 
@@ -578,4 +578,4 @@ example :
 
 end LayerBAndWitnesses
 
-end MicroWindow.Core
+end MicroWindow

@@ -21,7 +21,7 @@ on the $2N$-th roots of unity $\Omega_{2N} = \{\omega_a = e^{i\pi a / N} : a \in
    and `acueWeightC_eq_vandermonde` ($\det(K_N|_{S\times S}) = (2N)^{-N} W(S)$).
 -/
 
-namespace HilbertPolya
+namespace ZeroHardGapAH
 
 open scoped BigOperators Matrix ComplexConjugate
 open Finset Matrix Polynomial
@@ -604,4 +604,4 @@ example :
 example : (∑ S ∈ (Finset.univ : Finset (Fin 4)).powersetCard 2, acueProb 2 S) = 1 :=
   acueProb_sum_eq_one (N := 2) (by decide)
 
-end HilbertPolya
+end ZeroHardGapAH

@@ -12,7 +12,7 @@ Builds directly on `ZeroHardGapAH.ACUE.CircularKernel` to prove end-to-end from 
    via the exact tridiagonal Toeplitz determinant `det_tridiagToeplitz`.
 -/
 
-namespace HilbertPolya
+namespace ZeroHardGapAH
 
 open scoped BigOperators Matrix ComplexConjugate
 open Finset Matrix
@@ -581,4 +581,4 @@ example :
     ∑ j ∈ range 3, (‖(1 / 2 : ℂ)‖ ^ 2) ^ j :=
   acue_charpoly_second_moment_exact (N := 2) (by decide) (1 / 2 : ℂ)
 
-end HilbertPolya
+end ZeroHardGapAH

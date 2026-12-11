@@ -28,7 +28,7 @@ set_option autoImplicit false
 
 open scoped BigOperators Classical
 open Complex Real Finset MeasureTheory Set Filter
-open MicroWindow.Core
+open MicroWindow
 open MicroWindow.SeamC
 open MicroWindow.LargeLambda
 

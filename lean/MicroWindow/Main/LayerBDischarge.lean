@@ -10,7 +10,7 @@ import Mathlib.Tactic
 # companion Wave 2B-2 — Unconditional `Bucket B = 0` Discharge of `F141MicroWindowLayerB` (`LayerBDischarge`)
 
 100% pure-Mathlib (`Bucket B = 0`, zero `sorry`, zero custom axioms, zero proxies) construction
-of an inhabitant of `MicroWindow.Core.F141MicroWindowLayerB` under `RiemannHypothesis`,
+of an inhabitant of `MicroWindow.F141MicroWindowLayerB` under `RiemannHypothesis`,
 wiring EVERY observable field directly to the genuine raw-Mathlib zeta, zero-sum, and rational
 Dirichlet polynomial quantities:
 - `f141ContMicroRatio δ T = I_neg_half δ T / δ ^ (-(1 / 4 : ℝ))`
@@ -32,7 +32,7 @@ set_option autoImplicit false
 open scoped BigOperators Classical
 open Complex Real Finset MeasureTheory Set Filter
 open HardGapBarrier1
-open MicroWindow.Core
+open MicroWindow
 open MicroWindow.RationalMVT
 open MicroWindow.SeamC
 open MicroWindow.LargeLambda

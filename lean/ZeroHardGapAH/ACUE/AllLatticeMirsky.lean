@@ -53,7 +53,7 @@ number-theoretic parity, and asymptotic-exponent cores of Finding `companion` (`
      `m² - (2m - 1) = (m - 1)² > 0` (`m ≥ 2`) and bandpass ratio bound `O(α₂^{(m-1)²})`.
 -/
 
-namespace HilbertPolya
+namespace ZeroHardGapAH
 
 open scoped BigOperators Matrix ComplexConjugate
 open Finset
@@ -1029,4 +1029,4 @@ example :
 
 end ConcreteWitnesses
 
-end HilbertPolya
+end ZeroHardGapAH

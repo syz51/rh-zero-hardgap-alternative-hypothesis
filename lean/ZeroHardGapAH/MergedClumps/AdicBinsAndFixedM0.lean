@@ -34,7 +34,7 @@ open scoped BigOperators Classical
 open Complex Real Finset MeasureTheory Set Filter Topology
 open MultiscaleBulk.Bulk
 open MultiscaleBulk.OptHarper
-open MicroWindow.Core
+open MicroWindow
 open MicroWindow.Main
 open MicroWindow.SeamC (I_neg_half)
 open HardGapBarrier1.HadamardBFH
