@@ -25,7 +25,7 @@ Under **RH alone**, excising an arbitrary exceptional zero set $E$ (with zero sp
 
 ### Theorem 1.3 — Universal $W^{1,1}$ Regularity Seal at $\gamma^{\ast} = 1/2$ with Explicit Constant $2\sqrt{2}$ (Unconditional)
 
-Unconditionally, every $W^{1,1}$ strip extension $F(\alpha, u)$ of the micro-sawtooth boundary phase at frequency $2\omega$ and Lipschitz slope $\psi$ ($\psi/\omega \le 1/(4\pi)$) satisfies the universal Fourier–Cauchy–Pompeiu lower bound
+Unconditionally, every $W^{1,1}$ strip extension $F(\alpha, u)$ of the micro-sawtooth boundary phase at frequency $2\omega$ and Lipschitz slope $\psi$ ($`\psi/\omega \le 1/(4\pi)`$) satisfies the universal Fourier–Cauchy–Pompeiu lower bound
 
 $$2\sqrt{2}\frac{\psi}{\sqrt{\omega}} \le \sqrt{\omega}\lVert e_{\mathrm{b}} \rVert_{L^2} + \sqrt{\omega}e^{-2\omega c_L}\lVert F(c_L, \cdot) \rVert_{L^2} + \sqrt{\frac{2}{e}}\mathcal{E}_{\bar\partial}(F),$$
 
