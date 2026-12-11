@@ -38,7 +38,7 @@ sealing general non-Gevrey Lipschitz phase drifts sharply at exponent $\gamma^{\
 - **Hard-Gap Negative Moments & Adjoint Conservation (`v1.2.0`):** [Zenodo `10.5281/zenodo.24965521`](https://doi.org/10.5281/zenodo.24965521) · [`PALOMAR-2026-12-10-000026`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000026&version=1)
 - **Critical $k = 1/2$ Negative Moments Under RH (`v1.2.1`):** [Zenodo `10.5281/zenodo.24990953`](https://doi.org/10.5281/zenodo.24990953) · [`PALOMAR-2026-12-09-000044`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000044&version=1)
 - **Optimal $\lambda$ Multiscale Bulk & Shaved Harper Bounds (`v3.0.0`):** [Zenodo `10.5281/zenodo.24996920`](https://doi.org/10.5281/zenodo.24996920)
-- **Discontinuous Adaptive Block-Phase Coherence Length (Companion Manuscript):** [`syz51/rh-omniscient-block-phase-ballot-bessel`](https://github.com/syz51/rh-omniscient-block-phase-ballot-bessel)
+- **Discontinuous Adaptive Block-Phase Coherence Length (`v1.0.0`):** [Zenodo `10.5281/zenodo.25076608`](https://doi.org/10.5281/zenodo.25076608) · [`syz51/rh-omniscient-block-phase-ballot-bessel`](https://github.com/syz51/rh-omniscient-block-phase-ballot-bessel)
 
 ---
 
