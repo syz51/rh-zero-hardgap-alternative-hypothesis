@@ -10,8 +10,8 @@ authors:
 repository-code: "https://github.com/syz51/rh-zero-hardgap-alternative-hypothesis"
 doi: 10.5281/zenodo.25079658
 license: MIT
-version: "1.1.0"
-date-released: "2026-12-11"
+version: "1.1.1"
+date-released: "2026-12-14"
 abstract: >-
   Under the Riemann Hypothesis (RH), Montgomery's pair correlation theorem constrains normalized
   spacings of zeros of ζ(s) only for band-limited test functions supported in [−1, 1], leaving open
